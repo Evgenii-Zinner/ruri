@@ -1,0 +1,261 @@
+/* ==========================================================================
+   🌌 RURI UI DESIGN SYSTEM CORE CSS CONFIGURATION
+   ========================================================================== */
+
+:root {
+  /* OKLCH Engine: Lightness (0-1), Chroma (0-0.4), Hue (0-360) */
+  --ruri-primary-h: 210;   /* Cyan/Blue */
+  --ruri-warning-h: 70;    /* Amber */
+  --ruri-danger-h: 25;     /* Crimson */
+  --ruri-chroma: 0.25;
+  --ruri-l: 0.55;          /* Default lightness */
+
+  /* RGB Fallbacks & Standard Colors */
+  --ruri-primary-rgb: 0, 195, 255;
+  --ruri-oled: #000000;
+  --ruri-void-bg: var(--ruri-oled);
+
+  /* Light Mode Tokens */
+  --ruri-light-bg: #ffffff;
+  --ruri-light-primary-rgb: 0, 100, 200; /* Darker variant for shadows */
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+  --ruri-void-bg: var(--ruri-light-bg);
+  --ruri-primary-rgb: var(--ruri-light-primary-rgb);
+}
+
+/* OKLCH Engine Registration */
+@supports (background: oklch(0% 0 0)) {
+  @property --ruri-l {
+    syntax: '<number>';
+    initial-value: 0.55;
+    inherits: true;
+  }
+  :root {
+    --ruri-primary: oklch(var(--ruri-l) var(--ruri-chroma) var(--ruri-primary-h));
+  }
+}
+
+/* Fallback for older browsers */
+@supports not (background: oklch(0% 0 0)) {
+  :root {
+    --ruri-primary: rgb(var(--ruri-primary-rgb));
+  }
+}
+
+/* ==========================================================================
+   1. Panels & Geometry
+   ========================================================================== */
+
+.ruri-panel-wrapper {
+  position: relative;
+  z-index: 1;
+  /* Hardware acceleration for the glow/shadow paint layer */
+  transform: translateZ(0);
+  will-change: filter;
+  transition: filter 0.3s ease-out;
+}
+
+/* Dark Mode: Glowing Effect */
+:root:not([data-theme="light"]) .ruri-panel-wrapper {
+  filter: drop-shadow(0 0 4px rgba(var(--ruri-primary-rgb), 0.15));
+}
+
+:root:not([data-theme="light"]) .ruri-panel-wrapper:hover,
+:root:not([data-theme="light"]) .ruri-panel-wrapper:focus-within {
+  filter: drop-shadow(0 0 12px rgba(var(--ruri-primary-rgb), 0.6));
+}
+
+/* Light Mode: Subtle Shadow Effect */
+[data-theme="light"] .ruri-panel-wrapper {
+  filter: drop-shadow(0 0 4px rgba(var(--ruri-light-primary-rgb), 0.15));
+}
+
+[data-theme="light"] .ruri-panel-wrapper:hover,
+[data-theme="light"] .ruri-panel-wrapper:focus-within {
+  filter: drop-shadow(0 0 8px rgba(var(--ruri-light-primary-rgb), 0.3));
+}
+
+/* The actual panel background (performs the physical clipping) */
+.ruri-panel-bg {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  background: var(--ruri-void-bg);
+  border: 1px solid rgba(var(--ruri-primary-rgb), 0.2);
+}
+
+/* Light Mode: Adjust border for visibility */
+[data-theme="light"] .ruri-panel-bg {
+  border: 1px solid rgba(var(--ruri-light-primary-rgb), 0.2);
+}
+
+
+/* ==========================================================================
+   2. Interactive Elements (Buttons & Inputs)
+   ========================================================================== */
+
+.ruri-button {
+  position: relative;
+  background: oklch(var(--ruri-l) var(--ruri-chroma) var(--ruri-primary-h));
+  border: none;
+  padding: 0.75rem 1.5rem;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  overflow: hidden;
+  transition: --ruri-l 0.3s ease-out;
+}
+
+.ruri-button:hover {
+  --ruri-l: 0.85;
+}
+
+/* Dark Mode: Glowing Button Jitter/Laser Scan */
+:root:not([data-theme="light"]) .ruri-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-out;
+}
+
+:root:not([data-theme="light"]) .ruri-button:hover::before {
+  transform: translateX(100%);
+}
+
+/* Light Mode: Shadowed Button Laser Scan */
+[data-theme="light"] .ruri-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.1),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-out;
+}
+
+[data-theme="light"] .ruri-button:hover::before {
+  transform: translateX(100%);
+}
+
+/* Jitter Effect */
+.ruri-button.jitter:hover span {
+  animation: ruri-jitter 0.1s infinite alternate;
+}
+
+@keyframes ruri-jitter {
+  to { transform: translateX(1px); }
+}
+
+
+/* ==========================================================================
+   3. Theme Toggle Styles
+   ========================================================================== */
+
+#theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#theme-toggle .light-icon {
+  display: none;
+}
+
+[data-theme="light"] #theme-toggle .dark-icon {
+  display: none;
+}
+
+[data-theme="light"] #theme-toggle .light-icon {
+  display: inline;
+}
+
+
+/* ==========================================================================
+   4. Entrance Animations & Transitions
+   ========================================================================== */
+
+.ruri-anim-target {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ruri-visible {
+    animation: ruri-fade-up 0.4s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+    animation-delay: calc(var(--stagger-idx) * 50ms);
+  }
+}
+
+@keyframes ruri-fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ==========================================================================
+   5. Bento Grid Layout
+   ========================================================================== */
+
+.ruri-bento-item {
+  position: relative;
+  background: var(--ruri-void-bg);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  transition: background 0.3s ease-out;
+}
+
+/* Dark Mode: Glowing Gradient */
+:root:not([data-theme="light"]) .ruri-bento-item {
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(var(--ruri-primary-rgb), 0.1) 0%,
+    transparent 50%
+  );
+}
+
+/* Light Mode: Shadowed Gradient */
+[data-theme="light"] .ruri-bento-item {
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(var(--ruri-light-primary-rgb), 0.05) 0%,
+    transparent 50%
+  );
+}
+
+
+/* ==========================================================================
+   6. Accessibility & Print Overrides
+   ========================================================================== */
+
+@media print {
+  :root {
+    --ruri-void-bg: #ffffff;
+    --ruri-primary: #000000;
+  }
+  .ruri-panel-bg {
+    border: 1px solid #000000;
+    filter: none;
+  }
+}
