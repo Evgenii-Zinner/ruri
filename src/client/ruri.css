@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Share+Tech+Mono&family=Inter:wght@300..700&display=swap');
 
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
 /* ==========================================================================
    🌌 RURI UI DESIGN SYSTEM CORE CSS CONFIGURATION
    ========================================================================== */
@@ -54,23 +58,8 @@ body::before {
   z-index: -2;
 }
 
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: var(--ruri-hex-grid);
-  background-size: 31.2px 18px;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.35;
-  animation: ruri-grid-breath 12s ease-in-out infinite alternate;
-}
 
-@keyframes ruri-grid-breath {
-  0% { opacity: 0.22; }
-  50% { opacity: 0.5; }
-  100% { opacity: 0.22; }
-}
+
 
 h1, h2, h3, h4, h5, h6, .font-orbitron {
   font-family: 'Orbitron', sans-serif;
@@ -216,41 +205,51 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   background-size: 31.2px 18px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.15;
+  opacity: 0.25;
   transition: opacity 0.4s ease;
 }
 
 .ruri-panel-wrapper:hover .ruri-panel-bg::before {
-  opacity: 0.38;
+  opacity: 0.55;
 }
 
-/* Animated scanning laser line overlay inside panel */
+/* Drifting CRT scanline overlay inside panel (cuts shadows into the backdrop grid) */
 .ruri-panel-bg::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--ruri-primary-rgb), 0.15), transparent);
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0px,
+    rgba(0, 0, 0, 0.45) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  background-size: 100% 4px;
   pointer-events: none;
   z-index: 1;
-  opacity: 0;
+  opacity: 0.65;
+  animation: ruri-crt-drift 10s linear infinite;
   transition: opacity 0.4s ease;
 }
 
 .ruri-panel-wrapper:hover .ruri-panel-bg::after {
-  opacity: 1;
-  animation: ruri-panel-scan 3.5s linear infinite;
+  opacity: 0.85;
 }
 
 [data-theme="light"] .ruri-panel-bg::after {
-  background: linear-gradient(90deg, transparent, rgba(var(--ruri-light-primary-rgb), 0.1), transparent);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.45) 0px,
+    rgba(255, 255, 255, 0.45) 1px,
+    transparent 1px,
+    transparent 4px
+  );
 }
 
-@keyframes ruri-panel-scan {
-  0% { top: 0%; }
-  100% { top: 100%; }
+@keyframes ruri-crt-drift {
+  from { background-position-y: 0px; }
+  to { background-position-y: 16px; }
 }
 
 /* Adjust anim target wrapper to make keyframe relative work */
@@ -260,7 +259,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 
 .ruri-panel-bg > * {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 
@@ -501,7 +500,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   background-size: 31.2px 18px;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.25;
+  opacity: 0.35;
 }
 
 [data-theme="light"] .ruri-nav {

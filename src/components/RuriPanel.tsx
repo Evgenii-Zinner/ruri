@@ -16,7 +16,7 @@ export function RuriPanel({
   ...props
 }: RuriPanelProps) {
   return (
-    <div class={`ruri-panel-wrapper relative group flex flex-col ${className}`.trim()} {...props}>
+    <div class={`ruri-panel-wrapper relative group flex flex-col w-full ${className}`.trim()} {...props}>
       {/* High-fidelity Corner accents directly on the borders */}
       <span class="ruri-panel-corner tl" aria-hidden="true"></span>
       <span class="ruri-panel-corner tr" aria-hidden="true"></span>
