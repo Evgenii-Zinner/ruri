@@ -8,7 +8,8 @@
   },
   "dependencies": {
     "hono": "^4.4.12",
-    "htmx.org": "^1.9.10"
+    "htmx.org": "^1.9.10",
+    "jsxgraph": "^1.12.2"
   },
   "devDependencies": {
     "@hono/vite-dev-server": "^0.12.1",
