@@ -67,31 +67,35 @@
 
 ### **🎨 Phase 1: Core Foundation**
 
-**Objective:** Implement the **base panel, text, and button** with dual-mode (light/dark) support.
+**Objective:** Implement the **base panel, text, and button** with dual-mode (light/dark) support, and establish backend structure.
 
 #### **Tasks:**
 
-- [ ] **`<RuriPanel>` Component**
-  - [ ] Create a **clipped panel** with `clip-path` and `drop-shadow` effects.
-  - [ ] Add dual-mode support:
-    - **Dark mode:** Glowing `drop-shadow` (light colors).
-    - **Light mode:** Subtle `drop-shadow` (dark colors).
-  - [ ] Test responsiveness and visual consistency.
+- [x] **Backend Structure Setup**
+  - [x] Create `src/routes` directory for Hono route handlers.
+  - [x] Create `src/components` directory for JSX components.
 
-- [ ] **`<RuriText>` Component**
-  - [ ] Style headings and paragraphs with **OKLCH-based colors**.
-  - [ ] Add `ruri-glow-text` (dark) and `ruri-shadow-text` (light) classes.
-  - [ ] Ensure readability in both modes.
+- [x] **`<RuriPanel>` Component**
+  - [x] Create a **clipped panel** with `clip-path` and `drop-shadow` effects.
+  - [x] Add dual-mode support:
+    - [x] **Dark mode:** Glowing `drop-shadow` (light colors).
+    - [x] **Light mode:** Subtle `drop-shadow` (dark colors).
+  - [x] Test responsiveness and visual consistency.
 
-- [ ] **`<RuriButton>` Component**
-  - [ ] Implement the **scanning glow effect** (dark) and **shadow effect** (light).
-  - [ ] Use `transform: translateX()` for hardware-accelerated animations.
-  - [ ] Add HTMX support (e.g., `hx-post`, `hx-target`).
-  - [ ] Include opt-in **cybernetic jitter** effect.
+- [x] **`<RuriText>` Component**
+  - [x] Style headings and paragraphs with **OKLCH-based colors**.
+  - [x] Add `ruri-glow-text` (dark) and `ruri-shadow-text` (light) classes.
+  - [x] Ensure readability in both modes.
 
-- [ ] **Dual-Mode Testing**
-  - [ ] Manually test panel, text, and button in **both light and dark modes**.
-  - [ ] Verify `drop-shadow` and `clip-path` work as expected.
+- [x] **`<RuriButton>` Component**
+  - [x] Implement the **scanning glow effect** (dark) and **shadow effect** (light).
+  - [x] Use `transform: translateX()` for hardware-accelerated animations.
+  - [x] Add HTMX support (e.g., `hx-post`, `hx-target`).
+  - [x] Include opt-in **cybernetic jitter** effect.
+
+- [x] **Dual-Mode Testing**
+  - [x] Manually test panel, text, and button in **both light and dark modes**.
+  - [x] Verify `drop-shadow` and `clip-path` work as expected.
 
 #### **Code Examples:**
 
@@ -149,22 +153,22 @@
 
 #### **Tasks:**
 
-- [ ] **Theme Toggle Button**
-  - [ ] Add a button with **🌙/☀️ icons** to switch themes.
-  - [ ] Use `localStorage` to persist user preference.
-  - [ ] Respect `prefers-color-scheme` for initial theme.
+- [x] **Theme Toggle Button**
+  - [x] Add a button with **🌙/☀️ icons** to switch themes.
+  - [x] Use `localStorage` to persist user preference.
+  - [x] Respect `prefers-color-scheme` for initial theme.
 
-- [ ] **CSS Variables for Themes**
-  - [ ] Define `--ruri-light-bg`, `--ruri-light-primary-rgb`, etc.
-  - [ ] Override `:root` variables in `[data-theme="light"]`.
+- [x] **CSS Variables for Themes**
+  - [x] Define `--ruri-light-bg`, `--ruri-light-primary-rgb`, etc.
+  - [x] Override `:root` variables in `[data-theme="light"]`.
 
-- [ ] **JavaScript Logic**
-  - [ ] Add `toggleTheme()` function to switch between `light` and `dark`.
-  - [ ] Apply theme on page load (check `localStorage` and system preference).
+- [x] **JavaScript Logic**
+  - [x] Add `toggleTheme()` function to switch between `light` and `dark`.
+  - [x] Apply theme on page load (check `localStorage` and system preference).
 
-- [ ] **Test Theme Switching**
-  - [ ] Verify all components adapt to theme changes.
-  - [ ] Test persistence across page reloads.
+- [x] **Test Theme Switching**
+  - [x] Verify all components adapt to theme changes.
+  - [x] Test persistence across page reloads.
 
 #### **Code Examples:**
 
@@ -206,20 +210,20 @@ themeToggle.addEventListener('click', toggleTheme);
 
 #### **Tasks:**
 
-- [ ] **`<RuriNav>` Component**
-  - [ ] Implement a **sticky navigation HUD** with `backdrop-filter`.
-  - [ ] Add **mobile drawer** with HTMX class-swapping.
-  - [ ] Test responsiveness and View Transitions.
+- [x] **`<RuriNav>` Component**
+  - [x] Implement a **sticky navigation HUD** with `backdrop-filter`.
+  - [x] Add **mobile drawer** with HTMX class-swapping.
+  - [x] Test responsiveness and View Transitions.
 
-- [ ] **`<RuriHero>` Component**
-  - [ ] Create a **full-height hero section** with parallax grids.
-  - [ ] Add **glowing/shadowed text** for the "Mission Briefing" heading.
-  - [ ] Ensure background grids animate smoothly.
+- [x] **`<RuriHero>` Component**
+  - [x] Create a **full-height hero section** with parallax grids.
+  - [x] Add **glowing/shadowed text** for the "Mission Briefing" heading.
+  - [x] Ensure background grids animate smoothly.
 
-- [ ] **`<RuriBento>` Component**
-  - [ ] Build an **asymmetrical grid** with notched tiles.
-  - [ ] Implement **mouse-tracking gradients** (throttled with `requestAnimationFrame`).
-  - [ ] Test performance on low-end devices.
+- [x] **`<RuriBento>` Component**
+  - [x] Build an **asymmetrical grid** with notched tiles.
+  - [x] Implement **mouse-tracking gradients** (throttled with `requestAnimationFrame`).
+  - [x] Test performance on low-end devices.
 
 #### **Code Examples:**
 
@@ -277,10 +281,11 @@ themeToggle.addEventListener('click', toggleTheme);
 - [ ] **`<RuriMetrics>` Component**
   - [ ] Implement **real-time numerical readouts** with HTMX SSE.
   - [ ] Add `<ruri-ticker>` Web Component for smooth number transitions.
+  - [ ] Add `aria-live` regions for screen reader announcements.
 
 - [ ] **`<RuriTabs>` Component**
   - [ ] Build **server-side state tabs** with Hono + HTMX.
-  - [ ] Add **roving tabindex** for keyboard navigation.
+  - [ ] Add **roving tabindex** and ARIA selected states for keyboard navigation.
 
 - [ ] **`<RuriFAQ>` Component**
   - [ ] Use native `<details>` and `<summary>` for zero-JS accordions.
@@ -310,33 +315,28 @@ themeToggle.addEventListener('click', toggleTheme);
 #### **Deliverables:**
 
 - Working `<RuriMetrics>`, `<RuriTabs>`, `<RuriFAQ>`, and `<RuriCTA>` components.
-- HTMX SSE and keyboard navigation fully functional.
+- Accessible keyboard navigation and ARIA state management fully functional.
 
 ---
 
-### **♿ Phase 5: Accessibility &amp; UX**
+### **♿ Phase 5: Accessibility Audit & UX Polish**
 
-**Objective:** Audit and refine **accessibility, keyboard navigation, and print mode**.
+**Objective:** Audit the implemented components for **accessibility, screen reader support, and print mode**.
 
 #### **Tasks:**
 
 - [ ] **Contrast Audit**
   - [ ] Validate all components with [APCA Contrast Calculator](https://www.myndex.com/APCA/).
-  - [ ] Adjust colors for **WCAG 3.0 compliance**.
+  - [ ] Adjust colors for **WCAG 3.0 compliance** if needed.
 
-- [ ] **Keyboard Navigation**
-  - [ ] Test all interactive elements with `Tab`, `Shift+Tab`, and arrow keys.
-  - [ ] Ensure **focus styles** are visible and distinct.
-
-- [ ] **Screen Reader Testing**
-  - [ ] Verify announcements in **NVDA** (Windows) and **VoiceOver** (macOS).
-  - [ ] Add `aria-live` regions for dynamic updates (e.g., `<RuriMetrics>`).
+- [ ] **Screen Reader & Keyboard Testing**
+  - [ ] Verify focus styles and keyboard trap prevention across all interactive elements.
+  - [ ] Test announcements in **NVDA** (Windows) and **VoiceOver** (macOS).
 
 - [ ] **Print Mode**
   - [ ] Test `@media print` styles for all components.
   - [ ] Ensure **inverted colors** and **solid borders** render correctly.
 
-- [ ] **Reduced Motion**
   - [ ] Test with `prefers-reduced-motion: reduce`.
   - [ ] Add a **global toggle** for animations (stored in `localStorage`).
 
@@ -417,14 +417,14 @@ themeToggle.addEventListener('click', toggleTheme);
 ## 🎯 **Success Criteria**
 
 - **Phase 1 (Core Foundation):**
-  - [ ] `<RuriPanel>`, `<RuriText>`, and `<RuriButton>` work in both light/dark modes.
-  - [ ] Manual testing confirms visual consistency.
+  - [x] `<RuriPanel>`, `<RuriText>`, and `<RuriButton>` work in both light/dark modes.
+  - [x] Manual testing confirms visual consistency.
 - **Phase 2 (Theme System):**
-  - [ ] Theme toggle persists across sessions.
-  - [ ] All components adapt to theme changes.
+  - [x] Theme toggle persists across sessions.
+  - [x] All components adapt to theme changes.
 - **Phase 3 (Core Components):**
-  - [ ] `<RuriNav>`, `<RuriHero>`, and `<RuriBento>` are fully functional.
-  - [ ] Mouse-tracking and parallax effects are smooth.
+  - [x] `<RuriNav>`, `<RuriHero>`, and `<RuriBento>` are fully functional.
+  - [x] Mouse-tracking and parallax effects are smooth.
 - **Phase 4 (Advanced Components):**
   - [ ] `<RuriMetrics>`, `<RuriTabs>`, `<RuriFAQ>`, and `<RuriCTA>` work as expected.
   - [ ] HTMX SSE and keyboard navigation are fully functional.
@@ -478,3 +478,33 @@ themeToggle.addEventListener('click', toggleTheme);
 
 **Next Steps:**  
 Start with **Phase 0: Setup** and **Phase 1: Core Foundation** to establish the base. Once the panel, text, and button are working in both modes, proceed to **Phase 2: Theme System**.
+
+---
+
+## 📋 **Future Backlog: Missing Primitives (Kiwi UI Parity)**
+
+To match the functional parity of a standard UI kit like Kiwi UI while retaining Ruri's high-fidelity sci-fi aesthetic, the following atomic primitives are backlog candidates:
+
+### **Control Panels (Action & Inputs)**
+- [ ] **`<RuriInput>`**: Inline text input styled as command-line entry.
+- [ ] **`<RuriTextarea>`**: Text area box for larger console logs.
+- [ ] **`<RuriCheckbox>`**: Notched checkbox grid that fills with a crosshair (`+` or `x`).
+- [ ] **`<RuriSwitch>`**: Tactical toggle flips (`[ ON / OFF ]`).
+- [ ] **`<RuriSlider>`**: Calibration slider indicators for levels and thresholds.
+
+### **Data Scaffolding (Structure & Layout)**
+- [ ] **`<RuriTable>`**: Matrix telemetry grids for listing system states and files.
+- [ ] **`<RuriSeparator>`**: Notched divider lines (`---[ SECTION ]---`).
+- [ ] **`<RuriFooter>`**: Bottom diagnostic console bar with grid indicators.
+
+### **Alerts & Disclosure (Readouts)**
+- [ ] **`<RuriBadge>`**: Glowing status tags (`[ SYS.OK ]`, `[ WARN.03 ]`).
+- [ ] **`<RuriProgress>`**: Segmented neon bar charts representing loading/charge.
+- [ ] **`<RuriAlert>`**: Alert warnings displaying hazard overlay patterns (`///`).
+
+### **HUD Context (Overlays)**
+- [ ] **`<RuriDialog>`**: System overlay panels for prompts and confirmations.
+- [ ] **`<RuriTooltip>`**: Coordinate detail descriptions on hover.
+
+### **Telemetry Visuals**
+- [ ] **`<RuriChart>`**: SVG line and bar vector charts for graphing data metrics.

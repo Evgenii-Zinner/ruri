@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Share+Tech+Mono&family=Inter:wght@300..700&display=swap');
+
 /* ==========================================================================
    🌌 RURI UI DESIGN SYSTEM CORE CSS CONFIGURATION
    ========================================================================== */
@@ -14,16 +16,69 @@
   --ruri-primary-rgb: 0, 195, 255;
   --ruri-oled: #000000;
   --ruri-void-bg: var(--ruri-oled);
+  --ruri-text-color: #ffffff;
 
   /* Light Mode Tokens */
   --ruri-light-bg: #ffffff;
   --ruri-light-primary-rgb: 0, 100, 200; /* Darker variant for shadows */
+
+  /* Mathematically perfect zero-overlap small flat-topped hex grid (31.2px x 18px tile) */
+  --ruri-hex-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31.2' height='18' viewBox='0 0 31.2 18'%3E%3Cpath d='M0 9 L5.2 0 L15.6 0 L20.8 9 L15.6 18 L5.2 18 Z M20.8 9 L31.2 9' stroke='rgba(0, 195, 255, 0.08)' stroke-width='0.6' fill='none'/%3E%3C/svg%3E");
 }
 
 /* Light Mode Overrides */
 [data-theme="light"] {
   --ruri-void-bg: var(--ruri-light-bg);
   --ruri-primary-rgb: var(--ruri-light-primary-rgb);
+  --ruri-text-color: #000000;
+  --ruri-hex-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31.2' height='18' viewBox='0 0 31.2 18'%3E%3Cpath d='M0 9 L5.2 0 L15.6 0 L20.8 9 L15.6 18 L5.2 18 Z M20.8 9 L31.2 9' stroke='rgba(0, 100, 200, 0.05)' stroke-width='0.6' fill='none'/%3E%3C/svg%3E");
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ruri-void-bg);
+  color: var(--ruri-text-color);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(var(--ruri-primary-rgb), 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--ruri-hex-grid);
+  background-size: 31.2px 18px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.35;
+  animation: ruri-grid-breath 12s ease-in-out infinite alternate;
+}
+
+@keyframes ruri-grid-breath {
+  0% { opacity: 0.22; }
+  50% { opacity: 0.5; }
+  100% { opacity: 0.22; }
+}
+
+h1, h2, h3, h4, h5, h6, .font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-mono, pre, code, .font-tech {
+  font-family: 'Share Tech Mono', monospace;
 }
 
 /* OKLCH Engine Registration */
@@ -52,44 +107,160 @@
 .ruri-panel-wrapper {
   position: relative;
   z-index: 1;
-  /* Hardware acceleration for the glow/shadow paint layer */
   transform: translateZ(0);
   will-change: filter;
-  transition: filter 0.3s ease-out;
+  transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Dark Mode: Glowing Effect */
 :root:not([data-theme="light"]) .ruri-panel-wrapper {
-  filter: drop-shadow(0 0 4px rgba(var(--ruri-primary-rgb), 0.15));
+  filter: drop-shadow(0 2px 8px rgba(var(--ruri-primary-rgb), 0.08));
 }
 
 :root:not([data-theme="light"]) .ruri-panel-wrapper:hover,
 :root:not([data-theme="light"]) .ruri-panel-wrapper:focus-within {
-  filter: drop-shadow(0 0 12px rgba(var(--ruri-primary-rgb), 0.6));
+  filter: drop-shadow(0 6px 20px rgba(var(--ruri-primary-rgb), 0.35));
 }
 
 /* Light Mode: Subtle Shadow Effect */
 [data-theme="light"] .ruri-panel-wrapper {
-  filter: drop-shadow(0 0 4px rgba(var(--ruri-light-primary-rgb), 0.15));
+  filter: drop-shadow(0 2px 6px rgba(var(--ruri-light-primary-rgb), 0.06));
 }
 
 [data-theme="light"] .ruri-panel-wrapper:hover,
 [data-theme="light"] .ruri-panel-wrapper:focus-within {
-  filter: drop-shadow(0 0 8px rgba(var(--ruri-light-primary-rgb), 0.3));
+  filter: drop-shadow(0 4px 16px rgba(var(--ruri-light-primary-rgb), 0.14));
 }
 
-/* The actual panel background (performs the physical clipping) */
+/* The actual panel background */
 .ruri-panel-bg {
+  position: relative;
   width: 100%;
   height: 100%;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
-  background: var(--ruri-void-bg);
+  background: rgba(2, 6, 12, 0.75);
   border: 1px solid rgba(var(--ruri-primary-rgb), 0.2);
+  box-shadow: inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.03);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Light Mode: Adjust border for visibility */
+.ruri-panel-wrapper:hover .ruri-panel-bg {
+  border-color: rgba(var(--ruri-primary-rgb), 0.6);
+  box-shadow: 
+    0 0 6px rgba(var(--ruri-primary-rgb), 0.15),
+    inset 0 0 20px rgba(var(--ruri-primary-rgb), 0.1);
+}
+
+/* Light theme overrides */
 [data-theme="light"] .ruri-panel-bg {
-  border: 1px solid rgba(var(--ruri-light-primary-rgb), 0.2);
+  border-color: rgba(var(--ruri-light-primary-rgb), 0.18);
+  background: rgba(240, 245, 255, 0.45);
+  box-shadow: inset 0 0 10px rgba(var(--ruri-light-primary-rgb), 0.02);
+}
+
+[data-theme="light"] .ruri-panel-wrapper:hover .ruri-panel-bg {
+  border-color: rgba(var(--ruri-light-primary-rgb), 0.55);
+  box-shadow: 
+    0 1px 4px rgba(var(--ruri-light-primary-rgb), 0.08),
+    inset 0 0 14px rgba(var(--ruri-light-primary-rgb), 0.05);
+}
+
+/* ---- Panel Corner Accents ---- */
+.ruri-panel-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.4s ease;
+}
+
+.ruri-panel-corner.tl {
+  top: -1px; left: -1px;
+  border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+}
+.ruri-panel-corner.tr {
+  top: -1px; right: -1px;
+  border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+}
+.ruri-panel-corner.bl {
+  bottom: -1px; left: -1px;
+  border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+}
+.ruri-panel-corner.br {
+  bottom: -1px; right: -1px;
+  border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+}
+
+.ruri-panel-wrapper:hover .ruri-panel-corner {
+  border-color: var(--ruri-primary);
+}
+
+[data-theme="light"] .ruri-panel-corner {
+  border-color: rgba(var(--ruri-light-primary-rgb), 0.45);
+}
+
+[data-theme="light"] .ruri-panel-wrapper:hover .ruri-panel-corner {
+  border-color: rgb(var(--ruri-light-primary-rgb));
+}
+
+/* Grid overlay background inside panel */
+.ruri-panel-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--ruri-hex-grid);
+  background-size: 31.2px 18px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  transition: opacity 0.4s ease;
+}
+
+.ruri-panel-wrapper:hover .ruri-panel-bg::before {
+  opacity: 0.38;
+}
+
+/* Animated scanning laser line overlay inside panel */
+.ruri-panel-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--ruri-primary-rgb), 0.15), transparent);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.ruri-panel-wrapper:hover .ruri-panel-bg::after {
+  opacity: 1;
+  animation: ruri-panel-scan 3.5s linear infinite;
+}
+
+[data-theme="light"] .ruri-panel-bg::after {
+  background: linear-gradient(90deg, transparent, rgba(var(--ruri-light-primary-rgb), 0.1), transparent);
+}
+
+@keyframes ruri-panel-scan {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* Adjust anim target wrapper to make keyframe relative work */
+.ruri-panel-bg {
+  overflow: hidden;
+}
+
+.ruri-panel-bg > * {
+  position: relative;
+  z-index: 1;
 }
 
 
@@ -99,71 +270,119 @@
 
 .ruri-button {
   position: relative;
-  background: oklch(var(--ruri-l) var(--ruri-chroma) var(--ruri-primary-h));
-  border: none;
-  padding: 0.75rem 1.5rem;
-  color: white;
-  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   cursor: pointer;
-  overflow: hidden;
-  transition: --ruri-l 0.3s ease-out;
+  padding: 0.55rem 1.8rem;
+
+  /* Typography — thin, tracked, uppercase */
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+
+  /* The frame — a single, real, thin border */
+  border: 1px solid rgba(var(--ruri-primary-rgb), 0.3);
+  outline: none;
+  background: transparent;
+  color: var(--ruri-primary);
+
+  /* Transition everything smoothly */
+  transition:
+    border-color 0.3s ease,
+    background  0.3s ease,
+    box-shadow  0.3s ease,
+    color       0.3s ease;
 }
 
-.ruri-button:hover {
-  --ruri-l: 0.85;
-}
-
-/* Dark Mode: Glowing Button Jitter/Laser Scan */
-:root:not([data-theme="light"]) .ruri-button::before {
-  content: '';
+/* ---- Corner accent marks ---- */
+.ruri-btn-corner {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transform: translateX(-100%);
-  transition: transform 0.5s ease-out;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  transition: border-color 0.3s ease;
 }
 
-:root:not([data-theme="light"]) .ruri-button:hover::before {
-  transform: translateX(100%);
+.ruri-btn-corner.tl {
+  top: -1px; left: -1px;
+  border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+}
+.ruri-btn-corner.tr {
+  top: -1px; right: -1px;
+  border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+}
+.ruri-btn-corner.bl {
+  bottom: -1px; left: -1px;
+  border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+}
+.ruri-btn-corner.br {
+  bottom: -1px; right: -1px;
+  border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
+  border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
 
-/* Light Mode: Shadowed Button Laser Scan */
-[data-theme="light"] .ruri-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 0, 0, 0.1),
-    transparent
-  );
-  transform: translateX(-100%);
-  transition: transform 0.5s ease-out;
+/* ---- Label ---- */
+.ruri-btn-label {
+  position: relative;
+  z-index: 1;
 }
 
-[data-theme="light"] .ruri-button:hover::before {
-  transform: translateX(100%);
+/* ---- Hover / Focus ---- */
+.ruri-button:hover,
+.ruri-button:focus-visible {
+  border-color: rgba(var(--ruri-primary-rgb), 0.75);
+  background: rgba(var(--ruri-primary-rgb), 0.06);
+  box-shadow:
+    0 0 6px  rgba(var(--ruri-primary-rgb), 0.2),
+    0 0 20px rgba(var(--ruri-primary-rgb), 0.08),
+    inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.04);
 }
 
-/* Jitter Effect */
-.ruri-button.jitter:hover span {
-  animation: ruri-jitter 0.1s infinite alternate;
+.ruri-button:hover .ruri-btn-corner,
+.ruri-button:focus-visible .ruri-btn-corner {
+  border-color: var(--ruri-primary);
+}
+
+/* ---- Light theme ---- */
+[data-theme="light"] .ruri-button {
+  border-color: rgba(var(--ruri-light-primary-rgb), 0.3);
+  color: rgb(var(--ruri-light-primary-rgb));
+}
+
+[data-theme="light"] .ruri-btn-corner {
+  border-color: rgba(var(--ruri-light-primary-rgb), 0.45);
+}
+
+[data-theme="light"] .ruri-button:hover,
+[data-theme="light"] .ruri-button:focus-visible {
+  border-color: rgba(var(--ruri-light-primary-rgb), 0.7);
+  background: rgba(var(--ruri-light-primary-rgb), 0.05);
+  box-shadow:
+    0 1px 4px rgba(var(--ruri-light-primary-rgb), 0.12),
+    inset 0 0 10px rgba(var(--ruri-light-primary-rgb), 0.03);
+}
+
+[data-theme="light"] .ruri-button:hover .ruri-btn-corner,
+[data-theme="light"] .ruri-button:focus-visible .ruri-btn-corner {
+  border-color: rgb(var(--ruri-light-primary-rgb));
+}
+
+/* ---- Jitter variant ---- */
+.ruri-button.jitter:hover .ruri-btn-label {
+  animation: ruri-jitter 0.08s infinite alternate;
 }
 
 @keyframes ruri-jitter {
-  to { transform: translateX(1px); }
+  to { transform: translateX(0.5px); }
 }
 
 
@@ -219,30 +438,7 @@
    5. Bento Grid Layout
    ========================================================================== */
 
-.ruri-bento-item {
-  position: relative;
-  background: var(--ruri-void-bg);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-  transition: background 0.3s ease-out;
-}
 
-/* Dark Mode: Glowing Gradient */
-:root:not([data-theme="light"]) .ruri-bento-item {
-  background: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(var(--ruri-primary-rgb), 0.1) 0%,
-    transparent 50%
-  );
-}
-
-/* Light Mode: Shadowed Gradient */
-[data-theme="light"] .ruri-bento-item {
-  background: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(var(--ruri-light-primary-rgb), 0.05) 0%,
-    transparent 50%
-  );
-}
 
 
 /* ==========================================================================
@@ -259,3 +455,120 @@
     filter: none;
   }
 }
+
+/* ==========================================================================
+   7. Typography & Glows
+   ========================================================================== */
+
+.ruri-glow-text {
+  transition: text-shadow 0.3s ease, color 0.3s ease;
+}
+
+:root:not([data-theme="light"]) .ruri-glow-text {
+  color: var(--ruri-primary);
+  text-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.6);
+}
+
+[data-theme="light"] .ruri-glow-text {
+  color: rgb(var(--ruri-light-primary-rgb));
+  text-shadow: none; /* No shadow in light mode for crisp, highly readable text */
+}
+
+.ruri-shadow-text {
+  color: rgb(var(--ruri-light-primary-rgb));
+  text-shadow: 0 0 2px rgba(var(--ruri-light-primary-rgb), 0.15); /* Subtly defined shadow */
+}
+
+/* ==========================================================================
+   8. Layout, Nav & Hero
+   ========================================================================== */
+
+.ruri-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(2, 6, 12, 0.85);
+  border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.2);
+  padding: 1rem 2rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.ruri-nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--ruri-hex-grid);
+  background-size: 31.2px 18px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.25;
+}
+
+[data-theme="light"] .ruri-nav {
+  background: rgba(240, 245, 255, 0.75);
+  border-bottom: 1px solid rgba(var(--ruri-light-primary-rgb), 0.18);
+}
+
+.ruri-nav-toggle {
+  display: none;
+}
+
+.ruri-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ruri-nav-links a {
+  color: var(--ruri-text-color);
+  opacity: 0.7;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease, text-shadow 0.2s ease;
+}
+
+.ruri-nav-links a:hover {
+  opacity: 1;
+  text-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.5);
+}
+
+@media (max-width: 768px) {
+  .ruri-nav-toggle {
+    display: block;
+  }
+  .ruri-nav-links {
+    display: none;
+  }
+  body.nav-open .ruri-nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--ruri-void-bg);
+    border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.2);
+    padding: 1.5rem;
+    gap: 1rem;
+    view-transition-name: ruri-nav-drawer;
+  }
+}
+
+.ruri-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+
+
+
+
