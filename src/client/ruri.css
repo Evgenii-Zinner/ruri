@@ -265,6 +265,82 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 
 
 /* ==========================================================================
+   X. Dialogs & Tooltips
+   ========================================================================== */
+
+.ruri-dialog-backdrop {
+  animation: ruri-dialog-fade-in 0.2s ease-out forwards;
+}
+
+.ruri-dialog-container {
+  animation: ruri-dialog-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ruri-dialog-fade-in {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(4px); }
+}
+
+@keyframes ruri-dialog-slide-up {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ruri-tooltip-wrapper {
+  display: inline-block;
+}
+
+.ruri-tooltip-content {
+  /* positioning handled by JS */
+}
+
+.ruri-tooltip-content.show {
+  display: block !important;
+  animation: ruri-tooltip-fade-in 0.15s ease-out forwards;
+}
+
+@keyframes ruri-tooltip-fade-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Tooltip arrows */
+.ruri-tooltip-arrow {
+  position: absolute;
+  border-style: solid;
+  border-width: 1px;
+  z-index: -1;
+}
+
+.ruri-tooltip-content[data-pos="top"] .ruri-tooltip-arrow {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  border-color: transparent var(--ruri-primary) var(--ruri-primary) transparent;
+}
+
+.ruri-tooltip-content[data-pos="bottom"] .ruri-tooltip-arrow {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  border-color: var(--ruri-primary) transparent transparent var(--ruri-primary);
+}
+
+.ruri-tooltip-content[data-pos="left"] .ruri-tooltip-arrow {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-color: var(--ruri-primary) var(--ruri-primary) transparent transparent;
+}
+
+.ruri-tooltip-content[data-pos="right"] .ruri-tooltip-arrow {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-color: transparent transparent var(--ruri-primary) var(--ruri-primary);
+}
+
+/* ==========================================================================
    2. Interactive Elements (Buttons & Inputs)
    ========================================================================== */
 
