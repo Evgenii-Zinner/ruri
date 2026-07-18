@@ -1,7 +1,7 @@
 import 'virtual:uno.css'
 import './ruri.css'
-import '../../node_modules/jsxgraph/distrib/jsxgraph.css'
-import JXG from 'jsxgraph'
+import 'uplot/dist/uPlot.min.css'
+import uPlot from 'uplot'
 
 function initThemeToggle() {
   const themeToggle = document.getElementById('theme-toggle');
@@ -143,9 +143,9 @@ function initBentoTracking() {
 }
 
 function initCharts() {
-  const chartEls = document.querySelectorAll('.ruri-jxg-chart');
+  const chartEls = document.querySelectorAll('.ruri-uplot-chart');
 
-  // Read the primary color from CSS variables for use in JSXGraph
+  // Read the primary color from CSS variables for use in uPlot
   const rootStyles = getComputedStyle(document.documentElement);
   const primaryRgb = rootStyles.getPropertyValue('--ruri-primary-rgb').trim();
   const strokeColor = `rgb(${primaryRgb})`;
@@ -154,65 +154,40 @@ function initCharts() {
   chartEls.forEach((el) => {
     const container = el as HTMLElement;
     const type = container.dataset.chartType as 'line' | 'bar';
-    const data: number[] = JSON.parse(container.dataset.chartData || '[]');
-    if (!Array.isArray(data) || data.length === 0) return;
+    const rawData: number[] = JSON.parse(container.dataset.chartData || '[]');
+    if (!Array.isArray(rawData) || rawData.length === 0) return;
 
-    const maxVal = Math.max(...data);
-    const minVal = Math.min(...data, 0);
-    const padding = (maxVal - minVal) * 0.15 || 1;
+    // uPlot expects data as [xValues, yValues]
+    const xValues = rawData.map((_, i) => i);
+    const data: uPlot.AlignedData = [xValues, rawData];
 
-    // boundingbox: [xmin, ymax, xmax, ymin]
-    const board = JXG.JSXGraph.initBoard(container.id, {
-      boundingbox: [-0.5, maxVal + padding, data.length - 0.5, minVal - padding],
-      axis: false,
-      keepaspectratio: false,
-      showNavigation: false,
-      showCopyright: false,
-      showZoom: false,
-      showFullscreen: false,
-      grid: false,
-      pan: { enabled: false },
-      zoom: { enabled: false },
-    } as any);
+    const opts: uPlot.Options = {
+      width: container.clientWidth || 300,
+      height: container.clientHeight || 120,
+      axes: [
+        { show: false }, // Hide x axis
+        { show: false }  // Hide y axis
+      ],
+      legend: { show: false },
+      cursor: { show: false },
+      series: [
+        {},
+        {
+          stroke: strokeColor,
+          fill: type === 'line' ? fillColor : undefined,
+          width: 2,
+          paths: type === 'bar' ? uPlot.paths.bars!() : uPlot.paths.spline!(),
+        }
+      ],
+      padding: [0, 0, 0, 0], // Remove extra padding
+    };
 
-    // Force transparent background via JS
-    board.renderer.container.style.backgroundColor = 'transparent';
-
-    if (type === 'line') {
-      // Use JSXGraph chart element for line chart
-      board.create('chart', [data], {
-        chartStyle: 'line',
-        strokeColor: strokeColor,
-        strokeWidth: 2,
-        highlight: false,
-        fixed: true,
-      } as any);
-
-      // Add filled area underneath
-      const xCoords = data.map((_: number, i: number) => i);
-      board.create('curve', [
-        [...xCoords, data.length - 1, 0],
-        [...data, 0, 0],
-      ], {
-        strokeWidth: 0,
-        fillColor: fillColor,
-        fillOpacity: 1,
-        highlight: false,
-        fixed: true,
-      } as any);
-
-    } else if (type === 'bar') {
-      // Use JSXGraph chart element for bar chart
-      board.create('chart', [data], {
-        chartStyle: 'bar',
-        width: 0.6,
-        fillColor: fillColor,
-        fillOpacity: 1,
-        strokeColor: strokeColor,
-        highlight: false,
-        fixed: true,
-      } as any);
+    // For bar charts, configure fill and path specifically
+    if (type === 'bar') {
+       opts.series[1].fill = fillColor;
     }
+
+    new uPlot(opts, data, container);
   });
 }
 
