@@ -191,8 +191,136 @@ function initCharts() {
   });
 }
 
+function initDialogs() {
+  const getFocusableElements = (element: HTMLElement) => {
+    return Array.from(element.querySelectorAll(
+      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+    )) as HTMLElement[];
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const openDialog = document.querySelector('.ruri-dialog-backdrop:not(.hidden)');
+      if (openDialog) {
+        openDialog.classList.add('hidden');
+        openDialog.classList.remove('flex');
+      }
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.matches('[data-dialog-close]')) {
+      const dialog = target.closest('.ruri-dialog-backdrop');
+      if (dialog) {
+        dialog.classList.add('hidden');
+        dialog.classList.remove('flex');
+      }
+    }
+  });
+
+  // Focus trap on open
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+        const target = mutation.target as HTMLElement;
+        if (target.classList.contains('ruri-dialog-backdrop') && target.classList.contains('flex')) {
+          const focusable = getFocusableElements(target);
+          if (focusable.length > 0) {
+            focusable[0].focus();
+          }
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll('.ruri-dialog-backdrop').forEach((dialog) => {
+    observer.observe(dialog, { attributes: true });
+  });
+}
+
+function initTooltips() {
+  const tooltips = document.querySelectorAll('[data-ruri-tooltip]');
+
+  tooltips.forEach((wrapper) => {
+    const trigger = wrapper.querySelector('.ruri-tooltip-trigger');
+    const content = wrapper.querySelector('.ruri-tooltip-content') as HTMLElement;
+    if (!trigger || !content) return;
+
+    let timeout: ReturnType<typeof setTimeout>;
+    const delay = parseInt(wrapper.getAttribute('data-tooltip-delay') || '200', 10);
+
+    const show = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        content.classList.remove('hidden');
+        content.classList.add('show');
+
+        let pos = wrapper.getAttribute('data-tooltip-position') || 'top';
+
+        content.style.left = '';
+        content.style.top = '';
+        content.style.right = '';
+        content.style.bottom = '';
+        content.style.transform = '';
+
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const contentRect = content.getBoundingClientRect();
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        // Collision detection
+        if (pos === 'top' && wrapperRect.top - contentRect.height - 8 < 0) {
+          pos = 'bottom';
+        }
+        if (pos === 'bottom' && wrapperRect.bottom + contentRect.height + 8 > viewportHeight) {
+          pos = 'top';
+        }
+        if (pos === 'left' && wrapperRect.left - contentRect.width - 8 < 0) {
+          pos = 'right';
+        }
+        if (pos === 'right' && wrapperRect.right + contentRect.width + 8 > viewportWidth) {
+          pos = 'left';
+        }
+
+        content.setAttribute('data-pos', pos);
+
+        if (pos === 'top') {
+          content.style.bottom = '100%';
+          content.style.left = '50%';
+          content.style.transform = 'translate(-50%, -8px)';
+        } else if (pos === 'bottom') {
+          content.style.top = '100%';
+          content.style.left = '50%';
+          content.style.transform = 'translate(-50%, 8px)';
+        } else if (pos === 'left') {
+          content.style.right = '100%';
+          content.style.top = '50%';
+          content.style.transform = 'translate(-8px, -50%)';
+        } else if (pos === 'right') {
+          content.style.left = '100%';
+          content.style.top = '50%';
+          content.style.transform = 'translate(8px, -50%)';
+        }
+      }, delay);
+    };
+
+    const hide = () => {
+      clearTimeout(timeout);
+      content.classList.add('hidden');
+      content.classList.remove('show');
+    };
+
+    trigger.addEventListener('mouseenter', show);
+    trigger.addEventListener('mouseleave', hide);
+    trigger.addEventListener('focus', show);
+    trigger.addEventListener('blur', hide);
+  });
+}
 initThemeToggle();
 initTabs();
 initMotionToggle();
 initBentoTracking();
 initCharts();
+initDialogs();
+initTooltips();
