@@ -850,3 +850,6 @@ button:focus-visible {
   opacity: 0;
   transition: opacity 200ms ease-out;
 }
+
+/* uPlot specific overrides */
+.uplot, .uplot * { background: transparent !important; border: none; }
