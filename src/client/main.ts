@@ -142,24 +142,96 @@ function initBentoTracking() {
   });
 }
 
+// Expose global chart instances mapping
+declare global {
+  interface Window {
+    ruriCharts: Record<string, uPlot>;
+  }
+}
+window.ruriCharts = window.ruriCharts || {};
+(window as any).uPlot = uPlot; // Expose uPlot globally for inline scripts
+
 function initCharts() {
   const chartEls = document.querySelectorAll('.ruri-uplot-chart');
 
   // Read the primary color from CSS variables for use in uPlot
   const rootStyles = getComputedStyle(document.documentElement);
   const primaryRgb = rootStyles.getPropertyValue('--ruri-primary-rgb').trim();
-  const strokeColor = `rgb(${primaryRgb})`;
-  const fillColor = `rgba(${primaryRgb}, 0.25)`;
+  const defaultStrokeColor = `rgb(${primaryRgb})`;
 
   chartEls.forEach((el) => {
     const container = el as HTMLElement;
     const type = container.dataset.chartType as 'line' | 'bar';
-    const rawData: number[] = JSON.parse(container.dataset.chartData || '[]');
+    const rawData: any[] = JSON.parse(container.dataset.chartData || '[]');
     if (!Array.isArray(rawData) || rawData.length === 0) return;
 
-    // uPlot expects data as [xValues, yValues]
-    const xValues = rawData.map((_, i) => i);
-    const data: uPlot.AlignedData = [xValues, rawData];
+    let colors: string[] = [];
+    if (container.dataset.chartColors) {
+      colors = JSON.parse(container.dataset.chartColors);
+    }
+    let fillOpacities: number[] = [];
+    if (container.dataset.chartFillOpacities) {
+      fillOpacities = JSON.parse(container.dataset.chartFillOpacities);
+    }
+
+    const isMultiSeries = Array.isArray(rawData[0]);
+
+    let uPlotData: uPlot.AlignedData;
+
+    if (isMultiSeries) {
+      const xValues = rawData[0].map((_: any, i: number) => i);
+      uPlotData = [xValues, ...rawData] as uPlot.AlignedData;
+    } else {
+      const xValues = rawData.map((_, i) => i);
+      uPlotData = [xValues, rawData as number[]] as uPlot.AlignedData;
+    }
+
+    const series: uPlot.Series[] = [{}]; // First series is X axis
+    const dataSeriesCount = isMultiSeries ? rawData.length : 1;
+
+    for (let i = 0; i < dataSeriesCount; i++) {
+      let strokeColor = defaultStrokeColor;
+      if (colors && colors[i]) {
+        strokeColor = colors[i];
+      } else if (i > 0 && isMultiSeries) {
+         // rudimentary distinct colors for multi-series if none provided
+         const hue = (i * 137.508) % 360;
+         strokeColor = `hsl(${hue}, 70%, 50%)`;
+      }
+
+      let fillColor: string | undefined = undefined;
+      let opacity = 0.25;
+      if (fillOpacities && fillOpacities[i] !== undefined) {
+        opacity = fillOpacities[i];
+      }
+
+      if (type === 'bar' || type === 'line') {
+        if (opacity === 0) {
+          fillColor = undefined;
+        } else {
+          // If strokeColor is rgb/rgba/hsl, try to handle it roughly, otherwise just use default
+          if (strokeColor.startsWith('rgb(')) {
+             const rgbValues = strokeColor.substring(4, strokeColor.length-1);
+             fillColor = `rgba(${rgbValues}, ${opacity})`;
+          } else if (strokeColor.startsWith('hsl(')) {
+             const hslValues = strokeColor.substring(4, strokeColor.length-1);
+             fillColor = `hsla(${hslValues}, ${opacity})`;
+          } else if (strokeColor === defaultStrokeColor) {
+             fillColor = `rgba(${primaryRgb}, ${opacity})`;
+          } else {
+             // fallback logic
+             fillColor = strokeColor;
+          }
+        }
+      }
+
+      series.push({
+        stroke: strokeColor,
+        fill: fillColor,
+        width: 2,
+        paths: type === 'bar' ? uPlot.paths.bars!() : uPlot.paths.spline!(),
+      });
+    }
 
     const opts: uPlot.Options = {
       width: container.clientWidth || 300,
@@ -170,24 +242,19 @@ function initCharts() {
       ],
       legend: { show: false },
       cursor: { show: false },
-      series: [
-        {},
-        {
-          stroke: strokeColor,
-          fill: type === 'line' ? fillColor : undefined,
-          width: 2,
-          paths: type === 'bar' ? uPlot.paths.bars!() : uPlot.paths.spline!(),
-        }
-      ],
+      series: series,
       padding: [0, 0, 0, 0], // Remove extra padding
     };
 
-    // For bar charts, configure fill and path specifically
-    if (type === 'bar') {
-       opts.series[1].fill = fillColor;
+    // Clean up previous instance if replacing
+    if (container.id && window.ruriCharts[container.id]) {
+      window.ruriCharts[container.id].destroy();
     }
 
-    new uPlot(opts, data, container);
+    const chart = new uPlot(opts, uPlotData, container);
+    if (container.id) {
+       window.ruriCharts[container.id] = chart;
+    }
   });
 }
 
