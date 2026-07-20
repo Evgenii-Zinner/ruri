@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { getCookie, setCookie } from 'hono/cookie'
+import { renderDiagramsPage } from './diagrams'
 import {
   RuriPanel,
   RuriText,
@@ -23,8 +24,8 @@ const app = new Hono()
 
 function renderPage(isNavOpen: boolean) {
   const links = [
-    { href: '#', label: 'Systems' },
-    { href: '#', label: 'Telemetry' },
+    { href: '/', label: 'Systems' },
+    { href: '/diagrams', label: 'Telemetry' },
     { href: '#', label: 'Diagnostics' }
   ]
 
@@ -322,6 +323,11 @@ function renderPage(isNavOpen: boolean) {
 app.get('/', (c) => {
   setCookie(c, 'nav-open', 'false')
   return c.html(renderPage(false))
+})
+
+app.get('/diagrams', (c) => {
+  setCookie(c, 'nav-open', 'false')
+  return c.html(renderDiagramsPage(false))
 })
 
 app.get('/api/metrics', (c) => {
