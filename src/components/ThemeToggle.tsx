@@ -1,9 +1,9 @@
-export interface RuriThemeToggleProps {
+export interface ThemeToggleProps {
   class?: string
   [key: string]: any
 }
 
-export function RuriThemeToggle({ class: className = '', ...props }: RuriThemeToggleProps) {
+export function ThemeToggle({ class: className = '', ...props }: ThemeToggleProps) {
   return (
     <button id="theme-toggle" class={`ruri-button group ${className}`.trim()} aria-label="Toggle theme" {...props}>
       <span class="ruri-btn-corner tl" aria-hidden="true"></span>

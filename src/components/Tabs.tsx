@@ -6,14 +6,14 @@ export interface TabItem {
   content: Child
 }
 
-export interface RuriTabsProps {
+export interface TabsProps {
   tabs: TabItem[]
   activeTabId?: string
   class?: string
   [key: string]: any
 }
 
-export function RuriTabs({ tabs, activeTabId, class: className = '', ...props }: RuriTabsProps) {
+export function Tabs({ tabs, activeTabId, class: className = '', ...props }: TabsProps) {
   const defaultActive = activeTabId || (tabs.length > 0 ? tabs[0].id : '')
 
   return (

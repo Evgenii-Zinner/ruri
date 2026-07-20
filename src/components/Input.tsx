@@ -1,4 +1,4 @@
-export interface RuriInputProps {
+export interface InputProps {
   class?: string
   value?: string
   onChange?: any
@@ -10,12 +10,12 @@ export interface RuriInputProps {
   [key: string]: any
 }
 
-export function RuriInput({
+export function Input({
   class: className = '',
   type = 'text',
   prefix = '>',
   ...props
-}: RuriInputProps) {
+}: InputProps) {
   const containerClass = `relative flex items-center bg-ruriVoid border border-ruriPrimary/30 px-3 py-2 transition-all duration-300 focus-within:border-ruriPrimary focus-within:shadow-[0_0_10px_rgba(var(--ruri-light-primary-rgb),0.5)] font-mono text-sm text-ruriPrimary ${className}`.trim()
 
   return (

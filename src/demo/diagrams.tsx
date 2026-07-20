@@ -1,13 +1,13 @@
 import {
-  RuriNav,
-  RuriText,
-  RuriThemeToggle,
-  RuriThemeScript,
-  RuriMotionToggle,
-  RuriHero,
-  RuriBento,
-  RuriBentoItem,
-  RuriChart
+  Nav,
+  Text,
+  ThemeToggle,
+  ThemeScript,
+  MotionToggle,
+  Hero,
+  Bento,
+  BentoItem,
+  Chart
 } from '../index'
 
 export function renderDiagramsPage(isNavOpen: boolean) {
@@ -23,54 +23,54 @@ export function renderDiagramsPage(isNavOpen: boolean) {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Ruri UI - Diagrams & Telemetry</title>
-        <RuriThemeScript />
+        <ThemeScript />
         <script type="module" src="/src/client/main.ts"></script>
         <script src="https://unpkg.com/htmx.org@1.9.10"></script>
       </head>
       <body class={`${isNavOpen ? 'nav-open' : ''}`.trim()}>
-        <RuriNav
-          brand={<RuriText as="span" class="font-light tracking-widest text-sm font-sans uppercase text-ruriPrimary">🌌 Ruri.sys</RuriText>}
+        <Nav
+          brand={<Text as="span" class="font-light tracking-widest text-sm font-sans uppercase text-ruriPrimary">🌌 Ruri.sys</Text>}
           links={links}
         >
-          <RuriThemeToggle class="ml-4" />
-          <RuriMotionToggle class="ml-2" />
-        </RuriNav>
+          <ThemeToggle class="ml-4" />
+          <MotionToggle class="ml-2" />
+        </Nav>
 
-        <RuriHero
+        <Hero
           title="Telemetry & Diagrams"
           description="Comprehensive testing ground for all chart types, multi-series data, and performance stress tests powered by µPlot."
         >
-        </RuriHero>
+        </Hero>
 
         <main class="max-w-7xl mx-auto px-6 mt-12 pb-16 space-y-16">
           {/* Line Charts */}
           <section>
-            <RuriText as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+            <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
               Line Charts
-            </RuriText>
-            <RuriBento class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <RuriBentoItem title="Single Line (Default Color)">
+            </Text>
+            <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <BentoItem title="Single Line (Default Color)">
                 <div class="mt-4">
-                  <RuriChart
+                  <Chart
                     data={[10, 15, 13, 20, 18, 25, 22, 30]}
                     type="line"
                     height={150}
                   />
                 </div>
-              </RuriBentoItem>
-              <RuriBentoItem title="Single Line (Custom Color)">
+              </BentoItem>
+              <BentoItem title="Single Line (Custom Color)">
                 <div class="mt-4">
-                  <RuriChart
+                  <Chart
                     data={[30, 22, 25, 18, 20, 13, 15, 10]}
                     type="line"
                     height={150}
                     colors={['rgb(244, 63, 94)']} // Rose color
                   />
                 </div>
-              </RuriBentoItem>
-              <RuriBentoItem title="Multi-Line (Auto Colors)" class="md:col-span-2">
+              </BentoItem>
+              <BentoItem title="Multi-Line (Auto Colors)" class="md:col-span-2">
                 <div class="mt-4">
-                  <RuriChart
+                  <Chart
                     data={[
                       [5, 10, 15, 20, 25, 30, 35, 40],
                       [40, 35, 30, 25, 20, 15, 10, 5],
@@ -81,11 +81,11 @@ export function renderDiagramsPage(isNavOpen: boolean) {
                     fillOpacities={[0, 0, 0]} // Transparent fill to show only lines
                   />
                 </div>
-              </RuriBentoItem>
-              <RuriBentoItem title="Stress Test (10,000 Points)">
-                <RuriText class="text-xs opacity-70 mb-4">Verifying µPlot's performance capabilities with a large dataset.</RuriText>
+              </BentoItem>
+              <BentoItem title="Stress Test (10,000 Points)">
+                <Text class="text-xs opacity-70 mb-4">Verifying µPlot's performance capabilities with a large dataset.</Text>
                 <div class="mt-4" id="stress-test-container">
-                  <RuriText class="text-xs opacity-50 italic">Generating 10k points on mount...</RuriText>
+                  <Text class="text-xs opacity-50 italic">Generating 10k points on mount...</Text>
                   <script dangerouslySetInnerHTML={{ __html: `
                     (function() {
                       // Defer execution slightly to not block initial render
@@ -131,19 +131,19 @@ export function renderDiagramsPage(isNavOpen: boolean) {
                     })();
                   `}} />
                 </div>
-              </RuriBentoItem>
-            </RuriBento>
+              </BentoItem>
+            </Bento>
           </section>
 
           {/* Area & Bar Charts */}
           <section>
-            <RuriText as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+            <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
               Area & Bar Charts
-            </RuriText>
-            <RuriBento class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <RuriBentoItem title="Area Chart (Varying Opacity)">
+            </Text>
+            <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <BentoItem title="Area Chart (Varying Opacity)">
                 <div class="mt-4">
-                  <RuriChart
+                  <Chart
                     data={[
                       [10, 30, 20, 50, 40, 70],
                       [5, 15, 10, 25, 20, 35]
@@ -154,19 +154,19 @@ export function renderDiagramsPage(isNavOpen: boolean) {
                     fillOpacities={[0.5, 0.2]}
                   />
                 </div>
-              </RuriBentoItem>
-              <RuriBentoItem title="Standard Bar Chart">
+              </BentoItem>
+              <BentoItem title="Standard Bar Chart">
                 <div class="mt-4">
-                  <RuriChart
+                  <Chart
                     data={[45, 25, 60, 35, 80, 50]}
                     type="bar"
                     height={150}
                   />
                 </div>
-              </RuriBentoItem>
-              <RuriBentoItem title="Multi-Series Bar Chart" class="md:col-span-2">
+              </BentoItem>
+              <BentoItem title="Multi-Series Bar Chart" class="md:col-span-2">
                 <div class="mt-4">
-                  <RuriChart
+                  <Chart
                     data={[
                       [20, 40, 30, 60, 50],
                       [30, 20, 50, 40, 70]
@@ -177,20 +177,20 @@ export function renderDiagramsPage(isNavOpen: boolean) {
                     fillOpacities={[0.6, 0.6]}
                   />
                 </div>
-              </RuriBentoItem>
-            </RuriBento>
+              </BentoItem>
+            </Bento>
           </section>
 
           {/* Live Data & Stress Testing */}
           <section>
-            <RuriText as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+            <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
               Performance & Live Simulation
-            </RuriText>
-            <RuriBento class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <RuriBentoItem title="Live Data Stream (Client Simulation)">
-                <RuriText class="text-xs opacity-70 mb-4">Simulating high-frequency data push via client script.</RuriText>
+            </Text>
+            <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <BentoItem title="Live Data Stream (Client Simulation)">
+                <Text class="text-xs opacity-70 mb-4">Simulating high-frequency data push via client script.</Text>
                 <div class="mt-4">
-                  <RuriChart
+                  <Chart
                     id="live-chart-demo"
                     data={[Array(50).fill(0)]}
                     type="line"
@@ -214,8 +214,8 @@ export function renderDiagramsPage(isNavOpen: boolean) {
                     })();
                   `}} />
                 </div>
-              </RuriBentoItem>
-            </RuriBento>
+              </BentoItem>
+            </Bento>
           </section>
         </main>
       </body>

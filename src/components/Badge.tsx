@@ -1,18 +1,18 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriBadgeProps {
+export interface BadgeProps {
   children?: Child
   class?: string
   variant?: 'success' | 'warning' | 'danger' | 'neutral' | 'default'
   [key: string]: any
 }
 
-export function RuriBadge({
+export function Badge({
   children,
   class: className = '',
   variant = 'default',
   ...props
-}: RuriBadgeProps) {
+}: BadgeProps) {
   // Map variants to specific text/glow colors
   let colorClass = 'text-ruriPrimary border-ruriPrimary/30 bg-ruriPrimary/10' // default
 

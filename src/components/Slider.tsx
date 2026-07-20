@@ -1,4 +1,4 @@
-export interface RuriSliderProps {
+export interface SliderProps {
   min?: number | string
   max?: number | string
   step?: number | string
@@ -10,7 +10,7 @@ export interface RuriSliderProps {
   [key: string]: any
 }
 
-export function RuriSlider({
+export function Slider({
   min = 0,
   max = 100,
   step = 1,
@@ -20,7 +20,7 @@ export function RuriSlider({
   id,
   class: className = '',
   ...props
-}: RuriSliderProps) {
+}: SliderProps) {
   // Since we use zero-JS, styling the actual thumb position needs dynamic tracking which we can't easily do in server-side JSX for a raw range input pseudo-element.
   // Instead, we create a stylized track and use a native <input type="range"> over it with custom CSS.
   // To keep it simple and perfectly aligned with UnoCSS/Hono without external CSS dependencies, we use inline styles for the slider thumb and track.

@@ -1,16 +1,16 @@
-export interface RuriSeparatorProps {
+export interface SeparatorProps {
   label?: string
   variant?: 'default' | 'notched' | 'dashed'
   class?: string
   [key: string]: any
 }
 
-export function RuriSeparator({
+export function Separator({
   label,
   variant = 'default',
   class: className = '',
   ...props
-}: RuriSeparatorProps) {
+}: SeparatorProps) {
   return (
     <div class={`flex items-center w-full py-4 ${className}`.trim()} {...props}>
       {variant === 'default' && (

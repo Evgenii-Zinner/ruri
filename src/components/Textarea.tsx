@@ -1,4 +1,4 @@
-export interface RuriTextareaProps {
+export interface TextareaProps {
   class?: string
   value?: string
   onChange?: any
@@ -9,11 +9,11 @@ export interface RuriTextareaProps {
   [key: string]: any
 }
 
-export function RuriTextarea({
+export function Textarea({
   class: className = '',
   rows = 4,
   ...props
-}: RuriTextareaProps) {
+}: TextareaProps) {
   const containerClass = `relative flex bg-ruriVoid border border-ruriPrimary/30 p-3 transition-all duration-300 focus-within:border-ruriPrimary focus-within:shadow-[0_0_10px_rgba(var(--ruri-light-primary-rgb),0.5)] font-mono text-sm text-ruriPrimary ${className}`.trim()
 
   return (

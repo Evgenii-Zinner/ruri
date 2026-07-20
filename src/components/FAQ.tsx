@@ -1,22 +1,22 @@
 import type { Child } from 'hono/jsx'
-import { RuriPanel } from './RuriPanel'
+import { Panel } from './Panel'
 
 export interface FAQItem {
   question: string
   answer: Child
 }
 
-export interface RuriFAQProps {
+export interface FAQProps {
   items: FAQItem[]
   class?: string
   [key: string]: any
 }
 
-export function RuriFAQ({ items, class: className = '', ...props }: RuriFAQProps) {
+export function FAQ({ items, class: className = '', ...props }: FAQProps) {
   return (
     <div class={`ruri-faq flex flex-col w-full gap-4 ${className}`.trim()} {...props}>
       {items.map((item, idx) => (
-        <RuriPanel key={idx} class="ruri-faq-panel">
+        <Panel key={idx} class="ruri-faq-panel">
           <details class="group/faq w-full">
             {/* FAQ Summary Header */}
             <summary class="ruri-faq-summary flex justify-between items-center cursor-pointer list-none select-none font-sans text-[13px] font-light tracking-wide py-1 text-ruriText focus:outline-none">
@@ -32,7 +32,7 @@ export function RuriFAQ({ items, class: className = '', ...props }: RuriFAQProps
               {item.answer}
             </div>
           </details>
-        </RuriPanel>
+        </Panel>
       ))}
     </div>
   )

@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriDialogProps {
+export interface DialogProps {
   children?: Child
   class?: string
   title?: string
@@ -10,7 +10,7 @@ export interface RuriDialogProps {
   [key: string]: any
 }
 
-export function RuriDialog({
+export function Dialog({
   children,
   class: className = '',
   title,
@@ -18,7 +18,7 @@ export function RuriDialog({
   position = 'center',
   id,
   ...props
-}: RuriDialogProps) {
+}: DialogProps) {
   const alignClass = position === 'center' ? 'items-center justify-center' : 'items-start justify-center pt-20'
   const displayClass = isOpen ? 'flex' : 'hidden'
 

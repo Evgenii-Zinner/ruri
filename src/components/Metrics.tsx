@@ -1,7 +1,7 @@
 import type { Child } from 'hono/jsx'
-import { RuriPanel } from './RuriPanel'
+import { Panel } from './Panel'
 
-export interface RuriMetricCardProps {
+export interface MetricCardProps {
   label: Child
   value: Child
   unit?: string
@@ -12,7 +12,7 @@ export interface RuriMetricCardProps {
   [key: string]: any
 }
 
-export function RuriMetricCard({
+export function MetricCard({
   label,
   value,
   unit = '',
@@ -21,7 +21,7 @@ export function RuriMetricCard({
   progress,
   class: className = '',
   ...props
-}: RuriMetricCardProps) {
+}: MetricCardProps) {
   const isUp = trendType === 'up'
   const isDown = trendType === 'down'
   
@@ -32,7 +32,7 @@ export function RuriMetricCard({
       : 'opacity-50'
 
   return (
-    <RuriPanel class={`ruri-metric-card ${className}`.trim()} {...props}>
+    <Panel class={`ruri-metric-card ${className}`.trim()} {...props}>
       <div class="flex flex-col gap-2">
         {/* Header Label & Trend Status */}
         <div class="flex justify-between items-center text-[10px] font-mono uppercase tracking-widest opacity-60">
@@ -67,6 +67,6 @@ export function RuriMetricCard({
           </div>
         )}
       </div>
-    </RuriPanel>
+    </Panel>
   )
 }

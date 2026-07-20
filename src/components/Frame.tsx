@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriFrameProps {
+export interface FrameProps {
   children?: Child
   variant?: 'chamfer' | 'sci-fi' | 'corners'
   class?: string
@@ -10,7 +10,7 @@ export interface RuriFrameProps {
   [key: string]: any
 }
 
-export function RuriFrame({
+export function Frame({
   children,
   variant = 'chamfer',
   class: className = '',
@@ -18,7 +18,7 @@ export function RuriFrame({
   contentClass = 'p-5 flex-1 w-full flex flex-col',
   title,
   ...props
-}: RuriFrameProps) {
+}: FrameProps) {
   const isChamfer = variant === 'chamfer'
   const isSciFi = variant === 'sci-fi'
   const isCorners = variant === 'corners'

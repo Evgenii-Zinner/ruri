@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriSwitchProps {
+export interface CheckboxProps {
   checked?: boolean
   disabled?: boolean
   label?: Child
@@ -11,7 +11,7 @@ export interface RuriSwitchProps {
   [key: string]: any
 }
 
-export function RuriSwitch({
+export function Checkbox({
   checked = false,
   disabled = false,
   label,
@@ -20,7 +20,7 @@ export function RuriSwitch({
   id,
   class: className = '',
   ...props
-}: RuriSwitchProps) {
+}: CheckboxProps) {
   return (
     <label class={`relative inline-flex items-center gap-3 cursor-pointer group ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`.trim()}>
       <input
@@ -34,16 +34,17 @@ export function RuriSwitch({
         {...props}
       />
 
-      {/* Switch Track */}
+      {/* Checkbox Box */}
       <div
-        class="relative flex items-center w-12 h-6 transition-colors duration-300"
+        class="relative flex items-center justify-center w-5 h-5 transition-colors duration-200"
         style={{
           border: '1px solid rgba(var(--ruri-primary-rgb), 0.4)',
           backgroundColor: 'rgba(2, 6, 12, 0.6)'
         }}
       >
-        {/* Track border override on checked/hover */}
-        <div class="absolute inset-0 border border-transparent peer-checked:border-ruriPrimary group-hover:border-ruriPrimary transition-colors duration-300"></div>
+
+        {/* Interactive Border Override (via a pseudo element or extra div to handle peer-checked nicely without JS) */}
+        <div class="absolute inset-0 border border-transparent peer-checked:border-ruriPrimary group-hover:border-ruriPrimary transition-colors duration-200"></div>
 
         {/* Notches / Corner Accents */}
         <span class="absolute -top-[1px] -left-[1px] w-[3px] h-[3px] border-t border-l border-ruriPrimary"></span>
@@ -51,14 +52,12 @@ export function RuriSwitch({
         <span class="absolute -bottom-[1px] -left-[1px] w-[3px] h-[3px] border-b border-l border-ruriPrimary"></span>
         <span class="absolute -bottom-[1px] -right-[1px] w-[3px] h-[3px] border-b border-r border-ruriPrimary"></span>
 
-        {/* Toggle Indicator Background (glowing when active) */}
-        <div class="absolute left-0 w-1/2 h-full bg-ruriPrimary/10 opacity-0 peer-checked:opacity-100 peer-checked:translate-x-full transition-all duration-300"></div>
-
-        {/* Toggle Thumb / Handle */}
-        <div class="absolute left-1 w-4 h-4 bg-ruriPrimary/60 peer-checked:bg-ruriPrimary transition-all duration-300 transform peer-checked:translate-x-[24px]"
-             style={{ filter: 'drop-shadow(0 0 2px rgba(var(--ruri-primary-rgb), 0.6))' }}>
-           {/* Decorative center line on thumb */}
-           <div class="absolute inset-0 m-auto w-[2px] h-2 bg-black/50"></div>
+        {/* The Crosshair (visible when checked) */}
+        <div class="absolute inset-0 flex items-center justify-center opacity-0 peer-checked:opacity-100 transition-opacity duration-200 text-ruriPrimary"
+             style={{ filter: 'drop-shadow(0 0 4px rgba(var(--ruri-primary-rgb), 0.8))' }}>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1.5" />
+          </svg>
         </div>
       </div>
 
