@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriHeroProps {
+export interface HeroProps {
   title?: Child
   description?: Child
   children?: Child
@@ -8,7 +8,7 @@ export interface RuriHeroProps {
   [key: string]: any
 }
 
-export function RuriHero({ title, description, children, class: className = '', ...props }: RuriHeroProps) {
+export function Hero({ title, description, children, class: className = '', ...props }: HeroProps) {
   return (
     <section class={`ruri-hero ${className}`.trim()} {...props}>
       <div class="z-1 space-y-6 max-w-4xl px-6 text-center">

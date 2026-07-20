@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriPanelProps {
+export interface PanelProps {
   children?: Child
   class?: string
   title?: string
@@ -8,13 +8,13 @@ export interface RuriPanelProps {
   [key: string]: any
 }
 
-export function RuriPanel({
+export function Panel({
   children,
   class: className = '',
   title,
   status = 'SYS.ON // LNK.A',
   ...props
-}: RuriPanelProps) {
+}: PanelProps) {
   return (
     <div class={`ruri-panel-wrapper relative group flex flex-col w-full ${className}`.trim()} {...props}>
       {/* High-fidelity Corner accents directly on the borders */}

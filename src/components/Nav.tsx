@@ -1,19 +1,19 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriNavLink {
+export interface NavLink {
   href: string
   label: string
 }
 
-export interface RuriNavProps {
+export interface NavProps {
   brand?: Child
-  links?: RuriNavLink[]
+  links?: NavLink[]
   children?: Child
   class?: string
   [key: string]: any
 }
 
-export function RuriNav({ brand, links = [], children, class: className = '', ...props }: RuriNavProps) {
+export function Nav({ brand, links = [], children, class: className = '', ...props }: NavProps) {
   return (
     <nav class={`ruri-nav ${className}`.trim()} {...props}>
       <div class="flex justify-between items-center w-full max-w-7xl mx-auto">

@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriButtonProps {
+export interface ButtonProps {
   children?: Child
   class?: string
   jitter?: boolean
@@ -8,13 +8,13 @@ export interface RuriButtonProps {
   [key: string]: any
 }
 
-export function RuriButton({
+export function Button({
   children,
   class: className = '',
   jitter = false,
   type = 'button',
   ...props
-}: RuriButtonProps) {
+}: ButtonProps) {
   const buttonClass = `ruri-button group ${jitter ? 'jitter' : ''} ${className}`.trim()
 
   return (

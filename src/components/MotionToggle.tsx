@@ -1,9 +1,9 @@
-export interface RuriMotionToggleProps {
+export interface MotionToggleProps {
   class?: string
   [key: string]: any
 }
 
-export function RuriMotionToggle({ class: className = '', ...props }: RuriMotionToggleProps) {
+export function MotionToggle({ class: className = '', ...props }: MotionToggleProps) {
   return (
     <button id="motion-toggle" class={`ruri-button group ${className}`.trim()} aria-label="Toggle animations" {...props}>
       <span class="ruri-btn-corner tl" aria-hidden="true"></span>

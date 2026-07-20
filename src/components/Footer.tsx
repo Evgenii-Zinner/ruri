@@ -1,18 +1,18 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriFooterProps {
+export interface FooterProps {
   children?: Child
   status?: string
   class?: string
   [key: string]: any
 }
 
-export function RuriFooter({
+export function Footer({
   children,
   status = 'SYS.OK',
   class: className = '',
   ...props
-}: RuriFooterProps) {
+}: FooterProps) {
   return (
     <footer class={`w-full border-t border-ruriPrimary/30 bg-ruriVoidBg bg-opacity-90 backdrop-blur-md sticky bottom-0 z-50 px-6 py-2 flex items-center justify-between font-mono text-xs text-ruriText/60 ${className}`.trim()} {...props}>
       <div class="flex items-center gap-4">

@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriAlertProps {
+export interface AlertProps {
   title?: string
   children?: Child
   variant?: 'danger' | 'warning' | 'info' | 'default'
@@ -8,13 +8,13 @@ export interface RuriAlertProps {
   [key: string]: any
 }
 
-export function RuriAlert({
+export function Alert({
   title,
   children,
   variant = 'default',
   class: className = '',
   ...props
-}: RuriAlertProps) {
+}: AlertProps) {
   let baseColorClass = 'text-ruriPrimary border-ruriPrimary'
   let bgClass = 'bg-ruriPrimary/10'
   let stripeColor = 'rgba(var(--ruri-primary-rgb), 0.15)'

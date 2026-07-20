@@ -1,4 +1,4 @@
-export interface RuriChartProps {
+export interface ChartProps {
   data: number[] | number[][]
   type?: 'line' | 'bar'
   class?: string
@@ -9,7 +9,7 @@ export interface RuriChartProps {
   [key: string]: any
 }
 
-export function RuriChart({ data, type = 'line', class: className = '', height = 120, colors, fillOpacities, id, ...props }: RuriChartProps) {
+export function Chart({ data, type = 'line', class: className = '', height = 120, colors, fillOpacities, id, ...props }: ChartProps) {
   // Generate a reasonably unique ID for uPlot to bind to
   const internalId = id || `uplot-${Math.random().toString(36).substr(2, 9)}`
 

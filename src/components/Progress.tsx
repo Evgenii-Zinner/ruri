@@ -1,4 +1,4 @@
-export interface RuriProgressProps {
+export interface ProgressProps {
   value: number
   max?: number
   variant?: 'success' | 'warning' | 'danger' | 'default'
@@ -7,14 +7,14 @@ export interface RuriProgressProps {
   [key: string]: any
 }
 
-export function RuriProgress({
+export function Progress({
   value,
   max = 100,
   variant = 'default',
   class: className = '',
   segments = 10,
   ...props
-}: RuriProgressProps) {
+}: ProgressProps) {
   let colorClass = 'bg-ruriPrimary shadow-[0_0_8px_rgba(var(--ruri-primary-rgb),0.8)]'
   let dimColorClass = 'bg-ruriPrimary/20'
 

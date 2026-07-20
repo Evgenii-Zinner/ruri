@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 
-export interface RuriTooltipProps {
+export interface TooltipProps {
   children?: Child
   content: string | Child
   position?: 'top' | 'bottom' | 'left' | 'right'
@@ -9,14 +9,14 @@ export interface RuriTooltipProps {
   [key: string]: any
 }
 
-export function RuriTooltip({
+export function Tooltip({
   children,
   content,
   position = 'top',
   delay = 200,
   class: className = '',
   ...props
-}: RuriTooltipProps) {
+}: TooltipProps) {
   return (
     <div
       class={`ruri-tooltip-wrapper inline-block relative ${className}`}

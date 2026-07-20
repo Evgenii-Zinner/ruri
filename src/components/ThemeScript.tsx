@@ -1,4 +1,4 @@
-export function RuriThemeScript() {
+export function ThemeScript() {
   const code = `
     (function() {
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
