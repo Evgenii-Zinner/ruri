@@ -1,5 +1,6 @@
 import type { Child } from 'hono/jsx'
 import { Panel } from './Panel'
+import { stretchedHexClipSmall } from './constants'
 
 export interface MetricCardProps {
   label: Child
@@ -59,12 +60,10 @@ export function MetricCard({
           const stepSize = 100 / 20 
           const steppedPercentage = Math.round(clamped / stepSize) * stepSize
           
-          const stretchedHexClip = 'polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%)'
-          
           return (
             <div class={`relative w-full h-[8px] mt-3 ${trendColor}`} aria-hidden="true">
               {/* Track & Fill Wrapper */}
-              <div class="absolute inset-0" style={{ clipPath: stretchedHexClip }}>
+              <div class="absolute inset-0" style={{ clipPath: stretchedHexClipSmall }}>
                 <div class="absolute inset-0 bg-current opacity-15" />
                 <div 
                   class="absolute left-0 top-0 bottom-0 bg-current transition-all duration-300 ease-out"
@@ -84,7 +83,7 @@ export function MetricCard({
                 <div 
                   class="w-full h-full bg-current"
                   style={{
-                    clipPath: stretchedHexClip,
+                    clipPath: stretchedHexClipSmall,
                     filter: 'drop-shadow(0 0 4px currentColor)'
                   }}
                 />

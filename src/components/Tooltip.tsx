@@ -1,4 +1,5 @@
 import type { Child } from 'hono/jsx'
+import { Corners } from './Corners'
 
 export interface TooltipProps {
   children?: Child
@@ -33,10 +34,7 @@ export function Tooltip({
         role="tooltip"
       >
         <div class="ruri-panel-wrapper relative group flex flex-col bg-black/90 border border-ruriPrimary/40 shadow-[0_0_10px_rgba(var(--ruri-primary-rgb),0.3)] px-3 py-1.5 rounded-sm whitespace-nowrap text-xs font-mono text-ruriText">
-          <span class="ruri-panel-corner tl !w-1 !h-1" aria-hidden="true"></span>
-          <span class="ruri-panel-corner tr !w-1 !h-1" aria-hidden="true"></span>
-          <span class="ruri-panel-corner bl !w-1 !h-1" aria-hidden="true"></span>
-          <span class="ruri-panel-corner br !w-1 !h-1" aria-hidden="true"></span>
+          <Corners variant="panel" class="!w-1 !h-1" />
 
           <div class="relative z-1">
             {content}

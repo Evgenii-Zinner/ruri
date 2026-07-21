@@ -41,57 +41,6 @@ export function Slider({
       </div>
 
       {/* Actual Range Input */}
-      {/* We use a custom class 'ruri-range-input' that we could define in CSS, but here we inline the webkit/moz overrides to stay within the component as much as possible, or rely on a wrapper.
-          Given we can't inject global CSS directly from this file easily, we use appearance-none and some clever styling. */}
-      <style>{`
-        .ruri-slider-input {
-          -webkit-appearance: none;
-          appearance: none;
-          background: transparent;
-          cursor: pointer;
-        }
-        .ruri-slider-input:focus {
-          outline: none;
-        }
-        /* Webkit Thumb */
-        .ruri-slider-input::-webkit-slider-thumb {
-          -webkit-appearance: none;
-          appearance: none;
-          margin-top: -6px; /* Centers thumb on the track */
-          background-color: rgb(var(--ruri-primary-rgb));
-          height: 16px;
-          width: 8px;
-          border: 1px solid rgba(255, 255, 255, 0.8);
-          box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.8);
-          border-radius: 0;
-          cursor: pointer;
-        }
-        /* Moz Thumb */
-        .ruri-slider-input::-moz-range-thumb {
-          background-color: rgb(var(--ruri-primary-rgb));
-          height: 16px;
-          width: 8px;
-          border: 1px solid rgba(255, 255, 255, 0.8);
-          box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.8);
-          border-radius: 0;
-          cursor: pointer;
-        }
-        /* Webkit Track */
-        .ruri-slider-input::-webkit-slider-runnable-track {
-          width: 100%;
-          height: 2px;
-          cursor: pointer;
-          background: transparent;
-        }
-        /* Moz Track */
-        .ruri-slider-input::-moz-range-track {
-          width: 100%;
-          height: 2px;
-          cursor: pointer;
-          background: transparent;
-        }
-      `}</style>
-
       <input
         type="range"
         min={min}

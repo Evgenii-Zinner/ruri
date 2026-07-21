@@ -1,4 +1,5 @@
 import type { Child } from 'hono/jsx'
+import { Corners } from './Corners'
 
 export interface PanelProps {
   children?: Child
@@ -18,10 +19,7 @@ export function Panel({
   return (
     <div class={`ruri-panel-wrapper relative group flex flex-col w-full ${className}`.trim()} {...props}>
       {/* High-fidelity Corner accents directly on the borders */}
-      <span class="ruri-panel-corner tl" aria-hidden="true"></span>
-      <span class="ruri-panel-corner tr" aria-hidden="true"></span>
-      <span class="ruri-panel-corner bl" aria-hidden="true"></span>
-      <span class="ruri-panel-corner br" aria-hidden="true"></span>
+      <Corners variant="panel" />
 
       <div class="ruri-panel-bg overflow-hidden flex flex-col h-full w-full">
         {/* HUD Header Bar */}

@@ -1,9 +1,10 @@
 import type { Child } from 'hono/jsx'
+import { getVariantClasses, type ThemeVariant } from './theme'
 
 export interface AlertProps {
   title?: string
   children?: Child
-  variant?: 'danger' | 'warning' | 'info' | 'default'
+  variant?: ThemeVariant | 'default' | 'danger' | 'warning' | 'info'
   class?: string
   [key: string]: any
 }
@@ -15,23 +16,7 @@ export function Alert({
   class: className = '',
   ...props
 }: AlertProps) {
-  let baseColorClass = 'text-ruriPrimary border-ruriPrimary'
-  let bgClass = 'bg-ruriPrimary/10'
-  let stripeColor = 'rgba(var(--ruri-primary-rgb), 0.15)'
-
-  if (variant === 'danger') {
-    baseColorClass = 'text-[#f43f5e] border-[#f43f5e]'
-    bgClass = 'bg-[#f43f5e]/10'
-    stripeColor = 'rgba(244, 63, 94, 0.15)'
-  } else if (variant === 'warning') {
-    baseColorClass = 'text-[#f59e0b] border-[#f59e0b]'
-    bgClass = 'bg-[#f59e0b]/10'
-    stripeColor = 'rgba(245, 158, 11, 0.15)'
-  } else if (variant === 'info') {
-    baseColorClass = 'text-[#00c3ff] border-[#00c3ff]' // using a generic cyan for info
-    bgClass = 'bg-[#00c3ff]/10'
-    stripeColor = 'rgba(0, 195, 255, 0.15)'
-  }
+  const { baseColorClass, bgClass, stripeColor } = getVariantClasses(variant)
 
   // Create SVG data URI for stripes based on color
   const stripeBg = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='${encodeURIComponent(stripeColor)}' stroke-width='10'/%3E%3C/svg%3E")`
