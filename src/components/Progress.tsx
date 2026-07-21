@@ -40,8 +40,6 @@ export function Progress({
 
   // The stretched flat-top hex shape
   const stretchedHexClip = 'polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%)'
-  // The regular flat-top hex shape for the pulsing head
-  const normalHexClip = 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)'
 
   return (
     <div class={`flex flex-col gap-2 ${className}`.trim()} {...props}>

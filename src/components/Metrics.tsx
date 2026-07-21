@@ -60,7 +60,6 @@ export function MetricCard({
           const steppedPercentage = Math.round(clamped / stepSize) * stepSize
           
           const stretchedHexClip = 'polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%)'
-          const normalHexClip = 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)'
           
           return (
             <div class={`relative w-full h-[8px] mt-3 ${trendColor}`} aria-hidden="true">
