@@ -1,4 +1,5 @@
 import type { Child } from 'hono/jsx'
+import { Corners } from './Corners'
 
 export interface ButtonProps {
   children?: Child
@@ -20,10 +21,7 @@ export function Button({
   return (
     <button type={type} class={buttonClass} {...props}>
       {/* Corner accent marks — small L-shapes that emphasise each corner */}
-      <span class="ruri-btn-corner tl" aria-hidden="true"></span>
-      <span class="ruri-btn-corner tr" aria-hidden="true"></span>
-      <span class="ruri-btn-corner bl" aria-hidden="true"></span>
-      <span class="ruri-btn-corner br" aria-hidden="true"></span>
+      <Corners variant="button" />
 
       <span class="ruri-btn-label">{children}</span>
     </button>
