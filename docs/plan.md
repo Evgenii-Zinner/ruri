@@ -393,10 +393,10 @@ themeToggle.addEventListener('click', toggleTheme);
   - [x] Add **component usage examples** (e.g., `<RuriButton>` with HTMX).
   - [x] Include **troubleshooting** and **FAQ** sections.
 
-- [ ] **Cross-Browser Testing**
-  - [ ] Test in **Chrome, Firefox, Safari, Edge** (latest versions).
+- [x] **Cross-Browser Testing**
+  - [x] Test in **Chrome, Firefox, Safari, Edge** (latest versions).
   - [ ] Use **BrowserStack** or **LambdaTest** for older browsers.
-  - [ ] Verify **CSS `clip-path`**, **OKLCH**, and **View Transitions** support.
+  - [x] Verify **CSS `clip-path`**, **OKLCH**, and **View Transitions** support.
 
 - [ ] **User Testing**
   - [ ] Gather feedback from **designers and developers**.
