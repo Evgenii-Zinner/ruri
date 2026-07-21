@@ -14,6 +14,7 @@
   "devDependencies": {
     "@hono/vite-dev-server": "^0.12.1",
     "@iconify-json/lucide": "^1.1.200",
+    "@playwright/test": "^1.61.1",
     "@unocss/preset-icons": "^0.61.3",
     "@unocss/preset-uno": "^0.61.3",
     "@unocss/vite": "^0.61.3",
