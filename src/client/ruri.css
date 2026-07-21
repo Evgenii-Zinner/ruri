@@ -56,6 +56,13 @@ body {
   overflow-x: hidden;
 }
 
+/* Futuristic neon selection highlight */
+::selection {
+  background-color: rgba(var(--ruri-primary-rgb), 0.25);
+  color: var(--ruri-text-color);
+  text-shadow: 0 0 4px rgba(var(--ruri-primary-rgb), 0.6);
+}
+
 body::before {
   content: '';
   position: fixed;
@@ -1020,6 +1027,46 @@ button:focus-visible {
 .ruri-spinner-cell {
   animation: ruri-hex-pulse 1.2s infinite ease-in-out;
   transform-origin: center;
+}
+
+/* ==========================================================================
+   14b. Blinking Status Badge (Soft Breathing & Sharp Alert Flash)
+   ========================================================================== */
+@keyframes ruri-badge-blink-soft-anim {
+  0%, 100% {
+    opacity: 0.45;
+    box-shadow: none;
+    filter: none;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+}
+
+.ruri-badge-blink-soft {
+  animation: ruri-badge-blink-soft-anim 2.2s infinite ease-in-out;
+}
+
+@keyframes ruri-badge-blink-sharp-anim {
+  0%, 49% {
+    opacity: 0.35;
+    box-shadow: none;
+    filter: none;
+    transform: scale(1);
+  }
+  50%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+    filter: drop-shadow(0 0 4px currentColor);
+    transform: scale(1.05); /* Dynamic attention scale */
+  }
+}
+
+.ruri-badge-blink-sharp {
+  animation: ruri-badge-blink-sharp-anim 1s infinite steps(1); /* Sharp emergency alert */
+  display: inline-flex;
 }
 
 /* ==========================================================================

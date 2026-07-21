@@ -30,12 +30,37 @@ export function renderFeedbackPage(isNavOpen: boolean) {
             Badges
           </Text>
           <Panel title="System Status Tags">
-            <div class="flex flex-wrap gap-4">
-              <Badge variant="default">Default</Badge>
-              <Badge variant="neutral">Neutral</Badge>
-              <Badge variant="success">Online</Badge>
-              <Badge variant="warning">Standby</Badge>
-              <Badge variant="danger">Offline</Badge>
+            <div class="space-y-6">
+              <div>
+                <Text class="text-xs opacity-60 mb-3 font-mono">Normal State</Text>
+                <div class="flex flex-wrap gap-4">
+                  <Badge variant="default">Default</Badge>
+                  <Badge variant="neutral">Neutral</Badge>
+                  <Badge variant="success">Online</Badge>
+                  <Badge variant="warning">Standby</Badge>
+                  <Badge variant="danger">Offline</Badge>
+                </div>
+              </div>
+              <div>
+                <Text class="text-xs opacity-60 mb-3 font-mono">Glowing State</Text>
+                <div class="flex flex-wrap gap-4">
+                  <Badge variant="default" glow>Default</Badge>
+                  <Badge variant="neutral" glow>Neutral</Badge>
+                  <Badge variant="success" glow>Online</Badge>
+                  <Badge variant="warning" glow>Standby</Badge>
+                  <Badge variant="danger" glow>Offline</Badge>
+                </div>
+              </div>
+              <div>
+                <Text class="text-xs opacity-60 mb-3 font-mono">Blinking / Alerting State</Text>
+                <div class="flex flex-wrap gap-4">
+                  <Badge variant="default" blink>Default</Badge>
+                  <Badge variant="neutral" blink>Neutral</Badge>
+                  <Badge variant="success" blink>Online</Badge>
+                  <Badge variant="warning" blink>Standby</Badge>
+                  <Badge variant="danger" blink>Offline</Badge>
+                </div>
+              </div>
             </div>
           </Panel>
         </section>
