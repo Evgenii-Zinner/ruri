@@ -1,9 +1,9 @@
 import { Layout } from '../Layout'
 import { Text, Input, Textarea, Checkbox, Switch, Slider, Panel } from '../../index'
 
-export function renderFormsPage(isNavOpen: boolean) {
+export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
   return (
-    <Layout isNavOpen={isNavOpen} title="Form Controls" description="Input fields, toggles, and interactive form elements." pageTitle="Forms - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Form Controls" description="Input fields, toggles, and interactive form elements." pageTitle="Forms - Ruri UI">
       <div class="space-y-16">
         <section>
           <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">

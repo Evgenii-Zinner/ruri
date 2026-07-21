@@ -1,9 +1,9 @@
 import { Layout } from '../Layout'
 import { Text, Alert, Badge, Progress, Panel } from '../../index'
 
-export function renderFeedbackPage(isNavOpen: boolean) {
+export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "") {
   return (
-    <Layout isNavOpen={isNavOpen} title="Feedback Systems" description="Alerts, badges, and progress indicators." pageTitle="Feedback - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Feedback Systems" description="Alerts, badges, and progress indicators." pageTitle="Feedback - Ruri UI">
       <div class="space-y-16">
         <section>
           <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">

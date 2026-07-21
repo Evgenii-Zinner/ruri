@@ -1,9 +1,9 @@
 import { Layout } from '../Layout'
 import { Text, Dialog, Tooltip, Panel, Button } from '../../index'
 
-export function renderOverlaysPage(isNavOpen: boolean) {
+export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "") {
   return (
-    <Layout isNavOpen={isNavOpen} title="Overlays & Modals" description="Floating UI elements and interactive dialogs." pageTitle="Overlays - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Overlays & Modals" description="Floating UI elements and interactive dialogs." pageTitle="Overlays - Ruri UI">
       <div class="space-y-16">
 
         <section>

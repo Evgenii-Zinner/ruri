@@ -1,9 +1,9 @@
 import { Layout } from '../Layout'
 import { Text, Hero, Panel } from '../../index'
 
-export function renderTypographyPage(isNavOpen: boolean) {
+export function renderTypographyPage(isNavOpen: boolean, currentPath: string = "") {
   return (
-    <Layout isNavOpen={isNavOpen} pageTitle="Typography - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} pageTitle="Typography - Ruri UI">
       <div class="space-y-12">
         <Hero
           title="Typography Subsystem"

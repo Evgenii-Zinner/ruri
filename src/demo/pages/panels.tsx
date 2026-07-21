@@ -1,7 +1,7 @@
 import { Layout } from '../Layout'
 import { Panel, Text, Tabs, FAQ, Badge, Button, Progress, Table, TableHead, TableBody, TableRow, TableHeader, TableCell, Bento, BentoItem } from '../../index'
 
-export function renderPanelsPage(isNavOpen: boolean) {
+export function renderPanelsPage(isNavOpen: boolean, currentPath: string = "") {
   const demoTabs = [
     {
       id: 'specs',
@@ -50,7 +50,7 @@ export function renderPanelsPage(isNavOpen: boolean) {
   ]
 
   return (
-    <Layout isNavOpen={isNavOpen} title="Panel Containers" description="Modular HUD panels, sci-fi cut shapes, and tactical status modules." pageTitle="Panels - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Panel Containers" description="Modular HUD panels, sci-fi cut shapes, and tactical status modules." pageTitle="Panels - Ruri UI">
       <section class="space-y-12">
         {/* Section 1: Geometric Panel Shapes */}
         <div>
