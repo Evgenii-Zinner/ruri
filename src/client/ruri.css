@@ -1040,6 +1040,51 @@ button:focus-visible {
 }
 
 /* ==========================================================================
+   13b. Corner Accents Positioning Rules
+   ========================================================================== */
+.ruri-panel-corner,
+.ruri-btn-corner {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  pointer-events: none;
+  color: rgb(var(--ruri-primary-rgb));
+  z-index: 10;
+}
+
+.ruri-panel-corner.tl,
+.ruri-btn-corner.tl {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+}
+
+.ruri-panel-corner.tr,
+.ruri-btn-corner.tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+
+.ruri-panel-corner.bl,
+.ruri-btn-corner.bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+}
+
+.ruri-panel-corner.br,
+.ruri-btn-corner.br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+
+/* ==========================================================================
    14. Hex Spinner
    ========================================================================== */
 @keyframes ruri-hex-pulse {

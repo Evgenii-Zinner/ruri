@@ -483,44 +483,64 @@ function initDialogs() {
     )) as HTMLElement[];
   };
 
+  const closeDialog = (dialog: HTMLElement, action: 'ok' | 'cancel' | 'abort') => {
+    dialog.classList.add('hidden');
+    dialog.classList.remove('flex');
+    dialog.dispatchEvent(new CustomEvent('ruri:dialog-close', { 
+      bubbles: true, 
+      detail: { action } 
+    }));
+  };
+
+  const openDialog = (dialog: HTMLElement) => {
+    dialog.classList.remove('hidden');
+    dialog.classList.add('flex');
+    dialog.dispatchEvent(new CustomEvent('ruri:dialog-open', { bubbles: true }));
+    const focusable = getFocusableElements(dialog);
+    if (focusable.length > 0) {
+      focusable[0].focus();
+    }
+  };
+
+  // Keyboard Escape Key listener (Abort state)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      const openDialog = document.querySelector('.ruri-dialog-backdrop:not(.hidden)');
-      if (openDialog) {
-        openDialog.classList.add('hidden');
-        openDialog.classList.remove('flex');
-      }
+      const openDialogs = document.querySelectorAll('.ruri-dialog-backdrop.flex, [data-ruri-dialog].flex');
+      openDialogs.forEach((dialog) => {
+        closeDialog(dialog as HTMLElement, 'abort');
+      });
     }
   });
 
+  // Global click delegate for triggers and close actions
   document.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement;
-    if (target.matches('[data-dialog-close]')) {
-      const dialog = target.closest('.ruri-dialog-backdrop');
-      if (dialog) {
-        dialog.classList.add('hidden');
-        dialog.classList.remove('flex');
-      }
-    }
-  });
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
 
-  // Focus trap on open
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        const target = mutation.target as HTMLElement;
-        if (target.classList.contains('ruri-dialog-backdrop') && target.classList.contains('flex')) {
-          const focusable = getFocusableElements(target);
-          if (focusable.length > 0) {
-            focusable[0].focus();
-          }
+    // Trigger button: [data-ruri-dialog-trigger="id"] or label[for="id"]
+    const trigger = target.closest('[data-ruri-dialog-trigger], label[for]') as HTMLElement | null;
+    if (trigger) {
+      const modalId = trigger.getAttribute('data-ruri-dialog-trigger') || trigger.getAttribute('for');
+      if (modalId) {
+        const dialog = document.getElementById(modalId);
+        if (dialog && (dialog.classList.contains('ruri-dialog-backdrop') || dialog.hasAttribute('data-ruri-dialog'))) {
+          e.preventDefault();
+          openDialog(dialog);
+          return;
         }
       }
-    });
-  });
+    }
 
-  document.querySelectorAll('.ruri-dialog-backdrop').forEach((dialog) => {
-    observer.observe(dialog, { attributes: true });
+    // Close button: [data-ruri-dialog-close] or [data-dialog-close]
+    const closeBtn = target.closest('[data-ruri-dialog-close], [data-dialog-close]') as HTMLElement | null;
+    if (closeBtn) {
+      const dialog = closeBtn.closest('.ruri-dialog-backdrop, [data-ruri-dialog]') as HTMLElement | null;
+      if (dialog) {
+        e.preventDefault();
+        const actionState = (closeBtn.getAttribute('data-ruri-dialog-close') || 'abort') as 'ok' | 'cancel' | 'abort';
+        closeDialog(dialog, actionState);
+      }
+    }
   });
 }
 

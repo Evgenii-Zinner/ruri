@@ -5,7 +5,6 @@ export interface TooltipProps {
   children?: Child
   content: string | Child
   position?: 'top' | 'bottom' | 'left' | 'right'
-  delay?: number
   class?: string
   [key: string]: any
 }
@@ -14,34 +13,34 @@ export function Tooltip({
   children,
   content,
   position = 'top',
-  delay = 200,
   class: className = '',
   ...props
 }: TooltipProps) {
+  const positionClasses = {
+    top: 'bottom-full left-1/2 -translate-x-1/2 mb-2.5',
+    bottom: 'top-full left-1/2 -translate-x-1/2 mt-2.5',
+    left: 'right-full top-1/2 -translate-y-1/2 mr-2.5',
+    right: 'left-full top-1/2 -translate-y-1/2 ml-2.5',
+  }[position] || 'bottom-full left-1/2 -translate-x-1/2 mb-2.5'
+
   return (
     <div
-      class={`ruri-tooltip-wrapper inline-block relative ${className}`}
-      data-ruri-tooltip
-      data-tooltip-position={position}
-      data-tooltip-delay={delay}
+      class={`group/tooltip inline-block relative ${className}`.trim()}
       {...props}
     >
-      <div class="ruri-tooltip-trigger">
+      {/* Trigger Element */}
+      <div class="inline-block">
         {children}
       </div>
+
+      {/* Floating Tooltip Content Container */}
       <div
-        class="ruri-tooltip-content absolute z-50 hidden opacity-0 transition-opacity duration-200 pointer-events-none"
+        class={`absolute z-50 hidden group-hover/tooltip:flex flex-col items-center pointer-events-none transition-all duration-200 ${positionClasses}`}
         role="tooltip"
       >
-        <div class="ruri-panel-wrapper relative group flex flex-col bg-black/90 border border-ruriPrimary/40 shadow-[0_0_10px_rgba(var(--ruri-primary-rgb),0.3)] px-3 py-1.5 rounded-sm whitespace-nowrap text-xs font-mono text-ruriText">
-          <Corners variant="panel" class="!w-1 !h-1" />
-
-          <div class="relative z-1">
-            {content}
-          </div>
-          <svg class="ruri-tooltip-arrow absolute w-[10px] h-[5px] text-black drop-shadow-[0_0_2px_rgba(var(--ruri-primary-rgb),0.5)]" viewBox="0 0 10 5" aria-hidden="true" style="margin-left: -1px; margin-top: -1px;">
-            <polygon points="0,0 10,0 5,5" fill="currentColor" stroke="rgba(var(--ruri-primary-rgb),0.4)" stroke-width="1" />
-          </svg>
+        <div class="relative flex items-center justify-center bg-ruriVoid/95 border border-ruriPrimary/40 shadow-[0_0_12px_rgba(var(--ruri-primary-rgb),0.3)] px-3 py-1.5 rounded-sm whitespace-nowrap text-xs font-mono text-ruriText">
+          <Corners variant="panel" class="!w-1.5 !h-1.5" />
+          <span class="relative z-10 text-ruriPrimary font-mono text-xs">{content}</span>
         </div>
       </div>
     </div>

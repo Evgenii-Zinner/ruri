@@ -20,7 +20,7 @@ export function renderOverlaysPage(isNavOpen: boolean) {
               </Tooltip>
 
               <Tooltip content="Warning: Destructive action" position="right">
-                <Button class="bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30">Hover Me (Right)</Button>
+                <Button variant="danger">Hover Me (Right)</Button>
               </Tooltip>
             </div>
           </Panel>
@@ -32,31 +32,48 @@ export function renderOverlaysPage(isNavOpen: boolean) {
           </Text>
           <Panel title="Modal Triggers">
             <div class="flex flex-wrap gap-6">
-              <Dialog id="dlg-info" title="Node Alpha Status">
+              {/* Info Dialog */}
+              <Dialog id="dlg-info" title="Node Alpha Status" showActions onConfirmText="Acknowledge" onCancelText="Dismiss">
                 <div class="space-y-4">
                   <Text>Primary node is currently operating at nominal parameters.</Text>
                   <Text class="font-mono text-xs opacity-70">Uptime: 45 days, 12 hours.</Text>
-                  <div class="flex justify-end gap-4 mt-6">
-                    <label for="dlg-info" class="ruri-button cursor-pointer px-4 py-2 text-xs border border-ruriPrimary/30 hover:bg-ruriPrimary/10">Close</label>
-                  </div>
                 </div>
               </Dialog>
-              <label for="dlg-info" class="ruri-button cursor-pointer px-4 py-2 border border-ruriPrimary/30 bg-ruriPrimary/10 hover:bg-ruriPrimary/20 uppercase font-mono text-xs tracking-widest">
+              <Button
+                data-ruri-dialog-trigger="dlg-info"
+                variant="info"
+              >
                 Open Info Dialog
-              </label>
+              </Button>
 
+              {/* Warning Dialog */}
               <Dialog id="dlg-warn" title="CRITICAL ALERT">
                 <div class="space-y-4">
-                  <Text class="text-red-400">Warning: Proceeding will purge all active memory caches. This action cannot be reversed.</Text>
-                  <div class="flex justify-end gap-4 mt-6">
-                    <label for="dlg-warn" class="ruri-button cursor-pointer px-4 py-2 text-xs border border-white/20 hover:bg-white/5">Cancel</label>
-                    <label for="dlg-warn" class="ruri-button cursor-pointer px-4 py-2 text-xs bg-red-500/20 text-red-400 border border-red-500/50 hover:bg-red-500/40">Confirm Purge</label>
+                  <Text class="text-rose-400 font-mono text-xs">
+                    Warning: Proceeding will purge all active memory caches. This action cannot be reversed.
+                  </Text>
+                  <div class="flex justify-end gap-3 mt-6 pt-3 border-t border-ruriPrimary/15">
+                    <Button
+                      data-ruri-dialog-close="cancel"
+                      variant="neutral"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      variant="danger"
+                      data-ruri-dialog-close="ok"
+                    >
+                      Confirm Purge
+                    </Button>
                   </div>
                 </div>
               </Dialog>
-              <label for="dlg-warn" class="ruri-button cursor-pointer px-4 py-2 border border-red-500/50 bg-red-500/10 text-red-400 hover:bg-red-500/20 uppercase font-mono text-xs tracking-widest">
+              <Button
+                data-ruri-dialog-trigger="dlg-warn"
+                variant="danger"
+              >
                 Open Warning Dialog
-              </label>
+              </Button>
             </div>
           </Panel>
         </section>
