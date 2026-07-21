@@ -1,9 +1,9 @@
 import { Layout } from '../Layout'
 import { Text, Button, CTA, Badge, Frame } from '../../index'
 
-export function renderButtonsPage(isNavOpen: boolean) {
+export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") {
   return (
-    <Layout isNavOpen={isNavOpen} title="Interactive Elements" description="Sci-fi HUD buttons, shape variants, and tactical action toolbars." pageTitle="Buttons - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Interactive Elements" description="Sci-fi HUD buttons, shape variants, and tactical action toolbars." pageTitle="Buttons - Ruri UI">
       <div class="space-y-12">
         {/* Section 1: High-Fidelity Cyberpunk HUD Buttons (Featured Shapes) */}
         <section class="space-y-6">

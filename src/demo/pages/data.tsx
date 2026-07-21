@@ -1,7 +1,7 @@
 import { Layout } from '../Layout'
 import { Text, Table, TableHead, TableBody, TableRow, TableHeader, TableCell, Separator, Panel, Badge } from '../../index'
 
-export function renderDataPage(isNavOpen: boolean) {
+export function renderDataPage(isNavOpen: boolean, currentPath: string = "") {
   const tableHeaders = ["Node ID", "Status", "Uptime", "Load", "Region"]
 
   const nodes = [
@@ -18,7 +18,7 @@ export function renderDataPage(isNavOpen: boolean) {
   ]
 
   return (
-    <Layout isNavOpen={isNavOpen} title="Data Display" description="Tables, lists, and layout separators." pageTitle="Data - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Data Display" description="Tables, lists, and layout separators." pageTitle="Data - Ruri UI">
       <div class="space-y-16">
         <section>
           <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">

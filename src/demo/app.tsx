@@ -14,42 +14,42 @@ const app = new Hono()
 
 app.get('/', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderTypographyPage(false))
+  return c.html(renderTypographyPage(false, '/'))
 })
 
 app.get('/panels', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderPanelsPage(false))
+  return c.html(renderPanelsPage(false, '/panels'))
 })
 
 app.get('/graphs', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderGraphsPage(false))
+  return c.html(renderGraphsPage(false, '/graphs'))
 })
 
 app.get('/buttons', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderButtonsPage(false))
+  return c.html(renderButtonsPage(false, '/buttons'))
 })
 
 app.get('/forms', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderFormsPage(false))
+  return c.html(renderFormsPage(false, '/forms'))
 })
 
 app.get('/feedback', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderFeedbackPage(false))
+  return c.html(renderFeedbackPage(false, '/feedback'))
 })
 
 app.get('/data', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderDataPage(false))
+  return c.html(renderDataPage(false, '/data'))
 })
 
 app.get('/overlays', (c) => {
   setCookie(c, 'nav-open', 'false')
-  return c.html(renderOverlaysPage(false))
+  return c.html(renderOverlaysPage(false, '/overlays'))
 })
 
 app.get('/api/metrics', (c) => {
@@ -76,15 +76,15 @@ app.post('/toggle-nav', (c) => {
   const hxCurrentUrl = c.req.header('hx-current-url') || c.req.header('referer') || 'http://localhost/'
   const path = new URL(hxCurrentUrl, 'http://localhost').pathname
 
-  if (path === '/panels') return c.html(renderPanelsPage(!isOpened))
-  if (path === '/graphs') return c.html(renderGraphsPage(!isOpened))
-  if (path === '/buttons') return c.html(renderButtonsPage(!isOpened))
-  if (path === '/forms') return c.html(renderFormsPage(!isOpened))
-  if (path === '/feedback') return c.html(renderFeedbackPage(!isOpened))
-  if (path === '/data') return c.html(renderDataPage(!isOpened))
-  if (path === '/overlays') return c.html(renderOverlaysPage(!isOpened))
+  if (path === '/panels') return c.html(renderPanelsPage(!isOpened, path))
+  if (path === '/graphs') return c.html(renderGraphsPage(!isOpened, path))
+  if (path === '/buttons') return c.html(renderButtonsPage(!isOpened, path))
+  if (path === '/forms') return c.html(renderFormsPage(!isOpened, path))
+  if (path === '/feedback') return c.html(renderFeedbackPage(!isOpened, path))
+  if (path === '/data') return c.html(renderDataPage(!isOpened, path))
+  if (path === '/overlays') return c.html(renderOverlaysPage(!isOpened, path))
 
-  return c.html(renderTypographyPage(!isOpened))
+  return c.html(renderTypographyPage(!isOpened, '/'))
 })
 
 export default app

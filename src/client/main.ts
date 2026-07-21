@@ -430,6 +430,15 @@ function initCharts() {
        window.ruriCharts[container.id] = chart;
     }
 
+    const ro = new ResizeObserver(() => {
+      const newWidth = container.clientWidth;
+      const newHeight = (container.clientHeight || 120) - legendHeight;
+      if (newWidth > 0) {
+        chart.setSize({ width: newWidth, height: newHeight });
+      }
+    });
+    ro.observe(container);
+
     // If liveMode is active, simulate continuous smooth data streaming
     if (liveMode) {
       let lastDataPush = Date.now();
@@ -620,8 +629,51 @@ function initTooltips() {
     trigger.addEventListener('mouseleave', hide);
     trigger.addEventListener('focus', show);
     trigger.addEventListener('blur', hide);
+
+    // Touch fallback: Long press to show tooltip
+    let touchTimer: ReturnType<typeof setTimeout>;
+    trigger.addEventListener('touchstart', () => {
+      touchTimer = setTimeout(() => {
+        show();
+      }, 400); // 400ms long press
+    }, { passive: true });
+
+    trigger.addEventListener('touchend', () => {
+      clearTimeout(touchTimer);
+      // Let it linger slightly before hiding, or let blur handle it if they tap elsewhere.
+      setTimeout(hide, 1500);
+    });
+
+    trigger.addEventListener('touchcancel', () => {
+      clearTimeout(touchTimer);
+      hide();
+    });
   });
 }
+function initSwipeNav() {
+  let startX = 0;
+  document.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const isOpen = document.body.classList.contains('nav-open');
+
+    // Swipe right (> 60px from left edge) → open
+    if (!isOpen && dx > 60 && startX < 40) {
+      document.body.classList.add('nav-open');
+      fetch('/toggle-nav', { method: 'POST' }).catch(() => document.body.classList.remove('nav-open'));
+    }
+
+    // Swipe left (> 60px) when open → close
+    if (isOpen && dx < -60) {
+      document.body.classList.remove('nav-open');
+      fetch('/toggle-nav', { method: 'POST' }).catch(() => document.body.classList.add('nav-open'));
+    }
+  }, { passive: true });
+}
+
 function initAll() {
   initThemeToggle();
   initTabs();
@@ -630,6 +682,7 @@ function initAll() {
   initCharts();
   initDialogs();
   initTooltips();
+  initSwipeNav();
 }
 
 initAll();

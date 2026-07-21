@@ -1,9 +1,9 @@
 import { Layout } from '../Layout'
 import { Text, Bento, BentoItem, Chart, MetricCard } from '../../index'
 
-export function renderGraphsPage(isNavOpen: boolean) {
+export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
   return (
-    <Layout isNavOpen={isNavOpen} title="Telemetry & Diagrams" description="Comprehensive testing ground for all chart types, multi-series data, and performance stress tests powered by µPlot." pageTitle="Graphs - Ruri UI">
+    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Telemetry & Diagrams" description="Comprehensive testing ground for all chart types, multi-series data, and performance stress tests powered by µPlot." pageTitle="Graphs - Ruri UI">
       <div class="space-y-16">
         {/* Mouse Tracking & Crosshair Sync */}
         <section>

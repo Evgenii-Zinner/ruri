@@ -13,9 +13,10 @@ export interface LayoutProps {
   title?: string
   description?: string
   pageTitle?: string
+  currentPath?: string
 }
 
-export function Layout({ children, isNavOpen, pageTitle = "Ruri UI Demo" }: LayoutProps) {
+export function Layout({ children, isNavOpen, pageTitle = "Ruri UI Demo", currentPath = "/" }: LayoutProps) {
   const links = [
     { href: '/', label: 'Typography' },
     { href: '/panels', label: 'Panels' },
@@ -42,12 +43,17 @@ export function Layout({ children, isNavOpen, pageTitle = "Ruri UI Demo" }: Layo
         <Nav
           brand={<Text as="span" class="font-light tracking-widest text-sm font-sans uppercase text-ruriPrimary">🌌 Ruri.sys</Text>}
           links={links}
+          currentPath={currentPath}
+          actions={
+            <>
+              <ThemeToggle class="ml-4" />
+              <MotionToggle class="ml-2" />
+            </>
+          }
         >
-          <ThemeToggle class="ml-4" />
-          <MotionToggle class="ml-2" />
         </Nav>
 
-        <main class="max-w-7xl mx-auto px-6 py-10">
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
           {children}
         </main>
       </body>
