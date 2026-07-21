@@ -22,6 +22,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const vStyles = getVariantClasses(variant)
+  const colorHex = vStyles.hex
 
   const isIcon = shape === 'icon'
   const isCyber = shape === 'cyber'
@@ -29,16 +30,11 @@ export function Button({
   const isSideBar = shape === 'side-bar'
 
   if (isIcon) {
-    // Flat-top hex geometry for 32×28 viewBox:
-    // cut = 8px (28/2 * tan30° ≈ 8.08)
-    // Vertices: TL(8,0) TR(24,0) R(32,14) BR(24,28) BL(8,28) L(0,14)
-    // Each corner accent: 7px segments along incoming + outgoing hex edges
-    // Default: TL, TR, BR visible (diagonal top-left, top-right, bottom-right)
-    // Hover: all 6 corners lit
     return (
       <button
         type={type}
         class={`ruri-btn-icon group/icon ${vStyles.textClass} ${className}`.trim()}
+        style={{ color: colorHex }}
         {...props}
       >
         {/* Flat-top hex SVG corner accents */}
@@ -78,9 +74,9 @@ export function Button({
     const wrapperClass = `ruri-hud-btn-wrapper ${styleClass} ${vStyles.textClass} ${className}`.trim()
 
     return (
-      <div class={wrapperClass}>
-        <button type={type} class="ruri-hud-btn" {...props}>
-          <span class="ruri-hud-btn-content">
+      <div class={wrapperClass} style={{ color: colorHex }}>
+        <button type={type} class="ruri-hud-btn" style={{ color: colorHex }} {...props}>
+          <span class="ruri-hud-btn-content" style={{ color: colorHex }}>
             {isCyber && <span class="hud-dots" />}
             {isStripes && <span class="hud-stripes" />}
             {isSideBar && <span class="hud-side-bar" />}
@@ -102,7 +98,7 @@ export function Button({
   const buttonClass = `ruri-button group ${vStyles.textClass} ${shapeClass} ${jitter ? 'jitter' : ''} ${className}`.trim()
 
   return (
-    <button type={type} class={buttonClass} {...props}>
+    <button type={type} class={buttonClass} style={{ color: colorHex, borderColor: colorHex }} {...props}>
       {shape === 'default' && <Corners variant="button" />}
       {isBlock && <span class="absolute left-0 top-[15%] bottom-[15%] w-[3px] bg-current opacity-80 group-hover:opacity-100 transition-opacity" />}
       {isNotch && (

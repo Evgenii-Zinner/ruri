@@ -1,0 +1,218 @@
+/* ==========================================================================
+   14b. Blinking Status Badge (Soft Breathing & Sharp Alert Flash)
+   ========================================================================== */
+@keyframes ruri-badge-blink-soft-anim {
+  0%, 100% {
+    opacity: 0.45;
+    box-shadow: none;
+    filter: none;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+}
+
+.ruri-badge-blink-soft {
+  animation: ruri-badge-blink-soft-anim 2.2s infinite ease-in-out;
+}
+
+@keyframes ruri-badge-blink-sharp-anim {
+  0%, 49% {
+    opacity: 0.35;
+    box-shadow: none;
+    filter: none;
+    transform: scale(1);
+  }
+  50%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+    filter: drop-shadow(0 0 4px currentColor);
+    transform: scale(1.05);
+  }
+}
+
+.ruri-badge-blink-sharp {
+  animation: ruri-badge-blink-sharp-anim 1s infinite steps(1);
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   15. Reduced Motion Controls
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: scroll !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+
+  .ruri-panel-bg::before,
+  .ruri-nav::after {
+    animation: none !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] ::before,
+[data-reduced-motion="true"] ::after {
+  animation-delay: -1ms !important;
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  background-attachment: scroll !important;
+  scroll-behavior: auto !important;
+  transition-delay: 0s !important;
+  transition-duration: 0s !important;
+}
+
+[data-reduced-motion="true"] .ruri-panel-bg::before,
+[data-reduced-motion="true"] .ruri-nav::after {
+  animation: none !important;
+}
+
+/* ==========================================================================
+   15b. Print Mode Stylesheet
+   ========================================================================== */
+@media print {
+  *,
+  ::before,
+  ::after {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .ruri-nav,
+  #theme-toggle,
+  #motion-toggle,
+  .ruri-theme-btn {
+    display: none !important;
+  }
+
+  .ruri-panel-bg,
+  .ruri-frame-bg {
+    border: 1px solid #000000 !important;
+    background: #ffffff !important;
+    clip-path: none !important;
+  }
+
+  .ruri-frame-border {
+    display: none !important;
+  }
+
+  .ruri-panel-bg::before,
+  .ruri-nav::after,
+  body::before {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   16. Performance-Optimized Bento Spotlights
+   ========================================================================== */
+.ruri-bento-item {
+  position: relative;
+}
+
+.ruri-panel-wrapper,
+.ruri-frame-wrapper {
+  will-change: filter;
+  transform: translateZ(0);
+}
+
+/* ==========================================================================
+   17. Scoped View Transitions & HTMX Swaps
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+.htmx-swapping {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.uplot,
+.uplot * {
+  background: transparent !important;
+  border: none;
+}
+
+.u-cursor-x {
+  border-right: 1.5px dashed rgba(var(--ruri-primary-rgb), 0.8) !important;
+}
+
+.u-over {
+  overflow: visible !important;
+}
+
+/* ==========================================================================
+   Slider Input Styles
+   ========================================================================== */
+.ruri-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ruri-slider-input:focus {
+  outline: none;
+}
+
+.ruri-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  background-color: transparent;
+  background-image: var(--ruri-slider-thumb-bg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.5);
+  height: 16px;
+  width: 16px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  cursor: pointer;
+}
+
+.ruri-slider-input::-moz-range-thumb {
+  background-color: transparent;
+  background-image: var(--ruri-slider-thumb-bg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.5);
+  height: 16px;
+  width: 16px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  cursor: pointer;
+}
+
+.ruri-slider-input::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.ruri-slider-input::-moz-range-track {
+  width: 100%;
+  height: 2px;
+  cursor: pointer;
+  background: transparent;
+}
