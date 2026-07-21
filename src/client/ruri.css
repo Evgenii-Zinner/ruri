@@ -63,6 +63,38 @@ body {
   text-shadow: 0 0 4px rgba(var(--ruri-primary-rgb), 0.6);
 }
 
+/* Custom Sci-Fi Scrollbar Styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--ruri-primary-rgb), 0.35) rgba(var(--ruri-primary-rgb), 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(var(--ruri-primary-rgb), 0.05);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--ruri-primary-rgb), 0.35);
+  border-radius: 3px;
+  box-shadow: 0 0 6px rgba(var(--ruri-primary-rgb), 0.3);
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--ruri-primary-rgb), 0.65);
+  box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.6);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 body::before {
   content: '';
   position: fixed;
