@@ -23,69 +23,69 @@ export function renderButtonsPage(isNavOpen: boolean) {
           </Text>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left & Middle Column: Underline Chamfer Variant with different colors */}
+            {/* Left & Middle Column: Corner Frame Outlines */}
             <div class="lg:col-span-2 space-y-6">
               <Text as="h3" class="text-xs font-mono opacity-50 uppercase tracking-wider mb-2">
-                // Variant: Underline Chamfer (Left: Plain / Right: Filled Pattern)
+                // Variant: Structural Corner Frames (Left: Plain / Right: Filled Pattern)
               </Text>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Underline Plain Buttons */}
+                {/* Plain Buttons */}
                 <div class="space-y-4">
                   {/* Cyan */}
-                  <Frame variant="chamfer" class="text-[#00c3ff] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#00c3ff] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Cyan]
                     </span>
                   </Frame>
 
                   {/* Amber */}
-                  <Frame variant="chamfer" class="text-[#f59e0b] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#f59e0b] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Amber]
                     </span>
                   </Frame>
 
                   {/* Emerald */}
-                  <Frame variant="chamfer" class="text-[#10b981] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#10b981] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Emerald]
                     </span>
                   </Frame>
 
                   {/* Rose */}
-                  <Frame variant="chamfer" class="text-[#f43f5e] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#f43f5e] h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Rose]
                     </span>
                   </Frame>
                 </div>
 
-                {/* Underline Filled Buttons */}
+                {/* Filled Buttons */}
                 <div class="space-y-4">
                   {/* Cyan Filled */}
-                  <Frame variant="chamfer" class="text-[#00c3ff] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#00c3ff] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Cyan]
                     </span>
                   </Frame>
 
                   {/* Amber Filled */}
-                  <Frame variant="chamfer" class="text-[#f59e0b] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#f59e0b] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Amber]
                     </span>
                   </Frame>
 
                   {/* Emerald Filled */}
-                  <Frame variant="chamfer" class="text-[#10b981] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#10b981] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Emerald]
                     </span>
                   </Frame>
 
                   {/* Rose Filled */}
-                  <Frame variant="chamfer" class="text-[#f43f5e] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
+                  <Frame variant="corners" class="text-[#f43f5e] h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
                     <span class="text-xs font-mono uppercase tracking-widest text-center cursor-pointer select-none">
                       Accept Terms [Rose]
                     </span>
@@ -94,15 +94,15 @@ export function renderButtonsPage(isNavOpen: boolean) {
               </div>
             </div>
 
-            {/* Right Column: Complex Sci-Fi / HUD Layout and Minimal Corners */}
+            {/* Right Column: HUD Layout & Minimal Corners */}
             <div class="space-y-6">
               <Text as="h3" class="text-xs font-mono opacity-50 uppercase tracking-wider mb-2">
-                // Variant: Sci-Fi HUD & Corners
+                // Variant: HUD & Corners
               </Text>
 
               <div class="space-y-4">
-                {/* Sci-Fi HUD outline with custom status */}
-                <Frame variant="sci-fi" title="Targeting Matrix // active_lock" class="text-ruriPrimary">
+                {/* HUD outline with custom status */}
+                <Frame variant="corners" title="Targeting Matrix // active_lock" class="text-ruriPrimary">
                   <div class="flex flex-col gap-2 font-mono text-[11px] opacity-80 py-1">
                     <div>SYS.MODE: RADAR_RUN</div>
                     <div>VECTOR.LOCK: 142.18 / 0.942</div>
@@ -130,12 +130,12 @@ export function renderButtonsPage(isNavOpen: boolean) {
             title="Synchronize Command Console"
             description="Establish secure websocket uplink to primary node clusters and execute system diagnostics."
           >
-            <Frame variant="chamfer" class="text-ruriPrimary h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
+            <Frame variant="corners" class="text-ruriPrimary h-[38px]" bgClass="bg-current/10" contentClass="py-0 px-6 flex items-center justify-center">
               <span class="text-xs font-mono uppercase tracking-widest cursor-pointer select-none">
                 Initiate Link
               </span>
             </Frame>
-            <Frame variant="chamfer" class="text-ruriText/60 hover:text-ruriText h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
+            <Frame variant="corners" class="text-ruriText/60 hover:text-ruriText h-[38px]" bgClass="bg-transparent shadow-none" contentClass="py-0 px-6 flex items-center justify-center">
               <span class="text-xs font-mono uppercase tracking-widest cursor-pointer select-none">
                 Abstain
               </span>
