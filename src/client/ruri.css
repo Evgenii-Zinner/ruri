@@ -981,3 +981,11 @@ button:focus-visible {
   background: transparent !important;
   border: none;
 }
+
+.u-cursor-x {
+  border-right: 1.5px dashed rgba(var(--ruri-primary-rgb), 0.8) !important;
+}
+
+.u-over {
+  overflow: visible !important;
+}

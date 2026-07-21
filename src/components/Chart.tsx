@@ -12,6 +12,8 @@ export interface ChartProps {
   liveMode?: boolean
   showLegend?: boolean
   showTooltip?: boolean
+  syncGroup?: string
+  seriesLabels?: string[]
   [key: string]: any
 }
 
@@ -28,7 +30,9 @@ export function Chart({
   dualAxis = false,
   liveMode = false,
   showLegend = false,
-  showTooltip = false,
+  showTooltip = true,
+  syncGroup,
+  seriesLabels,
   ...props 
 }: ChartProps) {
   // Generate a reasonably unique ID for uPlot to bind to
@@ -48,8 +52,11 @@ export function Chart({
         data-dual-axis={dualAxis ? "true" : undefined}
         data-live-mode={liveMode ? "true" : undefined}
         data-show-legend={showLegend ? "true" : undefined}
-        data-show-tooltip={showTooltip ? "true" : undefined}
+        data-show-tooltip={showTooltip ? "true" : "false"}
+        data-sync-group={syncGroup}
+        data-series-labels={seriesLabels ? JSON.stringify(seriesLabels) : undefined}
       ></div>
     </div>
   )
 }
+

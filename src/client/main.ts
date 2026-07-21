@@ -163,13 +163,20 @@ function initCharts() {
 
   chartEls.forEach((el) => {
     const container = el as HTMLElement;
+    if (container.querySelector('.uplot')) return;
     const type = container.dataset.chartType as 'line' | 'bar';
     const showAxes = container.dataset.showAxes === 'true';
     const showGrid = container.dataset.showGrid === 'true';
     const dualAxis = container.dataset.dualAxis === 'true';
     const liveMode = container.dataset.liveMode === 'true';
     const showLegend = container.dataset.showLegend === 'true';
-    const showTooltip = container.dataset.showTooltip === 'true';
+    const showTooltip = container.dataset.showTooltip !== 'false';
+    const syncGroup = container.dataset.syncGroup;
+
+    let seriesLabels: string[] = [];
+    if (container.dataset.seriesLabels) {
+      seriesLabels = JSON.parse(container.dataset.seriesLabels);
+    }
 
     const rawData: any[] = JSON.parse(container.dataset.chartData || '[]');
     if (!Array.isArray(rawData) || rawData.length === 0) return;
@@ -233,9 +240,10 @@ function initCharts() {
       }
 
       const isSecondary = dualAxis && i === 1;
+      const sLabel = (seriesLabels && seriesLabels[i]) ? seriesLabels[i] : `Series ${i + 1}`;
 
       series.push({
-        label: `Series ${i + 1}`,
+        label: sLabel,
         scale: isSecondary ? 'y2' : 'y',
         stroke: strokeColor,
         fill: fillColor,
@@ -261,7 +269,7 @@ function initCharts() {
                const cy = Math.round(u.valToPos(yVal, series.scale!, true));
                
                for (let k = 0; k < 6; k++) {
-                 const angle = (Math.PI / 3) * k + (Math.PI / 6); // Pointy top hex
+                 const angle = (Math.PI / 3) * k; // Flat-top hex
                  const px = cx + size * Math.cos(angle);
                  const py = cy + size * Math.sin(angle);
                  if (k === 0) ctx.moveTo(px, py);
@@ -321,6 +329,7 @@ function initCharts() {
 
     let tooltipEl: HTMLDivElement | null = null;
     const legendHeight = showLegend ? 36 : 0;
+    const syncPubSub = syncGroup ? uPlot.sync(syncGroup) : undefined;
 
     const opts: uPlot.Options = {
       width: container.clientWidth || 300,
@@ -330,7 +339,13 @@ function initCharts() {
       } : {},
       axes: axesConfig,
       legend: { show: showLegend },
-      cursor: { show: showTooltip || showLegend },
+      cursor: {
+        show: true,
+        x: true,
+        y: false,
+        drag: { setScale: false },
+        sync: syncPubSub ? { key: syncPubSub.key } : undefined,
+      },
       series: series,
       padding: showAxes ? [10, dualAxis ? 40 : 10, 10, 10] : [0, 0, 0, 0],
       hooks: {
@@ -338,33 +353,68 @@ function initCharts() {
           (u) => {
             if (showTooltip) {
               tooltipEl = document.createElement('div');
-              tooltipEl.className = 'ruri-chart-tooltip absolute p-2 font-mono text-[10px] pointer-events-none z-50 backdrop-blur-md border rounded';
+              tooltipEl.className = 'ruri-chart-tooltip absolute p-2.5 font-mono text-xs pointer-events-none z-50 backdrop-blur-md border rounded shadow-lg min-w-[130px]';
               tooltipEl.style.display = 'none';
-              tooltipEl.style.background = 'rgba(0, 0, 0, 0.7)';
-              tooltipEl.style.borderColor = `rgba(${primaryRgb}, 0.3)`;
-              tooltipEl.style.color = `rgb(${primaryRgb})`;
+              tooltipEl.style.background = 'rgba(10, 15, 25, 0.9)';
+              tooltipEl.style.borderColor = `rgba(${primaryRgb}, 0.4)`;
+              tooltipEl.style.color = `#ffffff`;
               u.root.querySelector('.u-over')?.appendChild(tooltipEl);
             }
           }
         ],
         setCursor: [
           (u) => {
+            const { idx } = u.cursor;
+            if (idx == null || idx < 0 || !u.data || !u.data[0] || u.data[0][idx] == null) {
+              if (tooltipEl) tooltipEl.style.display = 'none';
+              return;
+            }
+            
+            const snappedX = Math.round(u.valToPos(u.data[0][idx], 'x'));
+            if (isNaN(snappedX) || snappedX < 0) {
+              if (tooltipEl) tooltipEl.style.display = 'none';
+              return;
+            }
+
+            const cursorX = u.root.querySelector('.u-cursor-x') as HTMLElement;
+            if (cursorX) {
+              cursorX.style.transform = `translateX(${snappedX}px)`;
+              cursorX.style.left = '0px';
+            }
+
             if (showTooltip && tooltipEl) {
-              const { left, top, idx } = u.cursor;
-              if (left == null || top == null || left < 0 || top < 0 || idx == null) {
-                tooltipEl.style.display = 'none';
-                return;
-              }
+              const xVal = u.data[0][idx];
+              const formattedX = liveMode && typeof xVal === 'number' ? new Date(xVal).toLocaleTimeString() : `X: ${xVal}`;
               
-              let html = `<div class="font-bold opacity-70 mb-1 border-b border-current pb-1">X: ${u.data[0][idx]}</div>`;
-              for (let i = 1; i < u.data.length; i++) {
-                html += `<div>S${i}: ${u.data[i][idx]}</div>`;
+              let html = `<div class="font-bold text-xs border-b border-white/20 pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`;
+              for (let i = 1; i < u.series.length; i++) {
+                const s = u.series[i];
+                const val = u.data[i][idx];
+                const stroke = (s.stroke as string) || `rgb(${primaryRgb})`;
+                const label = s.label || `Series ${i}`;
+                const formattedVal = val != null ? (typeof val === 'number' ? (Number.isInteger(val) ? val.toString() : val.toFixed(1)) : String(val)) : 'N/A';
+                
+                html += `<div class="flex items-center justify-between gap-4 text-[11px] font-mono leading-tight py-0.5">
+                  <span class="flex items-center gap-1.5 opacity-95">
+                    <span class="inline-block w-2 h-2 rounded-sm" style="background:${stroke}"></span>
+                    ${label}
+                  </span>
+                  <span class="font-bold" style="color:${stroke}">${formattedVal}</span>
+                </div>`;
               }
               
               tooltipEl.innerHTML = html;
               tooltipEl.style.display = 'block';
-              tooltipEl.style.left = left + 15 + 'px';
-              tooltipEl.style.top = top + 15 + 'px';
+
+              const over = u.root.querySelector('.u-over') as HTMLElement;
+              const overWidth = over ? over.clientWidth : 300;
+              const tooltipWidth = tooltipEl.offsetWidth || 140;
+              let posX = snappedX + 12;
+              if (posX + tooltipWidth > overWidth) {
+                posX = snappedX - tooltipWidth - 12;
+              }
+              tooltipEl.style.left = `${Math.max(4, posX)}px`;
+              tooltipEl.style.top = `8px`;
             }
           }
         ]
@@ -552,10 +602,19 @@ function initTooltips() {
     trigger.addEventListener('blur', hide);
   });
 }
-initThemeToggle();
-initTabs();
-initMotionToggle();
-initBentoTracking();
-initCharts();
-initDialogs();
-initTooltips();
+function initAll() {
+  initThemeToggle();
+  initTabs();
+  initMotionToggle();
+  initBentoTracking();
+  initCharts();
+  initDialogs();
+  initTooltips();
+}
+
+initAll();
+
+document.addEventListener('htmx:load', () => {
+  initAll();
+});
+

@@ -5,10 +5,59 @@ export function renderGraphsPage(isNavOpen: boolean) {
   return (
     <Layout isNavOpen={isNavOpen} title="Telemetry & Diagrams" description="Comprehensive testing ground for all chart types, multi-series data, and performance stress tests powered by µPlot." pageTitle="Graphs - Ruri UI">
       <div class="space-y-16">
+        {/* Mouse Tracking & Crosshair Sync */}
+        <section>
+          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+            Mouse-Tracked & Synchronized Telemetry (X-Axis Crosshair & Tooltips)
+          </Text>
+          <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <BentoItem title="Processor Core Load (Synced Group A)">
+              <Text class="text-xs opacity-70 mb-2">Hover to track closest X-axis point. Synchronized with Memory Array.</Text>
+              <div class="mt-4">
+                <Chart
+                  data={[
+                    [12, 18, 35, 42, 28, 55, 62, 48, 70, 65, 82, 90],
+                    [25, 30, 45, 38, 50, 42, 58, 64, 52, 75, 70, 85]
+                  ]}
+                  type="line"
+                  height={180}
+                  syncGroup="telemetry-sync"
+                  seriesLabels={['CPU Core 0', 'GPU Engine']}
+                  colors={['rgb(0, 195, 255)', 'rgb(168, 85, 247)']}
+                  fillOpacities={[0.2, 0.1]}
+                  showAxes={true}
+                  showGrid={true}
+                />
+              </div>
+            </BentoItem>
+
+            <BentoItem title="Memory & Network Throughput (Synced Group A)">
+              <Text class="text-xs opacity-70 mb-2">Locks to exact same X-point simultaneously with vertical crosshair.</Text>
+              <div class="mt-4">
+                <Chart
+                  data={[
+                    [4.2, 4.8, 5.5, 6.1, 5.8, 7.2, 7.8, 8.4, 9.1, 8.9, 9.8, 11.2],
+                    [120, 210, 180, 340, 290, 450, 410, 520, 480, 610, 590, 720]
+                  ]}
+                  type="line"
+                  height={180}
+                  syncGroup="telemetry-sync"
+                  seriesLabels={['VRAM (GB)', 'Net (Mbps)']}
+                  colors={['rgb(16, 185, 129)', 'rgb(245, 158, 11)']}
+                  fillOpacities={[0.25, 0.15]}
+                  dualAxis={true}
+                  showAxes={true}
+                  showGrid={true}
+                />
+              </div>
+            </BentoItem>
+          </Bento>
+        </section>
+
         {/* Line Charts */}
         <section>
           <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
-            Line Charts
+            Standard Line & Multi-Series Charts
           </Text>
           <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <BentoItem title="Single Line (Default Color)">
@@ -17,6 +66,7 @@ export function renderGraphsPage(isNavOpen: boolean) {
                   data={[10, 15, 13, 20, 18, 25, 22, 30]}
                   type="line"
                   height={150}
+                  seriesLabels={['Primary Stream']}
                 />
               </div>
             </BentoItem>
@@ -27,6 +77,7 @@ export function renderGraphsPage(isNavOpen: boolean) {
                   type="line"
                   height={150}
                   colors={['rgb(244, 63, 94)']} // Rose color
+                  seriesLabels={['Thermal Variance']}
                 />
               </div>
             </BentoItem>
@@ -40,6 +91,7 @@ export function renderGraphsPage(isNavOpen: boolean) {
                   ]}
                   type="line"
                   height={200}
+                  seriesLabels={['Alpha Cluster', 'Beta Cluster', 'Gamma Cluster']}
                   fillOpacities={[0, 0, 0]} // Transparent fill to show only lines
                 />
               </div>

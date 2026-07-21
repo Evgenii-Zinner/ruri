@@ -12,8 +12,8 @@ export default defineConfig({
   theme: {
     colors: {
       ruriVoid: 'var(--ruri-void-bg)',
-      ruriPrimary: 'var(--ruri-primary)',
-      ruriLightPrimary: 'var(--ruri-light-primary-rgb)',
+      ruriPrimary: 'rgba(var(--ruri-primary-rgb), <alpha-value>)',
+      ruriLightPrimary: 'rgba(var(--ruri-light-primary-rgb), <alpha-value>)',
     },
   },
 
