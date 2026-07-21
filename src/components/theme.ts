@@ -4,6 +4,7 @@ export function getVariantClasses(variant: ThemeVariant | string) {
   switch (variant) {
     case 'success':
       return {
+        hex: '#10b981',
         textClass: 'text-[#10b981]',
         baseColorClass: 'text-[#10b981] border-[#10b981]',
         bgClass: 'bg-[#10b981]/10',
@@ -13,6 +14,7 @@ export function getVariantClasses(variant: ThemeVariant | string) {
       }
     case 'warning':
       return {
+        hex: '#f59e0b',
         textClass: 'text-[#f59e0b]',
         baseColorClass: 'text-[#f59e0b] border-[#f59e0b]',
         bgClass: 'bg-[#f59e0b]/10',
@@ -22,6 +24,7 @@ export function getVariantClasses(variant: ThemeVariant | string) {
       }
     case 'danger':
       return {
+        hex: '#f43f5e',
         textClass: 'text-[#f43f5e]',
         baseColorClass: 'text-[#f43f5e] border-[#f43f5e]',
         bgClass: 'bg-[#f43f5e]/10',
@@ -31,6 +34,7 @@ export function getVariantClasses(variant: ThemeVariant | string) {
       }
     case 'info':
       return {
+        hex: '#00c3ff',
         textClass: 'text-[#00c3ff]',
         baseColorClass: 'text-[#00c3ff] border-[#00c3ff]',
         bgClass: 'bg-[#00c3ff]/10',
@@ -40,6 +44,7 @@ export function getVariantClasses(variant: ThemeVariant | string) {
       }
     case 'neutral':
       return {
+        hex: '#94a3b8',
         textClass: 'text-ruriText/70',
         baseColorClass: 'text-ruriText/70 border-ruriText/20',
         bgClass: 'bg-ruriText/5',
@@ -50,6 +55,7 @@ export function getVariantClasses(variant: ThemeVariant | string) {
     case 'default':
     default:
       return {
+        hex: 'var(--ruri-primary)',
         textClass: 'text-ruriPrimary',
         baseColorClass: 'text-ruriPrimary border-ruriPrimary',
         bgClass: 'bg-ruriPrimary/10',

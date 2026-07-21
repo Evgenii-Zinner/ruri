@@ -12,6 +12,18 @@ function initThemeToggle() {
       const newTheme = currentTheme === 'light' ? 'dark' : 'light';
       html.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
+
+      // Trigger uPlot chart redraw safely
+      if (window.ruriCharts) {
+        Object.keys(window.ruriCharts).forEach((id) => {
+          const chart = window.ruriCharts[id];
+          if (chart && chart.root && document.body.contains(chart.root)) {
+            try {
+              chart.redraw();
+            } catch (_) {}
+          }
+        });
+      }
     };
   }
 }
@@ -278,7 +290,8 @@ function initCharts() {
                ctx.closePath();
             }
             
-            ctx.fillStyle = 'rgba(0,0,0,0.8)';
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            ctx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.95)' : 'rgba(2, 6, 12, 0.9)';
             ctx.fill();
             ctx.strokeStyle = series.stroke as string;
             ctx.lineWidth = 1.5 * (window.devicePixelRatio || 1);
@@ -331,12 +344,19 @@ function initCharts() {
     const legendHeight = showLegend ? 36 : 0;
     const syncPubSub = syncGroup ? uPlot.sync(syncGroup) : undefined;
 
+    const scalesConfig: uPlot.Scales = {};
+    if (liveMode) {
+      scalesConfig.x = { time: true, auto: false };
+    } else if (type === 'bar') {
+      scalesConfig.x = {
+        range: (_u, min, max) => [min - 0.5, max + 0.5]
+      };
+    }
+
     const opts: uPlot.Options = {
       width: container.clientWidth || 300,
       height: (container.clientHeight || 120) - legendHeight,
-      scales: liveMode ? {
-        x: { time: true, auto: false }
-      } : {},
+      scales: scalesConfig,
       axes: axesConfig,
       legend: { show: showLegend },
       cursor: {
@@ -347,7 +367,7 @@ function initCharts() {
         sync: syncPubSub ? { key: syncPubSub.key } : undefined,
       },
       series: series,
-      padding: showAxes ? [10, dualAxis ? 40 : 10, 10, 10] : [0, 0, 0, 0],
+      padding: showAxes ? [10, dualAxis ? 40 : 10, 10, 10] : [8, 8, 8, 8],
       hooks: {
         init: [
           (u) => {
@@ -383,10 +403,15 @@ function initCharts() {
             }
 
             if (showTooltip && tooltipEl) {
+              const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+              tooltipEl.style.background = isLight ? 'rgba(245, 248, 255, 0.95)' : 'rgba(10, 15, 25, 0.9)';
+              tooltipEl.style.color = isLight ? '#000000' : '#ffffff';
+              tooltipEl.style.borderColor = `rgba(${primaryRgb}, ${isLight ? '0.3' : '0.4'})`;
+
               const xVal = u.data[0][idx];
               const formattedX = liveMode && typeof xVal === 'number' ? new Date(xVal).toLocaleTimeString() : `X: ${xVal}`;
               
-              let html = `<div class="font-bold text-xs border-b border-white/20 pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`;
+              let html = `<div class="font-bold text-xs border-b ${isLight ? 'border-black/20' : 'border-white/20'} pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`;
               for (let i = 1; i < u.series.length; i++) {
                 const s = u.series[i];
                 const val = u.data[i][idx];
@@ -431,10 +456,16 @@ function initCharts() {
     }
 
     const ro = new ResizeObserver(() => {
+      if (!document.body.contains(container)) {
+        ro.disconnect();
+        return;
+      }
       const newWidth = container.clientWidth;
       const newHeight = (container.clientHeight || 120) - legendHeight;
-      if (newWidth > 0) {
-        chart.setSize({ width: newWidth, height: newHeight });
+      if (newWidth > 0 && newHeight > 0) {
+        try {
+          chart.setSize({ width: newWidth, height: newHeight });
+        } catch (_) {}
       }
     });
     ro.observe(container);
@@ -674,8 +705,38 @@ function initSwipeNav() {
   }, { passive: true });
 }
 
+function initNavToggle() {
+  // Use event delegation on document so it handles HTMX re-renders smoothly
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const toggleBtn = target.closest('.ruri-nav-toggle');
+
+    if (toggleBtn) {
+      e.preventDefault();
+      const isOpen = document.body.classList.toggle('nav-open');
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.cookie = `nav-open=${isOpen}; path=/; max-age=86400`;
+      return;
+    }
+
+    // Close mobile nav when clicking a link inside the nav menu
+    if (target.closest('.ruri-nav-links a')) {
+      document.body.classList.remove('nav-open');
+      document.cookie = 'nav-open=false; path=/; max-age=86400';
+      return;
+    }
+
+    // Close mobile nav when clicking outside the nav element
+    if (document.body.classList.contains('nav-open') && !target.closest('.ruri-nav')) {
+      document.body.classList.remove('nav-open');
+      document.cookie = 'nav-open=false; path=/; max-age=86400';
+    }
+  });
+}
+
 function initAll() {
   initThemeToggle();
+  initNavToggle();
   initTabs();
   initMotionToggle();
   initBentoTracking();

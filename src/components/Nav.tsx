@@ -18,37 +18,25 @@ export interface NavProps {
 
 export function Nav({ brand, links = [], actions, children, class: className = '', currentPath = '', ...props }: NavProps) {
   return (
-    <nav class={`ruri-nav ${className}`.trim()} {...props}>
-      <div class="flex justify-between items-center w-full max-w-7xl mx-auto">
-        <div class="ruri-nav-brand flex-1">
+    <nav class={`ruri-nav sticky top-0 z-50 w-full border-b border-ruriPrimary/20 bg-ruriVoidBg/90 backdrop-blur-md px-4 sm:px-6 py-2.5 ${className}`.trim()} {...props}>
+      <div class="flex items-center justify-between w-full max-w-7xl mx-auto gap-4">
+        {/* Brand Logo */}
+        <div class="ruri-nav-brand flex-shrink-0">
           {brand}
         </div>
-        {actions && (
-          <div class="flex items-center gap-2 mr-2">
-            {actions}
-          </div>
-        )}
-        <Button
-          shape="icon"
-          class="ruri-nav-toggle !w-10 !h-10 border border-white/20"
-          hx-post="/toggle-nav"
-          hx-target="body"
-          hx-swap="outerHTML"
-          aria-label="Toggle navigation menu"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="4" y1="6" x2="20" y2="6" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="18" x2="20" y2="18" />
-          </svg>
-        </Button>
-        <div class="ruri-nav-links">
+
+        {/* Navigation Links (Desktop) */}
+        <div class="ruri-nav-links flex-1 hidden md:flex items-center justify-center gap-6">
           {links.map((link) => {
             const isActive = currentPath === link.href;
             return (
               <a
                 href={link.href}
-                class={`font-mono text-sm tracking-wider uppercase hover:underline ${isActive ? 'ruri-nav-link-active' : ''}`}
+                class={`font-mono text-xs tracking-widest uppercase transition-all hover:text-ruriPrimary ${
+                  isActive
+                    ? 'text-ruriPrimary font-bold border-b-2 border-ruriPrimary pb-0.5 ruri-glow-text'
+                    : 'text-ruriText/70 hover:opacity-100'
+                }`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
@@ -57,7 +45,31 @@ export function Nav({ brand, links = [], actions, children, class: className = '
           })}
           {children}
         </div>
+
+        {/* Right Actions: Theme Switcher & Avatar */}
+        <div class="flex items-center gap-3 flex-shrink-0 ml-auto md:ml-0">
+          {actions}
+          <Button
+            shape="icon"
+            class="ruri-nav-toggle md:hidden border border-ruriPrimary/30"
+            hx-post="/toggle-nav"
+            hx-target="body"
+            hx-swap="outerHTML"
+            aria-label="Toggle navigation menu"
+          >
+            <svg class="ruri-nav-icon-hamburger w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <svg class="ruri-nav-icon-close w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </Button>
+        </div>
       </div>
     </nav>
   )
 }
+

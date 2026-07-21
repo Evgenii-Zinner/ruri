@@ -9,8 +9,9 @@ export interface ListProps {
 
 export function List({ children, ordered = false, class: className = '', ...props }: ListProps) {
   const Tag = ordered ? 'ol' : 'ul'
+  const listTypeClass = ordered ? 'ruri-hex-list-ordered' : 'ruri-hex-list-unordered'
   return (
-    <Tag class={`ruri-hex-list flex flex-col gap-2 ${ordered ? 'list-decimal pl-5' : 'list-none pl-1'} ${className}`.trim()} {...props}>
+    <Tag class={`ruri-hex-list flex flex-col gap-3 ${listTypeClass} ${className}`.trim()} {...props}>
       {children}
     </Tag>
   )
@@ -24,8 +25,9 @@ export interface ListItemProps {
 
 export function ListItem({ children, class: className = '', ...props }: ListItemProps) {
   return (
-    <li class={`relative text-ruriText/80 text-sm font-sans tracking-wide leading-relaxed ${className}`.trim()} {...props}>
+    <li class={`ruri-hex-list-item text-ruriText/80 text-sm font-sans tracking-wide leading-relaxed ${className}`.trim()} {...props}>
       {children}
     </li>
   )
 }
+

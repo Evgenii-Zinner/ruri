@@ -231,15 +231,22 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                 <script dangerouslySetInnerHTML={{ __html: `
                   (function() {
                     let data = Array(50).fill(0);
-                    setInterval(() => {
+                    const timer = setInterval(() => {
                       if (!window.ruriCharts || !window.ruriCharts['live-chart-demo']) return;
+
+                      const chart = window.ruriCharts['live-chart-demo'];
+                      if (!chart.root || !document.body.contains(chart.root)) {
+                        clearInterval(timer);
+                        return;
+                      }
 
                       data.shift();
                       data.push(Math.random() * 100);
 
-                      const chart = window.ruriCharts['live-chart-demo'];
                       const xValues = data.map((_, i) => i);
-                      chart.setData([xValues, data]);
+                      try {
+                        chart.setData([xValues, data]);
+                      } catch (_) {}
                     }, 500);
                   })();
                 `}} />

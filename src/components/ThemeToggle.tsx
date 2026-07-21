@@ -1,4 +1,4 @@
-import { Corners } from './Corners'
+import { Button } from './Button'
 
 export interface ThemeToggleProps {
   class?: string
@@ -7,11 +7,10 @@ export interface ThemeToggleProps {
 
 export function ThemeToggle({ class: className = '', ...props }: ThemeToggleProps) {
   return (
-    <button id="theme-toggle" class={`ruri-button group ${className}`.trim()} aria-label="Toggle theme" {...props}>
-      <Corners variant="button" />
-
-      <span class="dark-icon ruri-btn-label">🌙</span>
-      <span class="light-icon ruri-btn-label">☀️</span>
-    </button>
+    <Button shape="icon" id="theme-toggle" class={className} aria-label="Toggle theme" {...props}>
+      <span class="dark-icon text-xs">🌙</span>
+      <span class="light-icon text-xs">☀️</span>
+    </Button>
   )
 }
+

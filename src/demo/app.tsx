@@ -8,6 +8,7 @@ import { renderFormsPage } from './pages/forms'
 import { renderFeedbackPage } from './pages/feedback'
 import { renderDataPage } from './pages/data'
 import { renderOverlaysPage } from './pages/overlays'
+import { renderSpinnersPage } from './pages/spinners'
 import { MetricCard } from '../index'
 
 const app = new Hono()
@@ -52,6 +53,11 @@ app.get('/overlays', (c) => {
   return c.html(renderOverlaysPage(false, '/overlays'))
 })
 
+app.get('/spinners', (c) => {
+  setCookie(c, 'nav-open', 'false')
+  return c.html(renderSpinnersPage(false, '/spinners'))
+})
+
 app.get('/api/metrics', (c) => {
   const cpuVal = (10 + Math.random() * 15).toFixed(1)
   const progress = Math.round(Number(cpuVal) * 4)
@@ -83,6 +89,7 @@ app.post('/toggle-nav', (c) => {
   if (path === '/feedback') return c.html(renderFeedbackPage(!isOpened, path))
   if (path === '/data') return c.html(renderDataPage(!isOpened, path))
   if (path === '/overlays') return c.html(renderOverlaysPage(!isOpened, path))
+  if (path === '/spinners') return c.html(renderSpinnersPage(!isOpened, path))
 
   return c.html(renderTypographyPage(!isOpened, '/'))
 })

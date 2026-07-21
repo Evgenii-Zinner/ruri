@@ -1,5 +1,5 @@
 import { Layout } from '../Layout'
-import { Text, Hero, Panel } from '../../index'
+import { Text, Hero, Panel, List, ListItem } from '../../index'
 
 export function renderTypographyPage(isNavOpen: boolean, currentPath: string = "") {
   return (
@@ -67,6 +67,49 @@ export function renderTypographyPage(isNavOpen: boolean, currentPath: string = "
                   Auxiliary system parameters and configuration parameters mapped to low-frequency background threads.
                 </Text>
               </div>
+            </div>
+          </Panel>
+
+          {/* Lists Section */}
+          <Panel title="List Subsystem & Items">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <Text as="span" class="text-xs font-mono text-ruriPrimary/60 uppercase tracking-widest block mb-3">// Unordered Cyber List</Text>
+                <List>
+                  <ListItem>Initialize core quantum telemetry vectors</ListItem>
+                  <ListItem>Verify firewall packet security protocols</ListItem>
+                  <ListItem>Synchronize edge nodes with main cluster</ListItem>
+                </List>
+              </div>
+
+              <div>
+                <Text as="span" class="text-xs font-mono text-ruriPrimary/60 uppercase tracking-widest block mb-3">// Ordered Sequence List</Text>
+                <List ordered>
+                  <ListItem>Execute memory allocation phase 1</ListItem>
+                  <ListItem>Mount distributed storage volumes</ListItem>
+                  <ListItem>Enable low-latency event bus</ListItem>
+                </List>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10">
+              <Text as="span" class="text-xs font-mono text-ruriPrimary/60 uppercase tracking-widest block mb-4">// Nested Multi-Tier Telemetry Hierarchy</Text>
+              <List ordered>
+                <ListItem>
+                  Primary Diagnostic Procedure
+                  <List class="mt-2">
+                    <ListItem>Run self-check on optical sensor matrix</ListItem>
+                    <ListItem>Calibrate quantum frequency aligners</ListItem>
+                  </List>
+                </ListItem>
+                <ListItem>
+                  Secondary Sub-System Deployment
+                  <List ordered class="mt-2">
+                    <ListItem>Pre-warm reactor auxiliary containment</ListItem>
+                    <ListItem>Flush thermal dampener channels</ListItem>
+                  </List>
+                </ListItem>
+              </List>
             </div>
           </Panel>
 

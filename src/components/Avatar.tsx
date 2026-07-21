@@ -19,17 +19,22 @@ export function Avatar({
   class: className = '',
   ...props
 }: AvatarProps) {
-  const sizeMap = {
+  const hexSizeMap = {
+    sm: 'w-[32px] h-[28px]',
+    md: 'w-[48px] h-[42px]',
+    lg: 'w-[64px] h-[56px]'
+  }
+  const squareSizeMap = {
     sm: 'w-8 h-8',
     md: 'w-12 h-12',
     lg: 'w-16 h-16'
   }
   const textMap = {
     sm: 'text-xs',
-    md: 'text-base',
-    lg: 'text-xl'
+    md: 'text-sm',
+    lg: 'text-lg'
   }
-  const sizeClass = sizeMap[size]
+  const sizeClass = shape === 'square' ? squareSizeMap[size] : hexSizeMap[size]
   const textClass = textMap[size]
 
   if (shape === 'square') {
@@ -48,25 +53,25 @@ export function Avatar({
     )
   }
 
-  // Hex shape
+  // Flat-top Hex shape with exact 32:28 aspect ratio
   const hexClip = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)'
   
   return (
     <div class={`relative flex items-center justify-center ${sizeClass} ${className}`.trim()} {...props}>
-      {/* Hexagon outline using an SVG behind the clipped content */}
+      {/* Hexagon outline SVG aligned with 32:28 aspect ratio */}
       <svg
-        class="absolute inset-0 w-full h-full text-ruriPrimary/60"
-        viewBox="0 0 100 100"
-        fill="rgba(var(--ruri-primary-rgb), 0.1)"
+        class="absolute inset-0 w-full h-full text-ruriPrimary/60 pointer-events-none"
+        viewBox="0 0 32 28"
+        fill="rgba(var(--ruri-primary-rgb), 0.12)"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.5"
         style={{ filter: 'drop-shadow(0 0 4px rgba(var(--ruri-primary-rgb), 0.4))' }}
       >
-        <polygon points="25,1 75,1 99,50 75,99 25,99 1,50" />
+        <polygon points="8,1 24,1 31,14 24,27 8,27 1,14" />
       </svg>
       
       <div 
-        class="relative w-[calc(100%-4px)] h-[calc(100%-4px)] bg-black/50 overflow-hidden flex items-center justify-center"
+        class="relative w-[calc(100%-3px)] h-[calc(100%-3px)] bg-ruriVoidBg overflow-hidden flex items-center justify-center"
         style={{ clipPath: hexClip }}
       >
         {src ? (
@@ -80,3 +85,4 @@ export function Avatar({
     </div>
   )
 }
+

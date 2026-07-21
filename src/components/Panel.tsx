@@ -35,75 +35,82 @@ export function Panel({
   const isRectangle = shape === 'rectangle'
 
   const clipClass = isSciFi ? 'ruri-clip-sci-fi' : ''
-  const glowClass = glow ? 'shadow-[0_0_20px_rgba(var(--ruri-primary-rgb),0.25)]' : ''
+  const colorHex = vStyles.hex
+
+  const glowStyle = glow ? { filter: vStyles.dropShadow } : {}
+  const borderStyle = { borderColor: colorHex }
 
   return (
     <div
-      class={`ruri-panel-wrapper relative group flex flex-col w-full ${vStyles.textClass} ${glowClass} ${className}`.trim()}
+      class={`ruri-panel-wrapper relative group flex flex-col w-full transition-all duration-300 ${className}`.trim()}
+      style={{ ...glowStyle, color: colorHex }}
       {...props}
     >
       {/* Corner accents for standard rectangular panels */}
       {isRectangle && <Corners variant="panel" />}
 
-      {/* Frame / Shape Overlay lines & decals for sci-fi and corner shapes */}
+      {/* Frame / Shape Overlay lines & decals bound directly to colorHex with interactive hover transition */}
       {(isSciFi || isCorners) && (
         <div class="ruri-frame-border absolute inset-0 pointer-events-none z-2" aria-hidden="true">
           {isSciFi && (
             <>
-              {/* Outer Edge lines */}
-              <span class="absolute top-0 left-[12px] right-[12px] h-[1px] bg-current opacity-40 group-hover:opacity-90 transition-opacity" />
-              <span class="absolute right-0 top-[12px] bottom-[12px] w-[1px] bg-current opacity-40 group-hover:opacity-90 transition-opacity" />
-              <span class="absolute bottom-0 left-[12px] right-[12px] h-[1px] bg-current opacity-40 group-hover:opacity-90 transition-opacity" />
-              <span class="absolute left-0 top-[12px] bottom-[12px] w-[1px] bg-current opacity-40 group-hover:opacity-90 transition-opacity" />
+              {/* Outer Edge lines (opacity-60 resting -> opacity-100 on hover) */}
+              <span class="absolute top-0 left-[12px] right-[12px] h-[1.5px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute right-0 top-[12px] bottom-[12px] w-[1.5px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute bottom-0 left-[12px] right-[12px] h-[1.5px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute left-0 top-[12px] bottom-[12px] w-[1.5px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
 
-              {/* 4 Diagonal cuts */}
-              <svg class="absolute top-0 left-0 w-[12px] h-[12px]" viewBox="0 0 12 12">
-                <line x1="12" y1="0" x2="0" y2="12" stroke="currentColor" stroke-width="1.2" class="opacity-40 group-hover:opacity-90 transition-opacity" />
+              {/* 4 Diagonal cut SVG lines */}
+              <svg class="absolute top-0 left-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" viewBox="0 0 12 12">
+                <line x1="12" y1="0" x2="0" y2="12" stroke={colorHex} stroke-width="2" />
               </svg>
-              <svg class="absolute top-0 right-0 w-[12px] h-[12px]" viewBox="0 0 12 12">
-                <line x1="0" y1="0" x2="12" y2="12" stroke="currentColor" stroke-width="1.2" class="opacity-40 group-hover:opacity-90 transition-opacity" />
+              <svg class="absolute top-0 right-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" viewBox="0 0 12 12">
+                <line x1="0" y1="0" x2="12" y2="12" stroke={colorHex} stroke-width="2" />
               </svg>
-              <svg class="absolute bottom-0 right-0 w-[12px] h-[12px]" viewBox="0 0 12 12">
-                <line x1="0" y1="12" x2="12" y2="0" stroke="currentColor" stroke-width="1.2" class="opacity-40 group-hover:opacity-90 transition-opacity" />
+              <svg class="absolute bottom-0 right-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" viewBox="0 0 12 12">
+                <line x1="0" y1="12" x2="12" y2="0" stroke={colorHex} stroke-width="2" />
               </svg>
-              <svg class="absolute bottom-0 left-0 w-[12px] h-[12px]" viewBox="0 0 12 12">
-                <line x1="0" y1="0" x2="12" y2="12" stroke="currentColor" stroke-width="1.2" class="opacity-40 group-hover:opacity-90 transition-opacity" />
+              <svg class="absolute bottom-0 left-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300" viewBox="0 0 12 12">
+                <line x1="0" y1="0" x2="12" y2="12" stroke={colorHex} stroke-width="2" />
               </svg>
 
               {/* Sci-Fi Decorative Decals & Accents */}
-              <span class="absolute -top-[3px] left-[24px] w-[16px] h-[3px] bg-current opacity-60 group-hover:opacity-100 transition-opacity" />
-              <span class="absolute -top-[3px] left-[44px] w-[6px] h-[3px] bg-current opacity-40 group-hover:opacity-85 transition-opacity" />
-              <span class="absolute -bottom-[3px] right-[24px] w-[20px] h-[3px] bg-current opacity-70 group-hover:opacity-100 transition-opacity" />
-              <span class="absolute -bottom-[3px] right-[48px] w-[8px] h-[3px] bg-current opacity-40 group-hover:opacity-85 transition-opacity" />
+              <span class="absolute -top-[3px] left-[24px] w-[16px] h-[3px] opacity-70 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute -top-[3px] left-[44px] w-[6px] h-[3px] opacity-50 group-hover:opacity-90 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute -bottom-[3px] right-[24px] w-[20px] h-[3px] opacity-70 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute -bottom-[3px] right-[48px] w-[8px] h-[3px] opacity-50 group-hover:opacity-90 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
 
               {/* Corner Bracket Accents */}
-              <span class="absolute top-[2px] left-[14px] w-[8px] h-[1px] bg-current opacity-80" />
-              <span class="absolute top-[14px] left-[2px] w-[1px] h-[8px] bg-current opacity-80" />
-              <span class="absolute top-[2px] right-[14px] w-[8px] h-[1px] bg-current opacity-80" />
-              <span class="absolute top-[14px] right-[2px] w-[1px] h-[8px] bg-current opacity-80" />
+              <span class="absolute top-[2px] left-[14px] w-[8px] h-[1px] opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute top-[14px] left-[2px] w-[1px] h-[8px] opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute top-[2px] right-[14px] w-[8px] h-[1px] opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
+              <span class="absolute top-[14px] right-[2px] w-[1px] h-[8px] opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: colorHex }} />
             </>
           )}
 
           {isCorners && (
             <>
-              <span class="absolute inset-0 border border-current opacity-20 group-hover:opacity-50 transition-opacity" />
-              <span class="absolute top-[-1px] left-[-1px] w-[10px] h-[10px] border-t border-l border-current opacity-70 group-hover:opacity-100 transition-opacity" />
-              <span class="absolute top-[-1px] right-[-1px] w-[10px] h-[10px] border-t border-r border-current opacity-70 group-hover:opacity-100 transition-opacity" />
-              <span class="absolute bottom-[-1px] left-[-1px] w-[10px] h-[10px] border-b border-l border-current opacity-70 group-hover:opacity-100 transition-opacity" />
-              <span class="absolute bottom-[-1px] right-[-1px] w-[10px] h-[10px] border-b border-r border-current opacity-70 group-hover:opacity-100 transition-opacity" />
+              <span class="absolute inset-0 border opacity-30 group-hover:opacity-60 transition-opacity duration-300" style={{ borderColor: colorHex }} />
+              <span class="absolute top-[-1px] left-[-1px] w-[10px] h-[10px] border-t-2 border-l-2 opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ borderColor: colorHex }} />
+              <span class="absolute top-[-1px] right-[-1px] w-[10px] h-[10px] border-t-2 border-r-2 opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ borderColor: colorHex }} />
+              <span class="absolute bottom-[-1px] left-[-1px] w-[10px] h-[10px] border-b-2 border-l-2 opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ borderColor: colorHex }} />
+              <span class="absolute bottom-[-1px] right-[-1px] w-[10px] h-[10px] border-b-2 border-r-2 opacity-80 group-hover:opacity-100 transition-opacity duration-300" style={{ borderColor: colorHex }} />
             </>
           )}
         </div>
       )}
 
-      {/* Main Panel Background Layer */}
-      <div class={`ruri-panel-bg overflow-hidden flex flex-col h-full w-full ${clipClass}`.trim()}>
-        {/* HUD Header Bar */}
+      {/* Main Panel Background Layer with Subtle Color Tint */}
+      <div 
+        class={`ruri-panel-bg overflow-hidden flex flex-col h-full w-full ${clipClass} ${vStyles.bgClass}`.trim()}
+        style={borderStyle}
+      >
+        {/* HUD Header Bar - Crisp White Text */}
         {(title || status || headerRight) && (
-          <div class="px-6 pt-5 pb-2 flex justify-between items-center z-1 relative border-b border-current/15">
+          <div class="px-6 pt-5 pb-2 flex justify-between items-center z-1 relative border-b border-white/10 text-white">
             <div class="flex items-center gap-3">
               {title && (
-                <div class="text-[11px] font-sans font-light uppercase tracking-widest text-current opacity-85 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="text-[11px] font-sans font-medium uppercase tracking-widest text-white/90 group-hover:text-white transition-colors duration-300">
                   {title}
                 </div>
               )}
@@ -111,7 +118,7 @@ export function Panel({
 
             <div class="flex items-center gap-3">
               {status && (
-                <span class="font-mono text-[10px] tracking-widest uppercase opacity-60">
+                <span class="font-mono text-[10px] tracking-widest uppercase text-white/70 group-hover:text-white/90 font-semibold transition-colors duration-300">
                   {status}
                 </span>
               )}
@@ -120,14 +127,14 @@ export function Panel({
           </div>
         )}
 
-        {/* Main Content Area */}
-        <div class={`${noPadding ? 'p-0' : 'p-6'} flex-1 relative z-1 flex flex-col`.trim()}>
+        {/* Main Content Area - Crisp White Text */}
+        <div class={`${noPadding ? 'p-0' : 'p-6'} flex-1 relative z-1 flex flex-col text-white/85`.trim()}>
           {children}
         </div>
 
         {/* Optional Integrated HUD Footer */}
         {footer && (
-          <div class="px-6 py-2 border-t border-current/15 text-xs font-mono opacity-85 flex justify-between items-center z-1 relative bg-black/40 backdrop-blur-sm">
+          <div class="px-6 py-2 border-t border-white/10 text-xs font-mono opacity-90 flex justify-between items-center z-1 relative bg-black/40 backdrop-blur-sm text-white/80">
             {footer}
           </div>
         )}
