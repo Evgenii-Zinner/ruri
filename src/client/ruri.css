@@ -1170,26 +1170,39 @@ button:focus-visible {
 .ruri-slider-input::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  margin-top: -6px;
+  margin-top: -7px;
   /* Centers thumb on the track */
-  background-color: rgb(var(--ruri-primary-rgb));
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='4,1 12,1 15,8 12,15 4,15 1,8' fill='rgba(0,195,255,0.12)' stroke='rgb(0,195,255)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.5);
   height: 16px;
-  width: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.8);
-  border-radius: 0;
+  width: 16px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   cursor: pointer;
 }
 
 /* Moz Thumb */
 .ruri-slider-input::-moz-range-thumb {
-  background-color: rgb(var(--ruri-primary-rgb));
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='4,1 12,1 15,8 12,15 4,15 1,8' fill='rgba(0,195,255,0.12)' stroke='rgb(0,195,255)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.5);
   height: 16px;
-  width: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.8);
-  border-radius: 0;
+  width: 16px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   cursor: pointer;
+}
+
+/* Light theme overrides */
+[data-theme="light"] .ruri-slider-input::-webkit-slider-thumb {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='4,1 12,1 15,8 12,15 4,15 1,8' fill='rgba(0,100,200,0.12)' stroke='rgb(0,100,200)' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] .ruri-slider-input::-moz-range-thumb {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='4,1 12,1 15,8 12,15 4,15 1,8' fill='rgba(0,100,200,0.12)' stroke='rgb(0,100,200)' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 /* Webkit Track */

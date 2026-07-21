@@ -34,32 +34,37 @@ export function Switch({
         {...props}
       />
 
-      {/* Switch Track */}
-      <div
-        class="relative flex items-center w-12 h-6 transition-colors duration-300"
-        style={{
-          border: '1px solid rgba(var(--ruri-primary-rgb), 0.4)',
-          backgroundColor: 'rgba(2, 6, 12, 0.6)'
-        }}
+      {/* Switch Track Outlines - Sibling of peer input */}
+      <div class="relative w-[32px] h-[20px] text-ruriPrimary pointer-events-none">
+        <svg
+          class="w-full h-full drop-shadow-[0_0_1px_rgba(var(--ruri-primary-rgb),0.2)] text-current"
+          viewBox="0 0 32 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+        >
+          {/* Left Hexagon Outline */}
+          <polygon 
+            points="5,1 15,1 19,10 15,19 5,19 1,10" 
+            class="opacity-40 group-hover:opacity-60 transition-opacity"
+          />
+
+          {/* Right Hexagon Outline */}
+          <polygon 
+            points="17,1 27,1 31,10 27,19 17,19 13,10" 
+            class="opacity-40 group-hover:opacity-60 transition-opacity"
+          />
+        </svg>
+      </div>
+
+      {/* Sliding Solid Hexagon Thumb - Sibling of peer input */}
+      <div 
+        class="absolute left-0 w-[19px] h-[20px] transition-transform duration-300 transform translate-x-0 peer-checked:translate-x-[12px] text-ruriPrimary pointer-events-none"
+        style={{ filter: 'drop-shadow(0 0 3px currentColor)' }}
       >
-        {/* Track border override on checked/hover */}
-        <div class="absolute inset-0 border border-transparent peer-checked:border-ruriPrimary group-hover:border-ruriPrimary transition-colors duration-300"></div>
-
-        {/* Notches / Corner Accents */}
-        <span class="absolute -top-[1px] -left-[1px] w-[3px] h-[3px] border-t border-l border-ruriPrimary"></span>
-        <span class="absolute -top-[1px] -right-[1px] w-[3px] h-[3px] border-t border-r border-ruriPrimary"></span>
-        <span class="absolute -bottom-[1px] -left-[1px] w-[3px] h-[3px] border-b border-l border-ruriPrimary"></span>
-        <span class="absolute -bottom-[1px] -right-[1px] w-[3px] h-[3px] border-b border-r border-ruriPrimary"></span>
-
-        {/* Toggle Indicator Background (glowing when active) */}
-        <div class="absolute left-0 w-1/2 h-full bg-ruriPrimary/10 opacity-0 peer-checked:opacity-100 peer-checked:translate-x-full transition-all duration-300"></div>
-
-        {/* Toggle Thumb / Handle */}
-        <div class="absolute left-1 w-4 h-4 bg-ruriPrimary/60 peer-checked:bg-ruriPrimary transition-all duration-300 transform peer-checked:translate-x-[24px]"
-             style={{ filter: 'drop-shadow(0 0 2px rgba(var(--ruri-primary-rgb), 0.6))' }}>
-           {/* Decorative center line on thumb */}
-           <div class="absolute inset-0 m-auto w-[2px] h-2 bg-black/50"></div>
-        </div>
+        <svg viewBox="0 0 19 20" class="w-full h-full" fill="currentColor">
+          <polygon points="5,1 15,1 19,10 15,19 5,19 1,10" />
+        </svg>
       </div>
 
       {label && (
