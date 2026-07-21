@@ -4,6 +4,10 @@ import { renderTypographyPage } from './pages/typography'
 import { renderPanelsPage } from './pages/panels'
 import { renderGraphsPage } from './pages/graphs'
 import { renderButtonsPage } from './pages/buttons'
+import { renderFormsPage } from './pages/forms'
+import { renderFeedbackPage } from './pages/feedback'
+import { renderDataPage } from './pages/data'
+import { renderOverlaysPage } from './pages/overlays'
 import { MetricCard } from '../index'
 
 const app = new Hono()
@@ -26,6 +30,26 @@ app.get('/graphs', (c) => {
 app.get('/buttons', (c) => {
   setCookie(c, 'nav-open', 'false')
   return c.html(renderButtonsPage(false))
+})
+
+app.get('/forms', (c) => {
+  setCookie(c, 'nav-open', 'false')
+  return c.html(renderFormsPage(false))
+})
+
+app.get('/feedback', (c) => {
+  setCookie(c, 'nav-open', 'false')
+  return c.html(renderFeedbackPage(false))
+})
+
+app.get('/data', (c) => {
+  setCookie(c, 'nav-open', 'false')
+  return c.html(renderDataPage(false))
+})
+
+app.get('/overlays', (c) => {
+  setCookie(c, 'nav-open', 'false')
+  return c.html(renderOverlaysPage(false))
 })
 
 app.get('/api/metrics', (c) => {
@@ -55,6 +79,10 @@ app.post('/toggle-nav', (c) => {
   if (path === '/panels') return c.html(renderPanelsPage(!isOpened))
   if (path === '/graphs') return c.html(renderGraphsPage(!isOpened))
   if (path === '/buttons') return c.html(renderButtonsPage(!isOpened))
+  if (path === '/forms') return c.html(renderFormsPage(!isOpened))
+  if (path === '/feedback') return c.html(renderFeedbackPage(!isOpened))
+  if (path === '/data') return c.html(renderDataPage(!isOpened))
+  if (path === '/overlays') return c.html(renderOverlaysPage(!isOpened))
 
   return c.html(renderTypographyPage(!isOpened))
 })

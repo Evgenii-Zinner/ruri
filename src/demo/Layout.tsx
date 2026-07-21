@@ -24,7 +24,11 @@ export function Layout({ children, isNavOpen, title = "Tactical Grid Interface",
     { href: '/', label: 'Typography' },
     { href: '/panels', label: 'Panels' },
     { href: '/graphs', label: 'Graphs' },
-    { href: '/buttons', label: 'Buttons' }
+    { href: '/buttons', label: 'Buttons' },
+    { href: '/forms', label: 'Forms' },
+    { href: '/feedback', label: 'Feedback' },
+    { href: '/data', label: 'Data' },
+    { href: '/overlays', label: 'Overlays' }
   ]
 
   return (
