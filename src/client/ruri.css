@@ -723,6 +723,18 @@ code,
   box-shadow: inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.08);
 }
 
+/* Clip path for sci-fi background shape */
+.ruri-clip-sci-fi {
+  clip-path: polygon(12px 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 calc(100% - 12px),
+      0 12px);
+}
+
 /* Light mode overrides */
 [data-theme="light"] .ruri-frame-wrapper {
   color: rgb(var(--ruri-light-primary-rgb));

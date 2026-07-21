@@ -1,5 +1,5 @@
 import type { Child } from 'hono/jsx'
-import { Panel } from './Panel'
+import { Panel, type PanelProps } from './Panel'
 
 export interface BentoProps {
   children?: Child
@@ -15,18 +15,37 @@ export function Bento({ children, class: className = '', ...props }: BentoProps)
   )
 }
 
-export interface BentoItemProps {
+export interface BentoItemProps extends PanelProps {
   children?: Child
   class?: string
-  title?: string
-  status?: string
-  [key: string]: any
 }
 
-export function BentoItem({ children, class: className = '', title, status, ...props }: BentoItemProps) {
+export function BentoItem({
+  children,
+  class: className = '',
+  title,
+  status,
+  shape,
+  variant,
+  headerRight,
+  footer,
+  noPadding,
+  glow,
+  ...props
+}: BentoItemProps) {
   return (
     <div class={`ruri-bento-item h-full ${className}`.trim()} {...props}>
-      <Panel title={title} status={status} class="h-full">
+      <Panel
+        title={title}
+        status={status}
+        shape={shape}
+        variant={variant}
+        headerRight={headerRight}
+        footer={footer}
+        noPadding={noPadding}
+        glow={glow}
+        class="h-full"
+      >
         {children}
       </Panel>
     </div>

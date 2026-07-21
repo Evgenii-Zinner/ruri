@@ -1,5 +1,5 @@
 import { Layout } from '../Layout'
-import { Panel, Text, Tabs, FAQ, Badge, Button, Progress, Table, TableHead, TableBody, TableRow, TableHeader, TableCell } from '../../index'
+import { Panel, Text, Tabs, FAQ, Badge, Button, Progress, Table, TableHead, TableBody, TableRow, TableHeader, TableCell, Bento, BentoItem } from '../../index'
 
 export function renderPanelsPage(isNavOpen: boolean) {
   const demoTabs = [
@@ -40,25 +40,25 @@ export function renderPanelsPage(isNavOpen: boolean) {
 
   const demoFAQ = [
     {
-      question: "How are panels styled and structured?",
-      answer: "Panels feature high-precision L-bracket corners, optional corner guides, and CSS scanline backdrops for crisp, hardware-grade HUD layouts."
+      question: "How are sci-fi panel clip paths rendered?",
+      answer: "Panel geometries utilize lightweight CSS clip-paths (ruri-clip-sci-fi) combined with non-scaling SVG border vector lines and status tick decals for zero-distortion edge rendering."
     },
     {
       question: "Can panels be nested and themed?",
-      answer: "Yes. Panels support layout modes (rectangle, corners), variant color themes (success, warning, danger, info, neutral), header action slots, and integrated footers."
+      answer: "Yes. Panels support shape modes (rectangle, sci-fi, corners), variant color themes (success, warning, danger, info, neutral), header slots, and integrated footers."
     }
   ]
 
   return (
-    <Layout isNavOpen={isNavOpen} title="Panel Containers" description="Modular HUD panels, structural containers, and tactical status modules." pageTitle="Panels - Ruri UI">
+    <Layout isNavOpen={isNavOpen} title="Panel Containers" description="Modular HUD panels, sci-fi cut shapes, and tactical status modules." pageTitle="Panels - Ruri UI">
       <section class="space-y-12">
-        {/* Section 1: Panel Layout Styles */}
+        {/* Section 1: Geometric Panel Shapes */}
         <div>
           <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
-            1. Panel Framework Styles (Standard L-Brackets & Structural Guides)
+            1. Geometric Shapes (Rectangle, Sci-Fi Tactical Cut, Corner Brackets)
           </Text>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Standard Rectangular Panel */}
             <Panel shape="rectangle" title="Standard HUD Container" status="SYS.01 // READY">
               <Text class="text-sm opacity-80 leading-relaxed mb-3">
@@ -66,6 +66,23 @@ export function renderPanelsPage(isNavOpen: boolean) {
               </Text>
               <div class="font-mono text-xs text-ruriPrimary opacity-70">
                 shape="rectangle"
+              </div>
+            </Panel>
+
+            {/* Sci-Fi Tactical Cut Shape with Decals */}
+            <Panel 
+              shape="sci-fi" 
+              title="Targeting Matrix // active_lock" 
+              status="RADAR_RUN"
+              headerRight={<Badge variant="success">LOCKED</Badge>}
+            >
+              <div class="flex flex-col gap-2 font-mono text-xs opacity-90 py-1">
+                <div>SYS.MODE: RADAR_RUN</div>
+                <div>VECTOR.LOCK: 142.18 / 0.942</div>
+                <div class="text-emerald-400 font-semibold">[TARGET ENGAGED]</div>
+              </div>
+              <div class="font-mono text-xs text-ruriPrimary opacity-70 mt-3">
+                shape="sci-fi"
               </div>
             </Panel>
 
@@ -90,6 +107,7 @@ export function renderPanelsPage(isNavOpen: boolean) {
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Success Variant */}
             <Panel 
+              shape="sci-fi" 
               variant="success" 
               title="Reactor Grid" 
               status="NOMINAL"
@@ -104,6 +122,7 @@ export function renderPanelsPage(isNavOpen: boolean) {
 
             {/* Warning Variant */}
             <Panel 
+              shape="sci-fi" 
               variant="warning" 
               title="Thermal Alert" 
               status="HIGH_TEMP"
@@ -118,6 +137,7 @@ export function renderPanelsPage(isNavOpen: boolean) {
 
             {/* Danger Variant */}
             <Panel 
+              shape="sci-fi" 
               variant="danger" 
               title="Breach Detector" 
               status="CRITICAL"
@@ -132,6 +152,7 @@ export function renderPanelsPage(isNavOpen: boolean) {
 
             {/* Info Variant */}
             <Panel 
+              shape="sci-fi" 
               variant="info" 
               title="Data Stream" 
               status="SYNCING"
@@ -175,7 +196,7 @@ export function renderPanelsPage(isNavOpen: boolean) {
 
             {/* Telemetry Footer Panel */}
             <Panel 
-              shape="corners" 
+              shape="sci-fi" 
               variant="info" 
               title="Satellite Telemetry" 
               status="SATCOM_04"
@@ -238,7 +259,7 @@ export function renderPanelsPage(isNavOpen: boolean) {
                 <Text class="text-sm opacity-80 mb-2">Multi-tier hierarchy with nested structural sub-node panels.</Text>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Panel shape="rectangle" title="Sub-node Alpha // Primary" class="bg-black/30">
+                  <Panel shape="sci-fi" title="Sub-node Alpha // Primary" class="bg-black/30">
                     <Tabs tabs={demoTabs} />
                   </Panel>
                   <Panel shape="corners" title="Sub-node Beta // Secondary" class="bg-black/30">
@@ -248,6 +269,77 @@ export function renderPanelsPage(isNavOpen: boolean) {
               </div>
             </Panel>
           </div>
+        </div>
+
+        {/* Section 5: Bento Grid Layout */}
+        <div>
+          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+            5. Bento Grid Layout (Mouse-Tracking Spotlights & Asymmetric Spans)
+          </Text>
+
+          <Bento>
+            {/* Bento Item 1 - Span 2 (Top Left) */}
+            <BentoItem 
+              class="md:col-span-2" 
+              shape="rectangle"
+              title="Command Operations Telemetry" 
+              status="LIVE_FEED"
+              headerRight={<Badge variant="success">ONLINE</Badge>}
+              footer={
+                <div class="flex justify-between w-full">
+                  <span>PACKETS: 1.4 GB/s</span>
+                  <span>NODE: CLUSTER_ALPHA</span>
+                </div>
+              }
+            >
+              <div class="space-y-4">
+                <Text class="text-sm opacity-80 leading-relaxed">
+                  Asymmetric 2-column bento cell featuring interactive mouse-tracking spotlight gradient overlay and integrated status footers.
+                </Text>
+                <Progress value={84} label="PRIMARY MATRIX ALLOCATION" variant="success" />
+              </div>
+            </BentoItem>
+
+            {/* Bento Item 2 - Span 1 (Top Right - Sci-Fi Shaped) */}
+            <BentoItem 
+              shape="sci-fi"
+              variant="warning"
+              title="Threat Diagnostic" 
+              status="WARN"
+              glow
+            >
+              <div class="space-y-2 font-mono text-xs opacity-90">
+                <div>VAL: 84.1%</div>
+                <div>DELTA: +12%</div>
+                <div class="text-amber-400 font-bold">[WARN_LEVEL_2]</div>
+              </div>
+            </BentoItem>
+
+            {/* Bento Item 3 - Span 1 (Bottom Left - Sci-Fi Shaped) */}
+            <BentoItem 
+              shape="sci-fi"
+              variant="info"
+              title="Satcom Relay" 
+              status="STABLE"
+              glow
+            >
+              <div class="space-y-2 font-mono text-xs opacity-90">
+                <div>LINK: SAT_09</div>
+                <div>FREQ: 14.2 GHz</div>
+                <div class="text-cyan-400 font-bold">[SIGNAL OK]</div>
+              </div>
+            </BentoItem>
+
+            {/* Bento Item 4 - Span 2 (Bottom Right) */}
+            <BentoItem 
+              class="md:col-span-2"
+              shape="rectangle"
+              title="Hardware Sub-Nodes // Consolidated" 
+              status="ALL_SYS"
+            >
+              <Tabs tabs={demoTabs} />
+            </BentoItem>
+          </Bento>
         </div>
       </section>
     </Layout>
