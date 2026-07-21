@@ -35,11 +35,11 @@ export function Checkbox({
       />
 
       {/* Checkbox Outline Sibling */}
-      <div class="relative w-[22px] h-[22px] text-ruriPrimary/40 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors duration-200 drop-shadow-[0_0_2px_rgba(var(--ruri-primary-rgb),0.3)]">
+      <div class="relative w-[22px] h-[22px] text-ruriPrimary/40 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors duration-200">
         <svg
           class="absolute inset-0 w-full h-full text-current"
           viewBox="0 0 24 24"
-          fill="rgba(2, 6, 12, 0.6)"
+          fill="var(--ruri-surface)"
           stroke="currentColor"
           stroke-width="1.5"
         >
@@ -59,7 +59,7 @@ export function Checkbox({
       {/* Crosshair Sibling (visible when checked) */}
       <div 
         class="absolute left-0 w-[22px] h-[22px] flex items-center justify-center opacity-0 peer-checked:opacity-100 transition-opacity duration-200 text-ruriPrimary pointer-events-none"
-        style={{ filter: 'drop-shadow(0 0 4px rgba(var(--ruri-primary-rgb), 0.8))' }}
+        style={{ filter: 'drop-shadow(0 0 3px currentColor)' }}
       >
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1.5" />
@@ -67,7 +67,7 @@ export function Checkbox({
       </div>
 
       {label && (
-        <span class="font-mono text-sm tracking-wider text-white/80 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors">
+        <span class="font-mono text-sm tracking-wider text-ruriOnSurfaceMuted group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors">
           {label}
         </span>
       )}

@@ -37,7 +37,7 @@ export function Switch({
       {/* Switch Track Outlines - Sibling of peer input */}
       <div class="relative w-[32px] h-[20px] text-ruriPrimary pointer-events-none">
         <svg
-          class="w-full h-full drop-shadow-[0_0_1px_rgba(var(--ruri-primary-rgb),0.2)] text-current"
+          class="w-full h-full text-current"
           viewBox="0 0 32 20"
           fill="none"
           stroke="currentColor"
@@ -47,12 +47,14 @@ export function Switch({
           <polygon 
             points="5,1 15,1 19,10 15,19 5,19 1,10" 
             class="opacity-40 group-hover:opacity-60 transition-opacity"
+            fill="var(--ruri-surface)"
           />
 
           {/* Right Hexagon Outline */}
           <polygon 
             points="17,1 27,1 31,10 27,19 17,19 13,10" 
             class="opacity-40 group-hover:opacity-60 transition-opacity"
+            fill="var(--ruri-surface)"
           />
         </svg>
       </div>
@@ -68,7 +70,7 @@ export function Switch({
       </div>
 
       {label && (
-        <span class="font-mono text-sm tracking-wider text-white/80 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors">
+        <span class="font-mono text-sm tracking-wider text-ruriOnSurfaceMuted group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors">
           {label}
         </span>
       )}

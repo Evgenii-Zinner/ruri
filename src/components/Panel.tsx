@@ -105,12 +105,12 @@ export function Panel({
         class={`ruri-panel-bg overflow-hidden flex flex-col h-full w-full ${clipClass} ${vStyles.bgClass}`.trim()}
         style={borderStyle}
       >
-        {/* HUD Header Bar - Crisp White Text */}
+        {/* HUD Header Bar - Material Surface Color Tokens */}
         {(title || status || headerRight) && (
-          <div class="px-6 pt-5 pb-2 flex justify-between items-center z-1 relative border-b border-white/10 text-white">
+          <div class="px-6 pt-5 pb-2 flex justify-between items-center z-1 relative border-b border-ruriOutline text-ruriOnSurface">
             <div class="flex items-center gap-3">
               {title && (
-                <div class="text-[11px] font-sans font-medium uppercase tracking-widest text-white/90 group-hover:text-white transition-colors duration-300">
+                <div class="text-[11px] font-sans font-medium uppercase tracking-widest text-ruriOnSurface group-hover:text-ruriOnSurface transition-colors duration-300">
                   {title}
                 </div>
               )}
@@ -118,7 +118,7 @@ export function Panel({
 
             <div class="flex items-center gap-3">
               {status && (
-                <span class="font-mono text-[10px] tracking-widest uppercase text-white/70 group-hover:text-white/90 font-semibold transition-colors duration-300">
+                <span class="font-mono text-[10px] tracking-widest uppercase text-ruriOnSurfaceMuted group-hover:text-ruriOnSurface font-semibold transition-colors duration-300">
                   {status}
                 </span>
               )}
@@ -127,14 +127,14 @@ export function Panel({
           </div>
         )}
 
-        {/* Main Content Area - Crisp White Text */}
-        <div class={`${noPadding ? 'p-0' : 'p-6'} flex-1 relative z-1 flex flex-col text-white/85`.trim()}>
+        {/* Main Content Area - Text on Surface */}
+        <div class={`${noPadding ? 'p-0' : 'p-6'} flex-1 relative z-1 flex flex-col text-ruriOnSurface`.trim()}>
           {children}
         </div>
 
         {/* Optional Integrated HUD Footer */}
         {footer && (
-          <div class="px-6 py-2 border-t border-white/10 text-xs font-mono opacity-90 flex justify-between items-center z-1 relative bg-black/40 backdrop-blur-sm text-white/80">
+          <div class="px-6 py-2 border-t border-ruriOutline text-xs font-mono flex justify-between items-center z-1 relative bg-ruriSurface/40 backdrop-blur-sm text-ruriOnSurfaceMuted">
             {footer}
           </div>
         )}

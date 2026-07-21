@@ -16,30 +16,38 @@ export function Alert({
   class: className = '',
   ...props
 }: AlertProps) {
-  const { baseColorClass, bgClass, stripeColor } = getVariantClasses(variant)
+  const vStyles = getVariantClasses(variant)
+  const colorHex = vStyles.hex
 
   // Create SVG data URI for stripes based on color
-  const stripeBg = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='${encodeURIComponent(stripeColor)}' stroke-width='10'/%3E%3C/svg%3E")`
+  const stripeBg = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='${encodeURIComponent(vStyles.stripeColor)}' stroke-width='10'/%3E%3C/svg%3E")`
 
   return (
     <div
-      class={`relative flex flex-col p-4 border border-l-4 rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.5)] overflow-hidden ${baseColorClass} ${className}`.trim()}
+      class={`relative flex flex-col p-4 border-y border-r border-l-4 rounded-sm overflow-hidden ${className}`.trim()}
+      style={{ borderColor: colorHex }}
       {...props}
     >
-      {/* Background layer for the hazard stripes */}
+      {/* Background layer for the hazard stripes & subtle surface tint */}
       <div
-        class={`absolute inset-0 z-0 opacity-50 ${bgClass}`}
+        class={`absolute inset-0 z-0 opacity-15 ${vStyles.bgClass}`}
         style={`background-image: ${stripeBg}; background-size: 40px 40px;`}
       ></div>
 
       <div class="relative z-10 flex flex-col gap-2">
         {title && (
-          <div class="flex items-center gap-2 font-mono text-sm uppercase tracking-widest font-bold drop-shadow-[0_0_4px_currentColor]">
-            <span class="inline-block w-2 h-2 bg-current shadow-[0_0_8px_currentColor]"></span>
-            {title}
+          <div 
+            class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest font-bold"
+            style={{ color: colorHex, textShadow: 'var(--ruri-glow-text-shadow)' }}
+          >
+            {/* Flat-Top Hexagon Icon */}
+            <svg width="10" height="9" viewBox="0 0 10 9" class="shrink-0 overflow-visible" style={{ color: colorHex }}>
+              <polygon points="2.5,0.5 7.5,0.5 9.5,4.5 7.5,8.5 2.5,8.5 0.5,4.5" fill="currentColor" />
+            </svg>
+            <span>{title}</span>
           </div>
         )}
-        <div class="font-sans text-sm text-ruriText/90 leading-relaxed">
+        <div class="font-sans text-sm text-ruriOnSurface leading-relaxed">
           {children}
         </div>
       </div>

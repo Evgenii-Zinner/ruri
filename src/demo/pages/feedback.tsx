@@ -13,7 +13,7 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "")
             <Alert variant="info" title="Information">
               Telemetry link established successfully on port 8080.
             </Alert>
-            <Alert variant="default" title="Success">
+            <Alert variant="success" title="Success">
               System calibration complete. All nodes operating at 100% efficiency.
             </Alert>
             <Alert variant="warning" title="Warning">

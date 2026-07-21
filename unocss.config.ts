@@ -12,8 +12,16 @@ export default defineConfig({
   theme: {
     colors: {
       ruriVoid: 'var(--ruri-void-bg)',
+      ruriText: 'var(--ruri-on-surface)',
       ruriPrimary: 'rgba(var(--ruri-primary-rgb), <alpha-value>)',
       ruriLightPrimary: 'rgba(var(--ruri-light-primary-rgb), <alpha-value>)',
+      
+      // Material-Style Surface & Text-On-Surface Token System
+      ruriSurface: 'var(--ruri-surface)',
+      ruriSurfaceVariant: 'var(--ruri-surface-variant)',
+      ruriOnSurface: 'var(--ruri-on-surface)',
+      ruriOnSurfaceMuted: 'var(--ruri-on-surface-variant)',
+      ruriOutline: 'var(--ruri-outline)',
     },
   },
 
