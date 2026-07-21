@@ -474,6 +474,59 @@ code,
   border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
 
+
+/* ---- Icon Button (flat-top hex, SVG corner accents) ---- */
+.ruri-btn-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;   /* slightly wider than tall to match flat-top hex ratio */
+  height: 2rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  transition: background 0.25s ease;
+}
+
+.ruri-btn-icon:hover {
+  background: rgba(var(--ruri-primary-rgb), 0.07);
+}
+
+/* SVG corner accent polylines */
+.ruri-hex-corner {
+  stroke: rgba(var(--ruri-primary-rgb), 0.65);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+/* Default: TL + BL + R always visible */
+.ruri-hex-corner-tl,
+.ruri-hex-corner-bl,
+.ruri-hex-corner-r {
+  opacity: 1;
+}
+
+/* TR, BR, L hidden by default */
+.ruri-hex-corner-tr,
+.ruri-hex-corner-br,
+.ruri-hex-corner-l {
+  opacity: 0;
+}
+
+/* Hover — all six corners appear and glow */
+.ruri-btn-icon:hover .ruri-hex-corner,
+.ruri-btn-icon:focus-visible .ruri-hex-corner {
+  stroke: var(--ruri-primary);
+  opacity: 1;
+  filter: drop-shadow(0 0 3px rgba(var(--ruri-primary-rgb), 0.8));
+}
+
 /* ---- Stepped Button Shape ---- */
 .ruri-btn-stepped {
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);

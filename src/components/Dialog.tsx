@@ -1,7 +1,7 @@
 import type { Child } from 'hono/jsx'
 import { Panel } from './Panel'
 import { Button } from './Button'
-import { Corners } from './Corners'
+
 
 export interface DialogProps {
   children?: Child
@@ -57,18 +57,18 @@ export function Dialog({
                 {title}
               </h2>
             ) : <div />}
-            {/* HUD Corner-Bracket Close Button (matching ThemeToggle reference) */}
-            <button
+            {/* HUD Icon-style Abort/Close Button */}
+            <Button
               type="button"
-              class="ruri-button group relative flex items-center justify-center w-6 h-6 text-ruriPrimary/70 hover:text-ruriPrimary cursor-pointer bg-transparent border-0"
+              shape="icon"
+              class="!w-6 !h-6"
               aria-label="Abort dialog"
               data-ruri-dialog-close="abort"
             >
-              <Corners variant="button" />
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 3L3 9M3 3l6 6"/>
               </svg>
-            </button>
+            </Button>
           </div>
 
           {/* Content Body */}

@@ -4,7 +4,7 @@ import { getVariantClasses, type ThemeVariant } from './theme'
 
 export interface ButtonProps {
   children?: Child
-  shape?: 'default' | 'stepped' | 'notch' | 'grate' | 'dots' | 'block' | 'cyber' | 'stripes' | 'side-bar'
+  shape?: 'default' | 'stepped' | 'notch' | 'grate' | 'dots' | 'block' | 'cyber' | 'stripes' | 'side-bar' | 'icon'
   variant?: ThemeVariant
   class?: string
   jitter?: boolean
@@ -23,9 +23,49 @@ export function Button({
 }: ButtonProps) {
   const vStyles = getVariantClasses(variant)
 
+  const isIcon = shape === 'icon'
   const isCyber = shape === 'cyber'
   const isStripes = shape === 'stripes'
   const isSideBar = shape === 'side-bar'
+
+  if (isIcon) {
+    // Flat-top hex geometry for 32×28 viewBox:
+    // cut = 8px (28/2 * tan30° ≈ 8.08)
+    // Vertices: TL(8,0) TR(24,0) R(32,14) BR(24,28) BL(8,28) L(0,14)
+    // Each corner accent: 7px segments along incoming + outgoing hex edges
+    // Default: TL, TR, BR visible (diagonal top-left, top-right, bottom-right)
+    // Hover: all 6 corners lit
+    return (
+      <button
+        type={type}
+        class={`ruri-btn-icon group/icon ${vStyles.textClass} ${className}`.trim()}
+        {...props}
+      >
+        {/* Flat-top hex SVG corner accents */}
+        <svg
+          class="absolute inset-0 w-full h-full pointer-events-none"
+          viewBox="0 0 32 28"
+          fill="none"
+          aria-hidden="true"
+          overflow="visible"
+        >
+          {/* TL corner — always visible */}
+          <polyline class="ruri-hex-corner ruri-hex-corner-tl" points="5.0,5.2 8,0 14,0" />
+          {/* TR corner — always visible */}
+          <polyline class="ruri-hex-corner ruri-hex-corner-tr" points="18,0 24,0 27.0,5.2" />
+          {/* R corner — hidden default, shows on hover */}
+          <polyline class="ruri-hex-corner ruri-hex-corner-r" points="29.0,8.8 32,14 29.0,19.2" />
+          {/* BR corner — always visible */}
+          <polyline class="ruri-hex-corner ruri-hex-corner-br" points="27.0,22.8 24,28 18,28" />
+          {/* BL corner — hidden default, shows on hover */}
+          <polyline class="ruri-hex-corner ruri-hex-corner-bl" points="14,28 8,28 5.0,22.8" />
+          {/* L corner — hidden default, shows on hover */}
+          <polyline class="ruri-hex-corner ruri-hex-corner-l" points="3.0,19.2 0,14 3.0,8.8" />
+        </svg>
+        <span class="relative z-10 flex items-center justify-center">{children}</span>
+      </button>
+    )
+  }
 
   // Implement the 2-Layer Clip-Path Outline/Glow Trick
   if (isCyber || isStripes || isSideBar) {
