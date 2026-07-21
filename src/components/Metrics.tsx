@@ -52,20 +52,47 @@ export function MetricCard({
           {unit && <span class="text-xs font-mono opacity-50 uppercase tracking-widest ml-1">{unit}</span>}
         </div>
 
-        {/* Hardware-like Segmented Progress Bar */}
-        {progress !== undefined && (
-          <div class="mt-3">
-            <div class="ruri-segmented-bar w-full h-[6px] overflow-hidden bg-current opacity-10 rounded-[1px] relative" aria-hidden="true">
-              {/* background segment tracks */}
-            </div>
-            <div class="relative -mt-[6px] h-[6px] overflow-hidden" aria-hidden="true">
+        {/* Hardware-like Hex Segmented Progress Bar */}
+        {progress !== undefined && (() => {
+          const clamped = Math.min(Math.max(progress, 0), 100)
+          // 20 steps for the inline metric card
+          const stepSize = 100 / 20 
+          const steppedPercentage = Math.round(clamped / stepSize) * stepSize
+          
+          const stretchedHexClip = 'polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%)'
+          const normalHexClip = 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)'
+          
+          return (
+            <div class={`relative w-full h-[8px] mt-3 ${trendColor}`} aria-hidden="true">
+              {/* Track & Fill Wrapper */}
+              <div class="absolute inset-0" style={{ clipPath: stretchedHexClip }}>
+                <div class="absolute inset-0 bg-current opacity-15" />
+                <div 
+                  class="absolute left-0 top-0 bottom-0 bg-current transition-all duration-300 ease-out"
+                  style={{ width: `${steppedPercentage}%`, filter: 'drop-shadow(0 0 4px currentColor)' }}
+                />
+              </div>
+
+              {/* Loading Head Wrapper */}
               <div 
-                class="ruri-segmented-bar-fill h-full bg-current transition-all duration-500 ease-out" 
-                style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }} 
-              />
+                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-300 ease-out z-10"
+                style={{ 
+                  left: `${steppedPercentage}%`, 
+                  width: '14px', 
+                  height: '8px'
+                }}
+              >
+                <div 
+                  class="w-full h-full bg-current"
+                  style={{
+                    clipPath: stretchedHexClip,
+                    filter: 'drop-shadow(0 0 4px currentColor)'
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )
+        })()}
       </div>
     </Panel>
   )

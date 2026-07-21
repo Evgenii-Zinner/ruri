@@ -138,10 +138,10 @@ export function renderDiagramsPage(isNavOpen: boolean) {
           {/* Area & Bar Charts */}
           <section>
             <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
-              Area & Bar Charts
+              Area, Bar & Dual-Axis Charts
             </Text>
             <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <BentoItem title="Area Chart (Varying Opacity)">
+              <BentoItem title="Area Chart (Tooltips & Axes)">
                 <div class="mt-4">
                   <Chart
                     data={[
@@ -150,31 +150,40 @@ export function renderDiagramsPage(isNavOpen: boolean) {
                     ]}
                     type="line"
                     height={150}
-                    colors={['rgb(16, 185, 129)', 'rgb(0, 195, 255)']} // Emerald, Cyan
+                    colors={['rgb(16, 185, 129)', 'rgb(0, 195, 255)']}
                     fillOpacities={[0.5, 0.2]}
+                    showAxes={true}
+                    showTooltip={true}
                   />
                 </div>
               </BentoItem>
-              <BentoItem title="Standard Bar Chart">
+              <BentoItem title="Standard Bar Chart (Legend)">
                 <div class="mt-4">
                   <Chart
                     data={[45, 25, 60, 35, 80, 50]}
                     type="bar"
                     height={150}
+                    showLegend={true}
                   />
                 </div>
               </BentoItem>
-              <BentoItem title="Multi-Series Bar Chart" class="md:col-span-2">
+              <BentoItem title="Dual Y-Axis (Clicks vs Impressions)" class="md:col-span-2">
+                <Text class="text-xs opacity-70 mb-4">Comparing metrics with different scales (Left: 0-3, Right: 0-300).</Text>
                 <div class="mt-4">
                   <Chart
                     data={[
-                      [20, 40, 30, 60, 50],
-                      [30, 20, 50, 40, 70]
+                      [0, 0, 1.5, 3, 0, 0, 0, 1, 0, 0, 0.2, 0, 0, 0], // Clicks (Low scale)
+                      [0, 10, 15, 250, 10, 5, 20, 30, 5, 10, 15, 5, 10, 5] // Impressions (High scale)
                     ]}
-                    type="bar"
+                    type="line"
                     height={200}
-                    colors={['rgb(245, 158, 11)', 'rgb(0, 195, 255)']} // Amber, Cyan
-                    fillOpacities={[0.6, 0.6]}
+                    colors={['rgb(244, 63, 94)', 'rgb(0, 195, 255)']}
+                    fillOpacities={[0, 0]}
+                    showAxes={true}
+                    showGrid={true}
+                    dualAxis={true}
+                    showTooltip={true}
+                    showLegend={true}
                   />
                 </div>
               </BentoItem>
@@ -187,32 +196,24 @@ export function renderDiagramsPage(isNavOpen: boolean) {
               Performance & Live Simulation
             </Text>
             <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <BentoItem title="Live Data Stream (Client Simulation)">
-                <Text class="text-xs opacity-70 mb-4">Simulating high-frequency data push via client script.</Text>
+              <BentoItem title="Continuous Data Stream (Live Mode)">
+                <Text class="text-xs opacity-70 mb-4">Smooth continuous sliding via time-based axes. Eliminates jumping.</Text>
                 <div class="mt-4">
                   <Chart
                     id="live-chart-demo"
-                    data={[Array(50).fill(0)]}
+                    data={[
+                      Array(50).fill(50), 
+                      Array(50).fill(25)
+                    ]}
                     type="line"
                     height={200}
-                    colors={['rgb(16, 185, 129)']}
-                    fillOpacities={[0.1]}
+                    colors={['rgb(16, 185, 129)', 'rgb(245, 158, 11)']}
+                    fillOpacities={[0.1, 0.1]}
+                    liveMode={true}
+                    showAxes={true}
+                    showGrid={true}
+                    showTooltip={true}
                   />
-                  <script dangerouslySetInnerHTML={{ __html: `
-                    (function() {
-                      let data = Array(50).fill(0);
-                      setInterval(() => {
-                        if (!window.ruriCharts || !window.ruriCharts['live-chart-demo']) return;
-
-                        data.shift();
-                        data.push(Math.random() * 100);
-
-                        const chart = window.ruriCharts['live-chart-demo'];
-                        const xValues = data.map((_, i) => i);
-                        chart.setData([xValues, data]);
-                      }, 500);
-                    })();
-                  `}} />
                 </div>
               </BentoItem>
             </Bento>

@@ -14,10 +14,24 @@ import {
   Frame,
   Tabs,
   MetricCard,
+  Badge,
+  Input,
+  Textarea,
+  Checkbox,
+  Switch,
+  Slider,
+  Separator,
+  Progress,
+  Dialog,
+  Avatar,
+  List,
+  ListItem,
+  Spinner,
   FAQ,
   CTA,
   MotionToggle,
-  Chart
+  Chart,
+  Footer
 } from '../index'
 
 const app = new Hono()
@@ -294,6 +308,79 @@ function renderPage(isNavOpen: boolean) {
                 <FAQ items={demoFAQ} />
               </div>
             </div>
+
+            {/* Hex Integration Showcase */}
+            <section class="mt-16">
+              <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+                <span class="mr-2 text-ruriPrimary">⬢</span>Hex Integration Showcase
+              </Text>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                {/* Avatars & Spinners */}
+                <Panel title="Identity & Processing" class="space-y-6">
+                  <div class="flex flex-col gap-6">
+                    <div>
+                      <Text class="text-xs font-mono opacity-50 uppercase tracking-wider mb-4">Hex Avatars & Square Opt-in</Text>
+                      <div class="flex items-center gap-4">
+                        <Avatar size="lg" fallback="E" />
+                        <Avatar size="md" fallback="A" />
+                        <Avatar size="sm" fallback="U" />
+                        <div class="w-px h-8 bg-ruriText/20 mx-2"></div>
+                        <Avatar size="md" shape="square" fallback="SQ" />
+                      </div>
+                    </div>
+                    
+                    <Separator variant="hex" />
+                    
+                    <div>
+                      <Text class="text-xs font-mono opacity-50 uppercase tracking-wider mb-4">Hex Spinners</Text>
+                      <div class="flex items-center gap-6">
+                        <Spinner size="lg" />
+                        <Spinner size="md" />
+                        <Spinner size="sm" />
+                      </div>
+                    </div>
+                  </div>
+                </Panel>
+                
+                {/* Checkboxes & Lists */}
+                <Panel title="Selection & Arrays" class="space-y-6">
+                  <div>
+                    <Text class="text-xs font-mono opacity-50 uppercase tracking-wider mb-4">Hex Checkboxes</Text>
+                    <div class="flex flex-col gap-4">
+                      <Checkbox label="Enable Hexagonal Targeting" checked={true} />
+                      <Checkbox label="Initialize Particle Array" />
+                      <Checkbox label="Overclock System Memory (Disabled)" disabled={true} />
+                    </div>
+                  </div>
+                  
+                  <Separator variant="hex" label="Arrays" />
+                  
+                  <div>
+                    <Text class="text-xs font-mono opacity-50 uppercase tracking-wider mb-4">Hex List Component</Text>
+                    <List>
+                      <ListItem>Quantum encryption keys synchronized.</ListItem>
+                      <ListItem>Hexagonal shields at maximum capacity.</ListItem>
+                      <ListItem>Telemetry stream stable.</ListItem>
+                    </List>
+                  </div>
+                </Panel>
+                
+                {/* Progress & Separation */}
+                <Panel title="Telemetry Metrics" class="space-y-6">
+                  <div>
+                    <Text class="text-xs font-mono opacity-50 uppercase tracking-wider mb-4">Hex Progress Cells</Text>
+                    <div class="flex flex-col gap-4">
+                      <Progress value={85} segments={15} variant="success" />
+                      <Progress value={45} segments={15} variant="warning" />
+                      <Progress value={12} segments={15} variant="danger" />
+                    </div>
+                  </div>
+                </Panel>
+
+              </div>
+            </section>
 
             {/* Call to Action Panel */}
             <div class="mt-8">

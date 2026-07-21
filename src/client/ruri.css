@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Share+Tech+Mono&family=Inter:wght@300..700&display=swap');
 
-*, ::before, ::after {
+*,
+::before,
+::after {
   box-sizing: border-box;
 }
 
@@ -10,11 +12,15 @@
 
 :root {
   /* OKLCH Engine: Lightness (0-1), Chroma (0-0.4), Hue (0-360) */
-  --ruri-primary-h: 210;   /* Cyan/Blue */
-  --ruri-warning-h: 70;    /* Amber */
-  --ruri-danger-h: 25;     /* Crimson */
+  --ruri-primary-h: 210;
+  /* Cyan/Blue */
+  --ruri-warning-h: 70;
+  /* Amber */
+  --ruri-danger-h: 25;
+  /* Crimson */
   --ruri-chroma: 0.25;
-  --ruri-l: 0.55;          /* Default lightness */
+  --ruri-l: 0.55;
+  /* Default lightness */
 
   /* RGB Fallbacks & Standard Colors */
   --ruri-primary-rgb: 0, 195, 255;
@@ -24,7 +30,8 @@
 
   /* Light Mode Tokens */
   --ruri-light-bg: #ffffff;
-  --ruri-light-primary-rgb: 0, 100, 200; /* Darker variant for shadows */
+  --ruri-light-primary-rgb: 0, 100, 200;
+  /* Darker variant for shadows */
 
   /* Mathematically perfect zero-overlap small flat-topped hex grid (31.2px x 18px tile) */
   --ruri-hex-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31.2' height='18' viewBox='0 0 31.2 18'%3E%3Cpath d='M0 9 L5.2 0 L15.6 0 L20.8 9 L15.6 18 L5.2 18 Z M20.8 9 L31.2 9' stroke='rgba(0, 195, 255, 0.08)' stroke-width='0.6' fill='none'/%3E%3C/svg%3E");
@@ -61,12 +68,21 @@ body::before {
 
 
 
-h1, h2, h3, h4, h5, h6, .font-orbitron {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-orbitron {
   font-family: 'Orbitron', sans-serif;
   letter-spacing: 0.05em;
 }
 
-.font-mono, pre, code, .font-tech {
+.font-mono,
+pre,
+code,
+.font-tech {
   font-family: 'Share Tech Mono', monospace;
 }
 
@@ -77,6 +93,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
     initial-value: 0.55;
     inherits: true;
   }
+
   :root {
     --ruri-primary: oklch(var(--ruri-l) var(--ruri-chroma) var(--ruri-primary-h));
   }
@@ -132,25 +149,11 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.ruri-panel-wrapper:hover .ruri-panel-bg {
-  border-color: rgba(var(--ruri-primary-rgb), 0.6);
-  box-shadow: 
-    0 0 6px rgba(var(--ruri-primary-rgb), 0.15),
-    inset 0 0 20px rgba(var(--ruri-primary-rgb), 0.1);
-}
-
 /* Light theme overrides */
 [data-theme="light"] .ruri-panel-bg {
   border-color: rgba(var(--ruri-light-primary-rgb), 0.18);
   background: rgba(240, 245, 255, 0.45);
   box-shadow: inset 0 0 10px rgba(var(--ruri-light-primary-rgb), 0.02);
-}
-
-[data-theme="light"] .ruri-panel-wrapper:hover .ruri-panel-bg {
-  border-color: rgba(var(--ruri-light-primary-rgb), 0.55);
-  box-shadow: 
-    0 1px 4px rgba(var(--ruri-light-primary-rgb), 0.08),
-    inset 0 0 14px rgba(var(--ruri-light-primary-rgb), 0.05);
 }
 
 /* ---- Panel Corner Accents ---- */
@@ -164,22 +167,29 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 .ruri-panel-corner.tl {
-  top: -1px; left: -1px;
+  top: -1px;
+  left: -1px;
   border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
+
 .ruri-panel-corner.tr {
-  top: -1px; right: -1px;
+  top: -1px;
+  right: -1px;
   border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
+
 .ruri-panel-corner.bl {
-  bottom: -1px; left: -1px;
+  bottom: -1px;
+  left: -1px;
   border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
+
 .ruri-panel-corner.br {
-  bottom: -1px; right: -1px;
+  bottom: -1px;
+  right: -1px;
   border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
@@ -219,13 +229,11 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.45) 0px,
-    rgba(0, 0, 0, 0.45) 1px,
-    transparent 1px,
-    transparent 4px
-  );
+  background: repeating-linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.45) 0px,
+      rgba(0, 0, 0, 0.45) 1px,
+      transparent 1px,
+      transparent 4px);
   background-size: 100% 4px;
   pointer-events: none;
   z-index: 1;
@@ -239,18 +247,21 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 [data-theme="light"] .ruri-panel-bg::after {
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.45) 0px,
-    rgba(255, 255, 255, 0.45) 1px,
-    transparent 1px,
-    transparent 4px
-  );
+  background: repeating-linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.45) 0px,
+      rgba(255, 255, 255, 0.45) 1px,
+      transparent 1px,
+      transparent 4px);
 }
 
 @keyframes ruri-crt-drift {
-  from { background-position-y: 0px; }
-  to { background-position-y: 16px; }
+  from {
+    background-position-y: 0px;
+  }
+
+  to {
+    background-position-y: 16px;
+  }
 }
 
 /* Adjust anim target wrapper to make keyframe relative work */
@@ -258,7 +269,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   overflow: hidden;
 }
 
-.ruri-panel-bg > * {
+.ruri-panel-bg>* {
   position: relative;
   z-index: 2;
 }
@@ -277,21 +288,31 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 @keyframes ruri-dialog-fade-in {
-  from { opacity: 0; backdrop-filter: blur(0px); }
-  to { opacity: 1; backdrop-filter: blur(4px); }
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
 }
 
 @keyframes ruri-dialog-slide-up {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .ruri-tooltip-wrapper {
   display: inline-block;
-}
-
-.ruri-tooltip-content {
-  /* positioning handled by JS */
 }
 
 .ruri-tooltip-content.show {
@@ -300,44 +321,45 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 @keyframes ruri-tooltip-fade-in {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* Tooltip arrows */
 .ruri-tooltip-arrow {
   position: absolute;
-  border-style: solid;
-  border-width: 1px;
   z-index: -1;
 }
 
 .ruri-tooltip-content[data-pos="top"] .ruri-tooltip-arrow {
   bottom: -4px;
   left: 50%;
-  transform: translateX(-50%) rotate(45deg);
-  border-color: transparent var(--ruri-primary) var(--ruri-primary) transparent;
+  transform: translateX(-50%);
 }
 
 .ruri-tooltip-content[data-pos="bottom"] .ruri-tooltip-arrow {
   top: -4px;
   left: 50%;
-  transform: translateX(-50%) rotate(45deg);
-  border-color: var(--ruri-primary) transparent transparent var(--ruri-primary);
+  transform: translateX(-50%) rotate(180deg);
 }
 
 .ruri-tooltip-content[data-pos="left"] .ruri-tooltip-arrow {
   right: -4px;
   top: 50%;
-  transform: translateY(-50%) rotate(45deg);
-  border-color: var(--ruri-primary) var(--ruri-primary) transparent transparent;
+  transform: translateY(-50%) rotate(-90deg);
 }
 
 .ruri-tooltip-content[data-pos="right"] .ruri-tooltip-arrow {
   left: -4px;
   top: 50%;
-  transform: translateY(-50%) rotate(45deg);
-  border-color: transparent transparent var(--ruri-primary) var(--ruri-primary);
+  transform: translateY(-50%) rotate(90deg);
 }
 
 /* ==========================================================================
@@ -371,9 +393,9 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   /* Transition everything smoothly */
   transition:
     border-color 0.3s ease,
-    background  0.3s ease,
-    box-shadow  0.3s ease,
-    color       0.3s ease;
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
 }
 
 /* ---- Corner accent marks ---- */
@@ -386,22 +408,29 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 .ruri-btn-corner.tl {
-  top: -1px; left: -1px;
+  top: -1px;
+  left: -1px;
   border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
+
 .ruri-btn-corner.tr {
-  top: -1px; right: -1px;
+  top: -1px;
+  right: -1px;
   border-top: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
+
 .ruri-btn-corner.bl {
-  bottom: -1px; left: -1px;
+  bottom: -1px;
+  left: -1px;
   border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-left: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
+
 .ruri-btn-corner.br {
-  bottom: -1px; right: -1px;
+  bottom: -1px;
+  right: -1px;
   border-bottom: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
   border-right: 1.5px solid rgba(var(--ruri-primary-rgb), 0.55);
 }
@@ -418,7 +447,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   border-color: rgba(var(--ruri-primary-rgb), 0.75);
   background: rgba(var(--ruri-primary-rgb), 0.06);
   box-shadow:
-    0 0 6px  rgba(var(--ruri-primary-rgb), 0.2),
+    0 0 6px rgba(var(--ruri-primary-rgb), 0.2),
     0 0 20px rgba(var(--ruri-primary-rgb), 0.08),
     inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.04);
 }
@@ -458,14 +487,33 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 @keyframes ruri-jitter {
-  to { transform: translateX(0.5px); }
+  to {
+    transform: translateX(0.5px);
+  }
 }
 
 
 /* ==========================================================================
+   5. Bento Grid Layout (Restored)
+   ========================================================================== */
+.ruri-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ruri-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ruri-bento-item.md\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+}
+
+/* ==========================================================================
    3. Theme Toggle Styles
    ========================================================================== */
-
 #theme-toggle {
   background: none;
   border: none;
@@ -506,7 +554,10 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 @keyframes ruri-fade-up {
-  to { opacity: 1; transform: translateY(0); }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 
@@ -526,6 +577,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
     --ruri-void-bg: #ffffff;
     --ruri-primary: #000000;
   }
+
   .ruri-panel-bg {
     border: 1px solid #000000;
     filter: none;
@@ -547,12 +599,14 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 
 [data-theme="light"] .ruri-glow-text {
   color: rgb(var(--ruri-light-primary-rgb));
-  text-shadow: none; /* No shadow in light mode for crisp, highly readable text */
+  text-shadow: none;
+  /* No shadow in light mode for crisp, highly readable text */
 }
 
 .ruri-shadow-text {
   color: rgb(var(--ruri-light-primary-rgb));
-  text-shadow: 0 0 2px rgba(var(--ruri-light-primary-rgb), 0.15); /* Subtly defined shadow */
+  text-shadow: 0 0 2px rgba(var(--ruri-light-primary-rgb), 0.15);
+  /* Subtly defined shadow */
 }
 
 /* ==========================================================================
@@ -616,9 +670,11 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   .ruri-nav-toggle {
     display: block;
   }
+
   .ruri-nav-links {
     display: none;
   }
+
   body.nav-open .ruri-nav-links {
     display: flex;
     flex-direction: column;
@@ -655,7 +711,8 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 /* Base background style */
 .ruri-frame-bg {
   background: rgba(2, 6, 12, 0.7);
-  border: 1px solid transparent; /* Invisible sizing guide */
+  border: 1px solid transparent;
+  /* Invisible sizing guide */
   box-shadow: inset 0 0 12px rgba(var(--ruri-primary-rgb), 0.03);
   transition: background-color 0.3s, box-shadow 0.3s;
 }
@@ -671,16 +728,14 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 .ruri-clip-sci-fi {
-  clip-path: polygon(
-    12px 0, 
-    calc(100% - 12px) 0, 
-    100% 12px, 
-    100% calc(100% - 12px), 
-    calc(100% - 12px) 100%, 
-    12px 100%, 
-    0 calc(100% - 12px), 
-    0 12px
-  );
+  clip-path: polygon(12px 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 calc(100% - 12px),
+      0 12px);
 }
 
 /* Light mode overrides */
@@ -699,34 +754,30 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 }
 
 /* ==========================================================================
-   10. HUD Telemetry Segmented Progress Bars
+   10. Progress Bars (Inline CSS)
    ========================================================================== */
-.ruri-segmented-bar {
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0px,
-    currentColor 3px,
-    transparent 3px,
-    transparent 5px
-  );
-}
 
-.ruri-segmented-bar-fill {
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0px,
-    currentColor 3px,
-    transparent 3px,
-    transparent 5px
-  );
+
+/* ==========================================================================
+   11. Hex List Component
+   ========================================================================== */
+.ruri-hex-list.list-none li::before {
+  content: '⬢';
+  color: rgb(var(--ruri-primary-rgb));
+  position: absolute;
+  left: -1rem;
+  font-size: 0.7em;
+  top: 0.3em;
+  opacity: 0.8;
 }
 
 /* ==========================================================================
-   11. Zero-JS FAQ Accordion Details Resets
+   12. Zero-JS FAQ Accordion Details Resets
    ========================================================================== */
 .ruri-faq-summary::-webkit-details-marker {
   display: none;
 }
+
 .ruri-faq-summary {
   list-style: none;
 }
@@ -757,6 +808,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
   color: rgba(var(--ruri-primary-rgb), 0.4);
   border-color: rgba(var(--ruri-primary-rgb), 0.15);
 }
+
 .ruri-tab-inactive:hover {
   color: rgba(var(--ruri-primary-rgb), 0.8);
   border-color: rgba(var(--ruri-primary-rgb), 0.35);
@@ -767,6 +819,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron {
 [data-theme="light"] .ruri-tab-active {
   text-shadow: none;
 }
+
 [data-theme="light"] .ruri-tab-inactive {
   color: rgba(var(--ruri-primary-rgb), 0.5);
 }
@@ -789,10 +842,32 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   14. Reduced Motion Controls
+   14. Hex Spinner
+   ========================================================================== */
+@keyframes ruri-hex-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.ruri-spinner-cell {
+  animation: ruri-hex-pulse 1.2s infinite ease-in-out;
+  transform-origin: center;
+}
+
+/* ==========================================================================
+   15. Reduced Motion Controls
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-delay: -1ms !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
@@ -801,14 +876,15 @@ button:focus-visible {
     transition-delay: 0s !important;
     transition-duration: 0s !important;
   }
+
   .ruri-panel-bg::before,
   .ruri-nav::after {
     animation: none !important;
   }
 }
 
-[data-reduced-motion="true"] *, 
-[data-reduced-motion="true"] ::before, 
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] ::before,
 [data-reduced-motion="true"] ::after {
   animation-delay: -1ms !important;
   animation-duration: 1ms !important;
@@ -828,19 +904,22 @@ button:focus-visible {
    15. Print Mode Stylesheet
    ========================================================================== */
 @media print {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     background: transparent !important;
     color: #000000 !important;
     box-shadow: none !important;
     text-shadow: none !important;
     filter: none !important;
   }
-  
+
   body {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  
+
   /* Hide non-content elements */
   .ruri-nav,
   #theme-toggle,
@@ -848,7 +927,7 @@ button:focus-visible {
   .ruri-theme-btn {
     display: none !important;
   }
-  
+
   /* Render plain borders instead of gradients and sci-fi clips */
   .ruri-panel-bg,
   .ruri-frame-bg {
@@ -856,11 +935,11 @@ button:focus-visible {
     background: #ffffff !important;
     clip-path: none !important;
   }
-  
+
   .ruri-frame-border {
     display: none !important;
   }
-  
+
   /* Hide background grids */
   .ruri-panel-bg::before,
   .ruri-nav::after,
@@ -874,37 +953,6 @@ button:focus-visible {
    ========================================================================== */
 .ruri-bento-item {
   position: relative;
-  /* Required for the spotlight effect child */
-}
-
-.ruri-bento-item .ruri-panel-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(var(--ruri-primary-rgb), 0.08),
-    transparent 40%
-  );
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-  z-index: 1; 
-  /* Hardware acceleration to prevent main-thread layout thrashing */
-  will-change: opacity, background;
-  transform: translateZ(0);
-}
-
-.ruri-bento-item:hover .ruri-panel-bg::after {
-  opacity: 1;
-}
-
-[data-theme="light"] .ruri-bento-item .ruri-panel-bg::after {
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(var(--ruri-primary-rgb), 0.04),
-    transparent 40%
-  );
 }
 
 /* Ensure heavy drop-shadow panels are GPU-accelerated */
@@ -928,4 +976,8 @@ button:focus-visible {
 }
 
 /* uPlot specific overrides */
-.uplot, .uplot * { background: transparent !important; border: none; }
+.uplot,
+.uplot * {
+  background: transparent !important;
+  border: none;
+}

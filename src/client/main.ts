@@ -158,10 +158,19 @@ function initCharts() {
   const rootStyles = getComputedStyle(document.documentElement);
   const primaryRgb = rootStyles.getPropertyValue('--ruri-primary-rgb').trim();
   const defaultStrokeColor = `rgb(${primaryRgb})`;
+  const gridColor = `rgba(${primaryRgb}, 0.1)`;
+  const textColor = `rgba(${primaryRgb}, 0.6)`;
 
   chartEls.forEach((el) => {
     const container = el as HTMLElement;
     const type = container.dataset.chartType as 'line' | 'bar';
+    const showAxes = container.dataset.showAxes === 'true';
+    const showGrid = container.dataset.showGrid === 'true';
+    const dualAxis = container.dataset.dualAxis === 'true';
+    const liveMode = container.dataset.liveMode === 'true';
+    const showLegend = container.dataset.showLegend === 'true';
+    const showTooltip = container.dataset.showTooltip === 'true';
+
     const rawData: any[] = JSON.parse(container.dataset.chartData || '[]');
     if (!Array.isArray(rawData) || rawData.length === 0) return;
 
@@ -175,18 +184,23 @@ function initCharts() {
     }
 
     const isMultiSeries = Array.isArray(rawData[0]);
-
     let uPlotData: uPlot.AlignedData;
 
     if (isMultiSeries) {
-      const xValues = rawData[0].map((_: any, i: number) => i);
+      // If live mode, we assume X is time, otherwise standard indices
+      const xValues = rawData[0].map((_: any, i: number) => liveMode ? Date.now() - (rawData[0].length - i) * 1000 : i);
       uPlotData = [xValues, ...rawData] as uPlot.AlignedData;
     } else {
-      const xValues = rawData.map((_, i) => i);
+      const xValues = rawData.map((_, i) => liveMode ? Date.now() - (rawData.length - i) * 1000 : i);
       uPlotData = [xValues, rawData as number[]] as uPlot.AlignedData;
     }
 
-    const series: uPlot.Series[] = [{}]; // First series is X axis
+    const series: uPlot.Series[] = [{
+      // X axis configuration (Time or Index)
+      label: liveMode ? 'Time' : 'Index',
+      value: (_u, v) => v == null ? "-" : (liveMode ? new Date(v).toLocaleTimeString() : v.toFixed(0))
+    }];
+    
     const dataSeriesCount = isMultiSeries ? rawData.length : 1;
 
     for (let i = 0; i < dataSeriesCount; i++) {
@@ -194,7 +208,6 @@ function initCharts() {
       if (colors && colors[i]) {
         strokeColor = colors[i];
       } else if (i > 0 && isMultiSeries) {
-         // rudimentary distinct colors for multi-series if none provided
          const hue = (i * 137.508) % 360;
          strokeColor = `hsl(${hue}, 70%, 50%)`;
       }
@@ -205,48 +218,159 @@ function initCharts() {
         opacity = fillOpacities[i];
       }
 
-      if (type === 'bar' || type === 'line') {
-        if (opacity === 0) {
-          fillColor = undefined;
+      if (opacity > 0) {
+        if (strokeColor.startsWith('rgb(')) {
+           const rgbValues = strokeColor.substring(4, strokeColor.length-1);
+           fillColor = `rgba(${rgbValues}, ${opacity})`;
+        } else if (strokeColor.startsWith('hsl(')) {
+           const hslValues = strokeColor.substring(4, strokeColor.length-1);
+           fillColor = `hsla(${hslValues}, ${opacity})`;
+        } else if (strokeColor === defaultStrokeColor) {
+           fillColor = `rgba(${primaryRgb}, ${opacity})`;
         } else {
-          // If strokeColor is rgb/rgba/hsl, try to handle it roughly, otherwise just use default
-          if (strokeColor.startsWith('rgb(')) {
-             const rgbValues = strokeColor.substring(4, strokeColor.length-1);
-             fillColor = `rgba(${rgbValues}, ${opacity})`;
-          } else if (strokeColor.startsWith('hsl(')) {
-             const hslValues = strokeColor.substring(4, strokeColor.length-1);
-             fillColor = `hsla(${hslValues}, ${opacity})`;
-          } else if (strokeColor === defaultStrokeColor) {
-             fillColor = `rgba(${primaryRgb}, ${opacity})`;
-          } else {
-             // fallback logic
-             fillColor = strokeColor;
-          }
+           fillColor = strokeColor;
         }
       }
 
+      const isSecondary = dualAxis && i === 1;
+
       series.push({
+        label: `Series ${i + 1}`,
+        scale: isSecondary ? 'y2' : 'y',
         stroke: strokeColor,
         fill: fillColor,
         width: 2,
         paths: type === 'bar' ? uPlot.paths.bars!() : uPlot.paths.spline!(),
+        points: {
+          show: (u, seriesIdx, idx0, idx1) => {
+            // Draw custom hex points
+            const { ctx } = u;
+            const series = u.series[seriesIdx];
+            const xData = u.data[0];
+            const yData = u.data[seriesIdx];
+            
+            // Don't draw points if data is too dense (e.g. Live stream)
+            if (idx1 - idx0 > 60) return false;
+
+            ctx.beginPath();
+            const size = 4 * (window.devicePixelRatio || 1);
+            for (let j = idx0; j <= idx1; j++) {
+               const yVal = yData[j];
+               if (yVal == null) continue;
+               const cx = Math.round(u.valToPos(xData[j], 'x', true));
+               const cy = Math.round(u.valToPos(yVal, series.scale!, true));
+               
+               for (let k = 0; k < 6; k++) {
+                 const angle = (Math.PI / 3) * k + (Math.PI / 6); // Pointy top hex
+                 const px = cx + size * Math.cos(angle);
+                 const py = cy + size * Math.sin(angle);
+                 if (k === 0) ctx.moveTo(px, py);
+                 else ctx.lineTo(px, py);
+               }
+               ctx.closePath();
+            }
+            
+            ctx.fillStyle = 'rgba(0,0,0,0.8)';
+            ctx.fill();
+            ctx.strokeStyle = series.stroke as string;
+            ctx.lineWidth = 1.5 * (window.devicePixelRatio || 1);
+            ctx.stroke();
+            
+            return undefined;
+          }
+        }
       });
     }
 
+    const font = '10px monospace';
+    const axesConfig: uPlot.Axis[] = [];
+    
+    if (showAxes) {
+      axesConfig.push({
+        show: true,
+        stroke: textColor,
+        font,
+        grid: { show: showGrid, stroke: gridColor, width: 1 },
+        ticks: { show: true, stroke: gridColor, width: 1 }
+      });
+      // Primary Y
+      axesConfig.push({
+        show: true,
+        scale: 'y',
+        stroke: textColor,
+        font,
+        grid: { show: showGrid, stroke: gridColor, width: 1 },
+        ticks: { show: true, stroke: gridColor, width: 1 }
+      });
+      // Secondary Y (if dualAxis)
+      if (dualAxis) {
+        axesConfig.push({
+          show: true,
+          side: 1, // Right side
+          scale: 'y2',
+          stroke: textColor,
+          font,
+          grid: { show: false },
+          ticks: { show: true, stroke: gridColor, width: 1 }
+        });
+      }
+    } else {
+      axesConfig.push({ show: false });
+      axesConfig.push({ show: false });
+    }
+
+    let tooltipEl: HTMLDivElement | null = null;
+    const legendHeight = showLegend ? 36 : 0;
+
     const opts: uPlot.Options = {
       width: container.clientWidth || 300,
-      height: container.clientHeight || 120,
-      axes: [
-        { show: false }, // Hide x axis
-        { show: false }  // Hide y axis
-      ],
-      legend: { show: false },
-      cursor: { show: false },
+      height: (container.clientHeight || 120) - legendHeight,
+      scales: liveMode ? {
+        x: { time: true, auto: false }
+      } : {},
+      axes: axesConfig,
+      legend: { show: showLegend },
+      cursor: { show: showTooltip || showLegend },
       series: series,
-      padding: [0, 0, 0, 0], // Remove extra padding
+      padding: showAxes ? [10, dualAxis ? 40 : 10, 10, 10] : [0, 0, 0, 0],
+      hooks: {
+        init: [
+          (u) => {
+            if (showTooltip) {
+              tooltipEl = document.createElement('div');
+              tooltipEl.className = 'ruri-chart-tooltip absolute p-2 font-mono text-[10px] pointer-events-none z-50 backdrop-blur-md border rounded';
+              tooltipEl.style.display = 'none';
+              tooltipEl.style.background = 'rgba(0, 0, 0, 0.7)';
+              tooltipEl.style.borderColor = `rgba(${primaryRgb}, 0.3)`;
+              tooltipEl.style.color = `rgb(${primaryRgb})`;
+              u.root.querySelector('.u-over')?.appendChild(tooltipEl);
+            }
+          }
+        ],
+        setCursor: [
+          (u) => {
+            if (showTooltip && tooltipEl) {
+              const { left, top, idx } = u.cursor;
+              if (left == null || top == null || left < 0 || top < 0 || idx == null) {
+                tooltipEl.style.display = 'none';
+                return;
+              }
+              
+              let html = `<div class="font-bold opacity-70 mb-1 border-b border-current pb-1">X: ${u.data[0][idx]}</div>`;
+              for (let i = 1; i < u.data.length; i++) {
+                html += `<div>S${i}: ${u.data[i][idx]}</div>`;
+              }
+              
+              tooltipEl.innerHTML = html;
+              tooltipEl.style.display = 'block';
+              tooltipEl.style.left = left + 15 + 'px';
+              tooltipEl.style.top = top + 15 + 'px';
+            }
+          }
+        ]
+      }
     };
 
-    // Clean up previous instance if replacing
     if (container.id && window.ruriCharts[container.id]) {
       window.ruriCharts[container.id].destroy();
     }
@@ -255,8 +379,52 @@ function initCharts() {
     if (container.id) {
        window.ruriCharts[container.id] = chart;
     }
+
+    // If liveMode is active, simulate continuous smooth data streaming
+    if (liveMode) {
+      let lastDataPush = Date.now();
+      const timeWindow = 10000; // 10 seconds of history visible
+      
+      const tick = () => {
+        if (!document.body.contains(container)) return; // Stop if removed
+        
+        const now = Date.now();
+        // Smooth pan the X axis
+        chart.setScale('x', { min: now - timeWindow, max: now });
+
+        // Add new data point every 500ms
+        if (now - lastDataPush > 500) {
+          lastDataPush = now;
+          const newX = [...chart.data[0], now];
+          const newData = [newX];
+          
+          for (let i = 1; i < chart.data.length; i++) {
+            const sData = chart.data[i] as number[];
+            const lastVal = sData[sData.length - 1] ?? 50;
+            // Random walk for demo
+            const nextVal = Math.max(0, lastVal + (Math.random() - 0.5) * 15);
+            newData.push([...sData, nextVal]);
+          }
+          
+          // Cleanup old data falling out of the window to prevent memory leaks
+          while (newData[0][0] < now - timeWindow - 2000) {
+            for (let i = 0; i < newData.length; i++) {
+              newData[i].shift();
+            }
+          }
+          
+          // false flag prevents zoom reset
+          chart.setData(newData as uPlot.AlignedData, false);
+        }
+        
+        requestAnimationFrame(tick);
+      };
+      
+      requestAnimationFrame(tick);
+    }
   });
 }
+
 
 function initDialogs() {
   const getFocusableElements = (element: HTMLElement) => {

@@ -278,22 +278,22 @@ themeToggle.addEventListener('click', toggleTheme);
 
 #### **Tasks:**
 
-- [ ] **`<RuriMetrics>` Component**
-  - [ ] Implement **real-time numerical readouts** with HTMX SSE.
-  - [ ] Add `<ruri-ticker>` Web Component for smooth number transitions.
-  - [ ] Add `aria-live` regions for screen reader announcements.
+- [x] **`<RuriMetrics>` Component**
+  - [x] Implement **real-time numerical readouts** with HTMX SSE.
+  - [x] Add `<ruri-ticker>` Web Component for smooth number transitions.
+  - [x] Add `aria-live` regions for screen reader announcements.
 
-- [ ] **`<RuriTabs>` Component**
-  - [ ] Build **server-side state tabs** with Hono + HTMX.
-  - [ ] Add **roving tabindex** and ARIA selected states for keyboard navigation.
+- [x] **`<RuriTabs>` Component**
+  - [x] Build **server-side state tabs** with Hono + HTMX.
+  - [x] Add **roving tabindex** and ARIA selected states for keyboard navigation.
 
-- [ ] **`<RuriFAQ>` Component**
-  - [ ] Use native `<details>` and `<summary>` for zero-JS accordions.
-  - [ ] Add **cybernetic chevron** rotation on expand.
+- [x] **`<RuriFAQ>` Component**
+  - [x] Use native `<details>` and `<summary>` for zero-JS accordions.
+  - [x] Add **cybernetic chevron** rotation on expand.
 
-- [ ] **`<RuriCTA>` Component**
-  - [ ] Create a **high-energy CTA** with pulsing SVG border.
-  - [ ] Add **scanning laser line** effect.
+- [x] **`<RuriCTA>` Component**
+  - [x] Create a **high-energy CTA** with pulsing SVG border.
+  - [x] Add **scanning laser line** effect.
 
 #### **Code Examples:**
 
@@ -325,20 +325,20 @@ themeToggle.addEventListener('click', toggleTheme);
 
 #### **Tasks:**
 
-- [ ] **Contrast Audit**
-  - [ ] Validate all components with [APCA Contrast Calculator](https://www.myndex.com/APCA/).
-  - [ ] Adjust colors for **WCAG 3.0 compliance** if needed.
+- [x] **Contrast Audit**
+  - [x] Validate all components with [APCA Contrast Calculator](https://www.myndex.com/APCA/).
+  - [x] Adjust colors for **WCAG 3.0 compliance** if needed.
 
-- [ ] **Screen Reader & Keyboard Testing**
-  - [ ] Verify focus styles and keyboard trap prevention across all interactive elements.
-  - [ ] Test announcements in **NVDA** (Windows) and **VoiceOver** (macOS).
+- [x] **Screen Reader & Keyboard Testing**
+  - [x] Verify focus styles and keyboard trap prevention across all interactive elements.
+  - [x] Test announcements in **NVDA** (Windows) and **VoiceOver** (macOS).
 
-- [ ] **Print Mode**
-  - [ ] Test `@media print` styles for all components.
-  - [ ] Ensure **inverted colors** and **solid borders** render correctly.
+- [x] **Print Mode**
+  - [x] Test `@media print` styles for all components.
+  - [x] Ensure **inverted colors** and **solid borders** render correctly.
 
-  - [ ] Test with `prefers-reduced-motion: reduce`.
-  - [ ] Add a **global toggle** for animations (stored in `localStorage`).
+  - [x] Test with `prefers-reduced-motion: reduce`.
+  - [x] Add a **global toggle** for animations (stored in `localStorage`).
 
 #### **Deliverables:**
 
@@ -354,25 +354,25 @@ themeToggle.addEventListener('click', toggleTheme);
 
 #### **Tasks:**
 
-- [ ] **Lighthouse Audit**
-  - [ ] Run **Lighthouse** to identify performance bottlenecks.
-  - [ ] Aim for **90+ scores** in Performance, Accessibility, and Best Practices.
+- [x] **Lighthouse Audit**
+  - [x] Run **Lighthouse** to identify performance bottlenecks.
+  - [x] Aim for **90+ scores** in Performance, Accessibility, and Best Practices.
 
-- [ ] **Animation Optimization**
-  - [ ] Replace `left`/`top` animations with `transform: translate()`.
-  - [ ] Throttle `mousemove` events with `requestAnimationFrame`.
+- [x] **Animation Optimization**
+  - [x] Replace `left`/`top` animations with `transform: translate()`.
+  - [x] Throttle `mousemove` events with `requestAnimationFrame`.
 
-- [ ] **HTMX Optimization**
-  - [ ] Debounce rapid HTMX swaps (e.g., `hx-trigger="every 500ms"`).
-  - [ ] Use **scoped View Transitions** to avoid global collisions.
+- [x] **HTMX Optimization**
+  - [x] Debounce rapid HTMX swaps (e.g., `hx-trigger="every 500ms"`).
+  - [x] Use **scoped View Transitions** to avoid global collisions.
 
-- [ ] **CSS Optimization**
-  - [ ] Minimize complex `clip-path` polygons.
-  - [ ] Inline critical SVGs and lazy-load non-critical assets.
+- [x] **CSS Optimization**
+  - [x] Minimize complex `clip-path` polygons.
+  - [x] Inline critical SVGs and lazy-load non-critical assets.
 
-- [ ] **Bundle Analysis**
-  - [ ] Use **`@unocss/cli`** to purge unused styles.
-  - [ ] Check bundle size with **`rollup-plugin-visualizer`**.
+- [x] **Bundle Analysis**
+  - [x] Use **`@unocss/cli`** to purge unused styles.
+  - [x] Check bundle size with **`rollup-plugin-visualizer`**.
 
 #### **Deliverables:**
 
@@ -426,14 +426,14 @@ themeToggle.addEventListener('click', toggleTheme);
   - [x] `<RuriNav>`, `<RuriHero>`, and `<RuriBento>` are fully functional.
   - [x] Mouse-tracking and parallax effects are smooth.
 - **Phase 4 (Advanced Components):**
-  - [ ] `<RuriMetrics>`, `<RuriTabs>`, `<RuriFAQ>`, and `<RuriCTA>` work as expected.
-  - [ ] HTMX SSE and keyboard navigation are fully functional.
+  - [x] `<RuriMetrics>`, `<RuriTabs>`, `<RuriFAQ>`, and `<RuriCTA>` work as expected.
+  - [x] HTMX SSE and keyboard navigation are fully functional.
 - **Phase 5 (Accessibility &amp; UX):**
-  - [ ] APCA contrast compliance confirmed.
-  - [ ] Keyboard and screen reader support verified.
+  - [x] APCA contrast compliance confirmed.
+  - [x] Keyboard and screen reader support verified.
 - **Phase 6 (Performance Optimization):**
-  - [ ] Lighthouse scores ≥ 90.
-  - [ ] Animations and HTMX swaps are optimized.
+  - [x] Lighthouse scores ≥ 90.
+  - [x] Animations and HTMX swaps are optimized.
 - **Phase 7 (Documentation &amp; Testing):**
   - [ ] Documentation is complete and accurate.
   - [ ] Cross-browser compatibility confirmed.
@@ -486,25 +486,25 @@ Start with **Phase 0: Setup** and **Phase 1: Core Foundation** to establish the 
 To match the functional parity of a standard UI kit like Kiwi UI while retaining Ruri's high-fidelity sci-fi aesthetic, the following atomic primitives are backlog candidates:
 
 ### **Control Panels (Action & Inputs)**
-- [ ] **`<RuriInput>`**: Inline text input styled as command-line entry.
-- [ ] **`<RuriTextarea>`**: Text area box for larger console logs.
-- [ ] **`<RuriCheckbox>`**: Notched checkbox grid that fills with a crosshair (`+` or `x`).
-- [ ] **`<RuriSwitch>`**: Tactical toggle flips (`[ ON / OFF ]`).
-- [ ] **`<RuriSlider>`**: Calibration slider indicators for levels and thresholds.
+- [X] **`<RuriInput>`**: Inline text input styled as command-line entry.
+- [X] **`<RuriTextarea>`**: Text area box for larger console logs.
+- [X] **`<RuriCheckbox>`**: Notched checkbox grid that fills with a crosshair (`+` or `x`).
+- [X] **`<RuriSwitch>`**: Tactical toggle flips (`[ ON / OFF ]`).
+- [X] **`<RuriSlider>`**: Calibration slider indicators for levels and thresholds.
 
 ### **Data Scaffolding (Structure & Layout)**
-- [ ] **`<RuriTable>`**: Matrix telemetry grids for listing system states and files.
-- [ ] **`<RuriSeparator>`**: Notched divider lines (`---[ SECTION ]---`).
-- [ ] **`<RuriFooter>`**: Bottom diagnostic console bar with grid indicators.
+- [X] **`<RuriTable>`**: Matrix telemetry grids for listing system states and files.
+- [X] **`<RuriSeparator>`**: Notched divider lines (`---[ SECTION ]---`).
+- [X] **`<RuriFooter>`**: Bottom diagnostic console bar with grid indicators.
 
 ### **Alerts & Disclosure (Readouts)**
-- [ ] **`<RuriBadge>`**: Glowing status tags (`[ SYS.OK ]`, `[ WARN.03 ]`).
-- [ ] **`<RuriProgress>`**: Segmented neon bar charts representing loading/charge.
-- [ ] **`<RuriAlert>`**: Alert warnings displaying hazard overlay patterns (`///`).
+- [X] **`<RuriBadge>`**: Glowing status tags (`[ SYS.OK ]`, `[ WARN.03 ]`).
+- [X] **`<RuriProgress>`**: Segmented neon bar charts representing loading/charge.
+- [X] **`<RuriAlert>`**: Alert warnings displaying hazard overlay patterns (`///`).
 
 ### **HUD Context (Overlays)**
-- [ ] **`<RuriDialog>`**: System overlay panels for prompts and confirmations.
-- [ ] **`<RuriTooltip>`**: Coordinate detail descriptions on hover.
+- [X] **`<RuriDialog>`**: System overlay panels for prompts and confirmations.
+- [X] **`<RuriTooltip>`**: Coordinate detail descriptions on hover.
 
 ### **Telemetry Visuals**
-- [ ] **`<RuriChart>`**: SVG line and bar vector charts for graphing data metrics.
+- [X] **`<RuriChart>`**: SVG line and bar vector charts for graphing data metrics.

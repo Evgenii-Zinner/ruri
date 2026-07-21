@@ -22,8 +22,10 @@ export function FAQ({ items, class: className = '', ...props }: FAQProps) {
             <summary class="ruri-faq-summary flex justify-between items-center cursor-pointer list-none select-none font-sans text-[13px] font-light tracking-wide py-1 text-ruriText focus:outline-none">
               <span>{item.question}</span>
               {/* Custom cybernetic chevron */}
-              <span class="ruri-faq-chevron font-mono text-[9px] opacity-40 group-open/faq:rotate-90 transition-transform duration-300 select-none">
-                ▶
+              <span class="ruri-faq-chevron opacity-40 group-open/faq:rotate-[30deg] transition-transform duration-300 select-none flex items-center justify-center">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="6,1 11,3.5 11,8.5 6,11 1,8.5 1,3.5" />
+                </svg>
               </span>
             </summary>
             

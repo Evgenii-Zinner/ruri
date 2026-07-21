@@ -41,7 +41,9 @@ export function Tooltip({
           <div class="relative z-1">
             {content}
           </div>
-          <div class="ruri-tooltip-arrow absolute w-2 h-2 bg-black/90 border-ruriPrimary/40 rotate-45" aria-hidden="true"></div>
+          <svg class="ruri-tooltip-arrow absolute w-[10px] h-[5px] text-black drop-shadow-[0_0_2px_rgba(var(--ruri-primary-rgb),0.5)]" viewBox="0 0 10 5" aria-hidden="true" style="margin-left: -1px; margin-top: -1px;">
+            <polygon points="0,0 10,0 5,5" fill="currentColor" stroke="rgba(var(--ruri-primary-rgb),0.4)" stroke-width="1" />
+          </svg>
         </div>
       </div>
     </div>

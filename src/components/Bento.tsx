@@ -25,8 +25,10 @@ export interface BentoItemProps {
 
 export function BentoItem({ children, class: className = '', title, status, ...props }: BentoItemProps) {
   return (
-    <Panel title={title} status={status} class={`ruri-bento-item h-full ${className}`.trim()} {...props}>
-      {children}
-    </Panel>
+    <div class={`ruri-bento-item h-full ${className}`.trim()} {...props}>
+      <Panel title={title} status={status} class="h-full">
+        {children}
+      </Panel>
+    </div>
   )
 }

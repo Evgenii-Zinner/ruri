@@ -36,21 +36,27 @@ export function Checkbox({
 
       {/* Checkbox Box */}
       <div
-        class="relative flex items-center justify-center w-5 h-5 transition-colors duration-200"
-        style={{
-          border: '1px solid rgba(var(--ruri-primary-rgb), 0.4)',
-          backgroundColor: 'rgba(2, 6, 12, 0.6)'
-        }}
+        class="relative flex items-center justify-center w-[22px] h-[22px] transition-colors duration-200"
       >
+        {/* Hexagon Outline */}
+        <svg
+          class="absolute inset-0 w-full h-full text-ruriPrimary/40 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors duration-200 drop-shadow-[0_0_2px_rgba(var(--ruri-primary-rgb),0.3)]"
+          viewBox="0 0 24 24"
+          fill="rgba(2, 6, 12, 0.6)"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <polygon points="12,1 23,7 23,17 12,23 1,17 1,7" />
+        </svg>
 
-        {/* Interactive Border Override (via a pseudo element or extra div to handle peer-checked nicely without JS) */}
-        <div class="absolute inset-0 border border-transparent peer-checked:border-ruriPrimary group-hover:border-ruriPrimary transition-colors duration-200"></div>
-
-        {/* Notches / Corner Accents */}
-        <span class="absolute -top-[1px] -left-[1px] w-[3px] h-[3px] border-t border-l border-ruriPrimary"></span>
-        <span class="absolute -top-[1px] -right-[1px] w-[3px] h-[3px] border-t border-r border-ruriPrimary"></span>
-        <span class="absolute -bottom-[1px] -left-[1px] w-[3px] h-[3px] border-b border-l border-ruriPrimary"></span>
-        <span class="absolute -bottom-[1px] -right-[1px] w-[3px] h-[3px] border-b border-r border-ruriPrimary"></span>
+        {/* Hexagon Fill (when checked) */}
+        <svg
+          class="absolute inset-[2px] w-[calc(100%-4px)] h-[calc(100%-4px)] text-ruriPrimary/15 opacity-0 peer-checked:opacity-100 transition-opacity duration-200"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <polygon points="12,1 23,7 23,17 12,23 1,17 1,7" />
+        </svg>
 
         {/* The Crosshair (visible when checked) */}
         <div class="absolute inset-0 flex items-center justify-center opacity-0 peer-checked:opacity-100 transition-opacity duration-200 text-ruriPrimary"
