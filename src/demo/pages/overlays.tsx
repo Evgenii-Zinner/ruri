@@ -1,10 +1,114 @@
 import { Layout } from '../Layout'
-import { Text, Dialog, Tooltip, Panel, Button, Avatar, HoneycombImage, HoneycombCarousel } from '../../index'
+import { Text, Dialog, Tooltip, Panel, Button, Avatar, HexMenu, HoneycombImage, HoneycombCarousel } from '../../index'
 
 export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "") {
   return (
     <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Overlays & Media" description="Floating UI elements, dialogs, and interactive media subsystems." pageTitle="Overlays - Ruri UI">
       <div class="space-y-16">
+
+        {/* ==============================================================
+            HEXAGONAL NAVIGATION MENU SHOWCASE (HEXAGRAM STYLE)
+            ============================================================== */}
+        <section>
+          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+            Hexagonal Navigation Grid (HexMenu)
+          </Text>
+          <Panel title="Honeycomb Command Array">
+            <div class="flex justify-center p-8 bg-ruriVoid/50 rounded-sm">
+              <HexMenu
+                size="xl"
+                gap={4}
+                items={[
+                  {
+                    id: 'services',
+                    row: 0,
+                    col: 1,
+                    label: 'Services',
+                    variant: 'danger',
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                      </svg>
+                    )
+                  },
+                  {
+                    id: 'hero-photo-1',
+                    row: 0,
+                    col: 2,
+                    src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=300&auto=format&fit=crop'
+                  },
+                  {
+                    id: 'about',
+                    row: 0,
+                    col: 3,
+                    label: 'About Us',
+                    variant: 'info',
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                      </svg>
+                    )
+                  },
+                  {
+                    id: 'portfolio',
+                    row: 1,
+                    col: 1,
+                    label: 'Portfolio',
+                    variant: 'success',
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                      </svg>
+                    )
+                  },
+                  {
+                    id: 'lab',
+                    row: 1,
+                    col: 2,
+                    label: 'Laboratory',
+                    variant: 'warning',
+                    active: true,
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/>
+                      </svg>
+                    )
+                  },
+                  {
+                    id: 'news',
+                    row: 1,
+                    col: 3,
+                    label: 'News',
+                    variant: 'danger',
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                      </svg>
+                    )
+                  },
+                  {
+                    id: 'hero-photo-2',
+                    row: 2,
+                    col: 2,
+                    src: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=300&auto=format&fit=crop'
+                  },
+                  {
+                    id: 'contact',
+                    row: 2,
+                    col: 3,
+                    label: 'Contact',
+                    variant: 'info',
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                      </svg>
+                    )
+                  }
+                ]}
+              />
+            </div>
+          </Panel>
+        </section>
 
         {/* ==============================================================
             AVATAR SHOWCASE
