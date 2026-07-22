@@ -1,16 +1,15 @@
-import type { JSX } from 'hono/jsx'
+import type { JSX } from "hono/jsx";
 
 export interface SliderProps extends JSX.HTMLAttributes {
-  min?: number | string
-  max?: number | string
-  step?: number | string
-  value?: number | string
-  disabled?: boolean
-  name?: string
-  id?: string
-  class?: string
+  min?: number | string;
+  max?: number | string;
+  step?: number | string;
+  value?: number | string;
+  disabled?: boolean;
+  name?: string;
+  id?: string;
+  class?: string;
 }
-
 
 export function Slider({
   min = 0,
@@ -20,7 +19,7 @@ export function Slider({
   disabled = false,
   name,
   id,
-  class: className = '',
+  class: className = "",
   ...props
 }: SliderProps) {
   // Since we use zero-JS, styling the actual thumb position needs dynamic tracking which we can't easily do in server-side JSX for a raw range input pseudo-element.
@@ -28,8 +27,9 @@ export function Slider({
   // To keep it simple and perfectly aligned with UnoCSS/Hono without external CSS dependencies, we use inline styles for the slider thumb and track.
 
   return (
-    <div class={`relative flex items-center w-full h-8 group ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`.trim()}>
-
+    <div
+      class={`relative flex items-center w-full h-8 group ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`.trim()}
+    >
       {/* Decorative Track Background */}
       <div class="absolute inset-0 top-1/2 -translate-y-1/2 h-[2px] w-full bg-ruriPrimary/20"></div>
 
@@ -56,5 +56,5 @@ export function Slider({
         {...props}
       />
     </div>
-  )
+  );
 }

@@ -1,12 +1,24 @@
-import { Layout } from '../Layout'
-import { Text, Alert, Badge, Progress, Panel } from '../../index'
+import { Layout } from "../Layout";
+import { Text, Alert, Badge, Progress, Panel } from "../../index";
 
-export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "") {
+export function renderFeedbackPage(
+  isNavOpen: boolean,
+  currentPath: string = "",
+) {
   return (
-    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Feedback Systems" description="Alerts, badges, and progress indicators." pageTitle="Feedback - Ruri UI">
+    <Layout
+      isNavOpen={isNavOpen}
+      currentPath={currentPath}
+      title="Feedback Systems"
+      description="Alerts, badges, and progress indicators."
+      pageTitle="Feedback - Ruri UI"
+    >
       <div class="space-y-16">
         <section>
-          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
+          >
             Alerts
           </Text>
           <div class="space-y-4">
@@ -14,10 +26,12 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "")
               Telemetry link established successfully on port 8080.
             </Alert>
             <Alert variant="success" title="Success">
-              System calibration complete. All nodes operating at 100% efficiency.
+              System calibration complete. All nodes operating at 100%
+              efficiency.
             </Alert>
             <Alert variant="warning" title="Warning">
-              Thermal threshold approaching limits. Recommend initiating cooling sequence.
+              Thermal threshold approaching limits. Recommend initiating cooling
+              sequence.
             </Alert>
             <Alert variant="danger" title="Critical Error">
               Main engine failure detected. Immediate shutdown required.
@@ -26,13 +40,18 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "")
         </section>
 
         <section>
-          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
+          >
             Badges
           </Text>
           <Panel title="System Status Tags">
             <div class="space-y-6">
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">Normal State</Text>
+                <Text class="text-xs opacity-60 mb-3 font-mono">
+                  Normal State
+                </Text>
                 <div class="flex flex-wrap gap-4">
                   <Badge variant="default">Default</Badge>
                   <Badge variant="neutral">Neutral</Badge>
@@ -42,23 +61,47 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "")
                 </div>
               </div>
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">Glowing State</Text>
+                <Text class="text-xs opacity-60 mb-3 font-mono">
+                  Glowing State
+                </Text>
                 <div class="flex flex-wrap gap-4">
-                  <Badge variant="default" glow>Default</Badge>
-                  <Badge variant="neutral" glow>Neutral</Badge>
-                  <Badge variant="success" glow>Online</Badge>
-                  <Badge variant="warning" glow>Standby</Badge>
-                  <Badge variant="danger" glow>Offline</Badge>
+                  <Badge variant="default" glow>
+                    Default
+                  </Badge>
+                  <Badge variant="neutral" glow>
+                    Neutral
+                  </Badge>
+                  <Badge variant="success" glow>
+                    Online
+                  </Badge>
+                  <Badge variant="warning" glow>
+                    Standby
+                  </Badge>
+                  <Badge variant="danger" glow>
+                    Offline
+                  </Badge>
                 </div>
               </div>
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">Blinking / Alerting State</Text>
+                <Text class="text-xs opacity-60 mb-3 font-mono">
+                  Blinking / Alerting State
+                </Text>
                 <div class="flex flex-wrap gap-4">
-                  <Badge variant="default" blink>Default</Badge>
-                  <Badge variant="neutral" blink>Neutral</Badge>
-                  <Badge variant="success" blink>Online</Badge>
-                  <Badge variant="warning" blink>Standby</Badge>
-                  <Badge variant="danger" blink>Offline</Badge>
+                  <Badge variant="default" blink>
+                    Default
+                  </Badge>
+                  <Badge variant="neutral" blink>
+                    Neutral
+                  </Badge>
+                  <Badge variant="success" blink>
+                    Online
+                  </Badge>
+                  <Badge variant="warning" blink>
+                    Standby
+                  </Badge>
+                  <Badge variant="danger" blink>
+                    Offline
+                  </Badge>
                 </div>
               </div>
             </div>
@@ -66,7 +109,10 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "")
         </section>
 
         <section>
-          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
+          >
             Progress Indicators
           </Text>
           <Panel title="Process Completion">
@@ -97,5 +143,5 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = "")
         </section>
       </div>
     </Layout>
-  )
+  );
 }
