@@ -1,12 +1,29 @@
-import { Layout } from '../Layout'
-import { Text, Input, Textarea, Checkbox, Switch, Slider, Panel } from '../../index'
+import { Layout } from "../Layout";
+import {
+  Text,
+  Input,
+  Textarea,
+  Checkbox,
+  Switch,
+  Slider,
+  Panel,
+} from "../../index";
 
 export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
   return (
-    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Form Controls" description="Input fields, toggles, and interactive form elements." pageTitle="Forms - Ruri UI">
+    <Layout
+      isNavOpen={isNavOpen}
+      currentPath={currentPath}
+      title="Form Controls"
+      description="Input fields, toggles, and interactive form elements."
+      pageTitle="Forms - Ruri UI"
+    >
       <div class="space-y-16">
         <section>
-          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
+          >
             Text Inputs
           </Text>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -19,15 +36,25 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
             </Panel>
             <Panel title="Textareas">
               <div class="space-y-4">
-                <Textarea placeholder="Enter multiline command sequence..." rows={4} />
-                <Textarea value="[ERROR] Buffer overflow at 0x00A3..." disabled rows={2} />
+                <Textarea
+                  placeholder="Enter multiline command sequence..."
+                  rows={4}
+                />
+                <Textarea
+                  value="[ERROR] Buffer overflow at 0x00A3..."
+                  disabled
+                  rows={2}
+                />
               </div>
             </Panel>
           </div>
         </section>
 
         <section>
-          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
+          >
             Selection Controls
           </Text>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -49,7 +76,10 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
         </section>
 
         <section>
-          <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
+          >
             Range Controls
           </Text>
           <Panel title="Sliders">
@@ -59,11 +89,15 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
                 <Slider value={75} />
               </div>
               <div>
-                <Text class="text-xs opacity-70 mb-2">Cooling Factor (30%)</Text>
+                <Text class="text-xs opacity-70 mb-2">
+                  Cooling Factor (30%)
+                </Text>
                 <Slider value={30} />
               </div>
               <div>
-                <Text class="text-xs opacity-70 mb-2">Shield Harmonics (Disabled)</Text>
+                <Text class="text-xs opacity-70 mb-2">
+                  Shield Harmonics (Disabled)
+                </Text>
                 <Slider value={50} disabled />
               </div>
             </div>
@@ -71,5 +105,5 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
         </section>
       </div>
     </Layout>
-  )
+  );
 }

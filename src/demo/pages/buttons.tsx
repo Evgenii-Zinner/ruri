@@ -1,20 +1,35 @@
-import { Layout } from '../Layout'
-import { Text, Button, CTA, Badge, Frame } from '../../index'
+import { Layout } from "../Layout";
+import { Text, Button, CTA, Badge, Frame } from "../../index";
 
-export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") {
+export function renderButtonsPage(
+  isNavOpen: boolean,
+  currentPath: string = "",
+) {
   return (
-    <Layout isNavOpen={isNavOpen} currentPath={currentPath} title="Interactive Elements" description="Sci-fi HUD buttons, shape variants, and tactical action toolbars." pageTitle="Buttons - Ruri UI">
+    <Layout
+      isNavOpen={isNavOpen}
+      currentPath={currentPath}
+      title="Interactive Elements"
+      description="Sci-fi HUD buttons, shape variants, and tactical action toolbars."
+      pageTitle="Buttons - Ruri UI"
+    >
       <div class="space-y-12">
         {/* Section 1: High-Fidelity Cyberpunk HUD Buttons (Featured Shapes) */}
         <section class="space-y-6">
-          <Text as="h2" class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80">
-            1. Signature Cyberpunk HUD Shapes (2-Layer Clip-Path Outline & Glowing Shadows)
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
+          >
+            1. Signature Cyberpunk HUD Shapes (2-Layer Clip-Path Outline &
+            Glowing Shadows)
           </Text>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Shape 1: Cyber Cut with Top Notch & Accent Dots */}
             <div class="p-6 border border-ruriPrimary/15 bg-ruriVoid/40 flex flex-col gap-4">
-              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">// Cyber Cut (Top Notch & Dots)</div>
+              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">
+                // Cyber Cut (Top Notch & Dots)
+              </div>
               <div class="flex flex-wrap gap-4 items-center">
                 <Button shape="cyber" variant="info">
                   SYSTEM SECURE
@@ -27,7 +42,9 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") 
 
             {/* Shape 2: Tech Stripes & Chamfered Edges */}
             <div class="p-6 border border-ruriPrimary/15 bg-ruriVoid/40 flex flex-col gap-4">
-              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">// Tech Stripes & Chamfers</div>
+              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">
+                // Tech Stripes & Chamfers
+              </div>
               <div class="flex flex-wrap gap-4 items-center">
                 <Button shape="stripes" variant="warning">
                   INITIALIZE LINK
@@ -40,7 +57,9 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") 
 
             {/* Shape 3: Tactical Side-Bar */}
             <div class="p-6 border border-ruriPrimary/15 bg-ruriVoid/40 flex flex-col gap-4">
-              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">// Tactical Side-Bar Accent</div>
+              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">
+                // Tactical Side-Bar Accent
+              </div>
               <div class="flex flex-wrap gap-4 items-center">
                 <Button shape="side-bar" variant="danger">
                   DATA STREAM_
@@ -55,7 +74,10 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") 
 
         {/* Section 2: HUD Button Shape Geometries */}
         <section class="space-y-6">
-          <Text as="h2" class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
+          >
             2. Tactical Shape Library (Modular HUD Outlines)
           </Text>
 
@@ -76,40 +98,31 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") 
             </Button>
 
             {/* Default L-Corner */}
-            <Button shape="default">
-              [DEFAULT]
-            </Button>
+            <Button shape="default">[DEFAULT]</Button>
 
             {/* Stepped Cut */}
-            <Button shape="stepped">
-              [STEPPED]
-            </Button>
+            <Button shape="stepped">[STEPPED]</Button>
 
             {/* Top/Bottom Notch */}
-            <Button shape="notch">
-              [NOTCH]
-            </Button>
+            <Button shape="notch">[NOTCH]</Button>
 
             {/* Hash Grate */}
-            <Button shape="grate">
-              [GRATE]
-            </Button>
+            <Button shape="grate">[GRATE]</Button>
 
             {/* LED Dots */}
-            <Button shape="dots">
-              [DOTS]
-            </Button>
+            <Button shape="dots">[DOTS]</Button>
 
             {/* Accent Block Bar */}
-            <Button shape="block">
-              [BLOCK]
-            </Button>
+            <Button shape="block">[BLOCK]</Button>
           </div>
         </section>
 
         {/* Section 3: Tactical Color Status Variants */}
         <section class="space-y-6">
-          <Text as="h2" class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
+          >
             3. Tactical Color Status Variants (High-Fidelity Shapes)
           </Text>
 
@@ -137,7 +150,10 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") 
 
         {/* Section 4: Interactive Control Matrices & Micro-Animations */}
         <section class="space-y-6">
-          <Text as="h2" class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
+          >
             4. Interactive Control Matrices & Micro-Animations
           </Text>
 
@@ -181,22 +197,37 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") 
 
         {/* Section 5: Holographic Frames & CTA */}
         <section class="space-y-6">
-          <Text as="h2" class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80">
+          <Text
+            as="h2"
+            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
+          >
             5. Holographic Frames & Call to Action (Cyber & Stripes Formats)
           </Text>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Frame variant="cyber" title="Targeting Matrix // active_lock" class="h-[140px] text-ruriPrimary">
+            <Frame
+              variant="cyber"
+              title="Targeting Matrix // active_lock"
+              class="h-[140px] text-ruriPrimary"
+            >
               <div class="flex flex-col gap-2 font-mono text-[11px] opacity-80 py-1">
                 <div>SYS.MODE: RADAR_RUN</div>
                 <div>VECTOR.LOCK: 142.18 / 0.942</div>
-                <div class="text-emerald-500 font-semibold">[TARGET ENGAGED]</div>
+                <div class="text-emerald-500 font-semibold">
+                  [TARGET ENGAGED]
+                </div>
               </div>
             </Frame>
 
-            <Frame variant="stripes" title="System Telemetry" class="h-[140px] text-ruriPrimary/85">
+            <Frame
+              variant="stripes"
+              title="System Telemetry"
+              class="h-[140px] text-ruriPrimary/85"
+            >
               <span class="text-xs font-sans tracking-wide py-2 leading-relaxed">
-                Cyberpunk frame layout using the signature tech stripes and chamfered edges. Fully fluid and styled for high-density HUD sub-modules.
+                Cyberpunk frame layout using the signature tech stripes and
+                chamfered edges. Fully fluid and styled for high-density HUD
+                sub-modules.
               </span>
             </Frame>
           </div>
@@ -217,5 +248,5 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = "") 
         </section>
       </div>
     </Layout>
-  )
+  );
 }
