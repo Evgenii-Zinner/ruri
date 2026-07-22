@@ -58,7 +58,7 @@
   top: calc(0.45rem + 1.5px);
   width: 9px;
   height: 7px;
-  background-color: var(--ruri-void-bg);
+  background-color: var(--ruri-bg-void);
   clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   z-index: 3;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -113,7 +113,7 @@
   font-size: 0.65rem;
   font-weight: bold;
   color: var(--ruri-primary);
-  background-color: var(--ruri-void-bg);
+  background-color: var(--ruri-bg-void);
   clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   z-index: 3;
   transition:
@@ -131,7 +131,7 @@
 .ruri-hex-list-ordered > .ruri-hex-list-item:hover::after {
   transform: scale(1.2);
   background-color: var(--ruri-primary);
-  color: var(--ruri-void-bg);
+  color: var(--ruri-bg-void);
 }
 
 .ruri-hex-list .ruri-hex-list {

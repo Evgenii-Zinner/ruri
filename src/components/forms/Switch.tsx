@@ -48,14 +48,14 @@ export function Switch({
           <polygon
             points="5,1 15,1 19,10 15,19 5,19 1,10"
             class="opacity-40 group-hover:opacity-60 transition-opacity"
-            fill="var(--ruri-surface)"
+            fill="var(--ruri-bg-surface)"
           />
 
           {/* Right Hexagon Outline */}
           <polygon
             points="17,1 27,1 31,10 27,19 17,19 13,10"
             class="opacity-40 group-hover:opacity-60 transition-opacity"
-            fill="var(--ruri-surface)"
+            fill="var(--ruri-bg-surface)"
           />
         </svg>
       </div>

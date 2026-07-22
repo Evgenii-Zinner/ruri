@@ -37,43 +37,43 @@
 /* ---- Corner accent marks ---- */
 .ruri-btn-corner {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: var(--ruri-corner-button-size);
+  height: var(--ruri-corner-button-size);
   pointer-events: none;
   box-sizing: border-box;
   transition:
     border-color 0.3s ease,
     opacity 0.3s ease;
   border-color: currentColor;
-  opacity: 0.85;
+  opacity: var(--ruri-corner-opacity);
 }
 
 .ruri-btn-corner.tl {
-  top: 0;
-  left: 0;
-  border-top: 2px solid currentColor;
-  border-left: 2px solid currentColor;
+  top: var(--ruri-corner-offset);
+  left: var(--ruri-corner-offset);
+  border-top: var(--ruri-corner-stroke) solid currentColor;
+  border-left: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-btn-corner.tr {
-  top: 0;
-  right: 0;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
+  top: var(--ruri-corner-offset);
+  right: var(--ruri-corner-offset);
+  border-top: var(--ruri-corner-stroke) solid currentColor;
+  border-right: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-btn-corner.bl {
-  bottom: 0;
-  left: 0;
-  border-bottom: 2px solid currentColor;
-  border-left: 2px solid currentColor;
+  bottom: var(--ruri-corner-offset);
+  left: var(--ruri-corner-offset);
+  border-bottom: var(--ruri-corner-stroke) solid currentColor;
+  border-left: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-btn-corner.br {
-  bottom: 0;
-  right: 0;
-  border-bottom: 2px solid currentColor;
-  border-right: 2px solid currentColor;
+  bottom: var(--ruri-corner-offset);
+  right: var(--ruri-corner-offset);
+  border-bottom: var(--ruri-corner-stroke) solid currentColor;
+  border-right: var(--ruri-corner-stroke) solid currentColor;
 }
 
 /* ---- Icon Button (flat-top hex, SVG corner accents) ---- */
@@ -166,7 +166,7 @@
 }
 
 .ruri-hud-btn-content {
-  background: var(--ruri-void-bg); /* Adapts automatically to white/dark theme background */
+  background: var(--ruri-bg-void); /* Adapts automatically to white/dark theme background */
   color: inherit;
   font-family: inherit;
   font-size: 0.7rem; /* Aligned font size */
@@ -183,7 +183,7 @@
 }
 
 .ruri-hud-btn:hover .ruri-hud-btn-content {
-  background: color-mix(in srgb, currentColor 12%, var(--ruri-void-bg));
+  background: color-mix(in srgb, currentColor 12%, var(--ruri-bg-void));
   color: inherit;
 }
 
@@ -295,7 +295,7 @@
 .ruri-button:hover .ruri-btn-corner,
 .ruri-button:focus-visible .ruri-btn-corner {
   border-color: currentColor;
-  opacity: 1;
+  opacity: var(--ruri-corner-hover-opacity);
 }
 
 /* ---- Jitter variant ---- */
@@ -462,7 +462,7 @@ body.nav-open .ruri-nav-icon-close {
 }
 
 .ruri-nav-links a {
-  color: var(--ruri-text-color);
+  color: var(--ruri-text-main);
   opacity: 0.7;
   text-decoration: none;
   font-family: 'Inter', sans-serif;
@@ -511,7 +511,7 @@ body.nav-open .ruri-nav-icon-close {
       visibility 0.35s ease;
     display: flex;
     flex-direction: column;
-    background: var(--ruri-void-bg);
+    background: var(--ruri-bg-void);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.3);
@@ -682,32 +682,32 @@ button:focus-visible {
 .ruri-btn-corner.tl {
   top: -1px;
   left: -1px;
-  border-top: 1.5px solid currentColor;
-  border-left: 1.5px solid currentColor;
+  border-top: var(--ruri-corner-stroke) solid currentColor;
+  border-left: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-panel-corner.tr,
 .ruri-btn-corner.tr {
   top: -1px;
   right: -1px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
+  border-top: var(--ruri-corner-stroke) solid currentColor;
+  border-right: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-panel-corner.bl,
 .ruri-btn-corner.bl {
   bottom: -1px;
   left: -1px;
-  border-bottom: 1.5px solid currentColor;
-  border-left: 1.5px solid currentColor;
+  border-bottom: var(--ruri-corner-stroke) solid currentColor;
+  border-left: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-panel-corner.br,
 .ruri-btn-corner.br {
   bottom: -1px;
   right: -1px;
-  border-bottom: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
+  border-bottom: var(--ruri-corner-stroke) solid currentColor;
+  border-right: var(--ruri-corner-stroke) solid currentColor;
 }
 
 /* ==========================================================================

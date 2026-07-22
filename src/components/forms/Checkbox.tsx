@@ -40,7 +40,7 @@ export function Checkbox({
         <svg
           class="absolute inset-0 w-full h-full text-current"
           viewBox="0 0 24 24"
-          fill="var(--ruri-surface)"
+          fill="var(--ruri-bg-surface)"
           stroke="currentColor"
           stroke-width="1.5"
         >

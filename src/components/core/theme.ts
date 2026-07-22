@@ -4,53 +4,53 @@ export function getVariantClasses(variant: ThemeVariant | string) {
   switch (variant) {
     case 'success':
       return {
-        hex: '#10b981',
-        textClass: 'text-[#10b981]',
-        baseColorClass: 'text-[#10b981] border-[#10b981]',
-        bgClass: 'bg-[#10b981]/10',
-        stripeColor: 'rgba(16, 185, 129, 0.15)',
-        dropShadow: 'drop-shadow(0 0 3px rgba(16,185,129,0.25))',
-        badgeClass: 'text-[#10b981] border-[#10b981]/30 bg-[#10b981]/10'
+        hex: 'var(--ruri-success)',
+        textClass: 'text-[var(--ruri-success)]',
+        baseColorClass: 'text-[var(--ruri-success)] border-[var(--ruri-success)]',
+        bgClass: 'bg-[var(--ruri-success)]/10',
+        stripeColor: 'rgba(var(--ruri-success-rgb), 0.15)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-success-rgb),0.25))',
+        badgeClass: 'text-[var(--ruri-success)] border-[var(--ruri-success)]/30 bg-[var(--ruri-success)]/10'
       }
     case 'warning':
       return {
-        hex: '#f59e0b',
-        textClass: 'text-[#f59e0b]',
-        baseColorClass: 'text-[#f59e0b] border-[#f59e0b]',
-        bgClass: 'bg-[#f59e0b]/10',
-        stripeColor: 'rgba(245, 158, 11, 0.15)',
-        dropShadow: 'drop-shadow(0 0 3px rgba(245,158,11,0.25))',
-        badgeClass: 'text-[#f59e0b] border-[#f59e0b]/30 bg-[#f59e0b]/10'
+        hex: 'var(--ruri-warning)',
+        textClass: 'text-[var(--ruri-warning)]',
+        baseColorClass: 'text-[var(--ruri-warning)] border-[var(--ruri-warning)]',
+        bgClass: 'bg-[var(--ruri-warning)]/10',
+        stripeColor: 'rgba(var(--ruri-warning-rgb), 0.15)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-warning-rgb),0.25))',
+        badgeClass: 'text-[var(--ruri-warning)] border-[var(--ruri-warning)]/30 bg-[var(--ruri-warning)]/10'
       }
     case 'danger':
       return {
-        hex: '#f43f5e',
-        textClass: 'text-[#f43f5e]',
-        baseColorClass: 'text-[#f43f5e] border-[#f43f5e]',
-        bgClass: 'bg-[#f43f5e]/10',
-        stripeColor: 'rgba(244, 63, 94, 0.15)',
-        dropShadow: 'drop-shadow(0 0 3px rgba(244,63,94,0.25))',
-        badgeClass: 'text-[#f43f5e] border-[#f43f5e]/30 bg-[#f43f5e]/10'
+        hex: 'var(--ruri-danger)',
+        textClass: 'text-[var(--ruri-danger)]',
+        baseColorClass: 'text-[var(--ruri-danger)] border-[var(--ruri-danger)]',
+        bgClass: 'bg-[var(--ruri-danger)]/10',
+        stripeColor: 'rgba(var(--ruri-danger-rgb), 0.15)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-danger-rgb),0.25))',
+        badgeClass: 'text-[var(--ruri-danger)] border-[var(--ruri-danger)]/30 bg-[var(--ruri-danger)]/10'
       }
     case 'info':
       return {
-        hex: '#00c3ff',
-        textClass: 'text-[#00c3ff]',
-        baseColorClass: 'text-[#00c3ff] border-[#00c3ff]',
-        bgClass: 'bg-[#00c3ff]/10',
-        stripeColor: 'rgba(0, 195, 255, 0.15)',
-        dropShadow: 'drop-shadow(0 0 3px rgba(0,195,255,0.25))',
-        badgeClass: 'text-[#00c3ff] border-[#00c3ff]/30 bg-[#00c3ff]/10'
+        hex: 'var(--ruri-info)',
+        textClass: 'text-[var(--ruri-info)]',
+        baseColorClass: 'text-[var(--ruri-info)] border-[var(--ruri-info)]',
+        bgClass: 'bg-[var(--ruri-info)]/10',
+        stripeColor: 'rgba(var(--ruri-info-rgb), 0.15)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-info-rgb),0.25))',
+        badgeClass: 'text-[var(--ruri-info)] border-[var(--ruri-info)]/30 bg-[var(--ruri-info)]/10'
       }
     case 'neutral':
       return {
-        hex: '#94a3b8',
-        textClass: 'text-ruriText/70',
-        baseColorClass: 'text-ruriText/70 border-ruriText/20',
-        bgClass: 'bg-ruriText/5',
-        stripeColor: 'rgba(255, 255, 255, 0.05)',
-        dropShadow: 'drop-shadow(0 0 3px rgba(255,255,255,0.15))',
-        badgeClass: 'text-ruriText/70 border-ruriText/20 bg-ruriText/5'
+        hex: 'var(--ruri-neutral)',
+        textClass: 'text-[var(--ruri-neutral)]',
+        baseColorClass: 'text-[var(--ruri-neutral)] border-[var(--ruri-neutral)]/20',
+        bgClass: 'bg-[var(--ruri-neutral)]/5',
+        stripeColor: 'rgba(var(--ruri-neutral-rgb), 0.05)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-neutral-rgb),0.15))',
+        badgeClass: 'text-[var(--ruri-neutral)] border-[var(--ruri-neutral)]/20 bg-[var(--ruri-neutral)]/5'
       }
     case 'default':
     default:
@@ -60,7 +60,7 @@ export function getVariantClasses(variant: ThemeVariant | string) {
         baseColorClass: 'text-ruriPrimary border-ruriPrimary',
         bgClass: 'bg-ruriPrimary/10',
         stripeColor: 'rgba(var(--ruri-primary-rgb), 0.15)',
-        dropShadow: 'drop-shadow(0 0 3px rgba(var(--ruri-primary-rgb),0.25))',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-primary-rgb),0.25))',
         badgeClass: 'text-ruriPrimary border-ruriPrimary/30 bg-ruriPrimary/10'
       }
   }
