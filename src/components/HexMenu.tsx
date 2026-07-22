@@ -13,6 +13,7 @@ export interface HexMenuItem {
   color?: string
   active?: boolean
   href?: string
+  forId?: string
   onClick?: string
   [key: string]: any
 }
@@ -86,6 +87,21 @@ export function HexMenu({
           />
         )
 
+        let wrapperNode = contentNode
+        if (item.href) {
+          wrapperNode = (
+            <a href={item.href} class="no-underline block">
+              {contentNode}
+            </a>
+          )
+        } else if (item.forId) {
+          wrapperNode = (
+            <label for={item.forId} class="cursor-pointer block">
+              {contentNode}
+            </label>
+          )
+        }
+
         return (
           <div
             key={item.id}
@@ -95,13 +111,7 @@ export function HexMenu({
               top: `${topPos}px`
             }}
           >
-            {item.href ? (
-              <a href={item.href} class="no-underline block">
-                {contentNode}
-              </a>
-            ) : (
-              contentNode
-            )}
+            {wrapperNode}
           </div>
         )
       })}
