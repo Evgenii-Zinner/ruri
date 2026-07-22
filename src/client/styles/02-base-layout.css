@@ -1,8 +1,8 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--ruri-void-bg);
-  color: var(--ruri-text-color);
+  background-color: var(--ruri-bg-void);
+  color: var(--ruri-text-main);
   font-family: 'Inter', sans-serif;
   transition:
     background-color 0.3s ease,
@@ -14,7 +14,7 @@ body {
 /* Futuristic neon selection highlight */
 ::selection {
   background-color: rgba(var(--ruri-primary-rgb), 0.25);
-  color: var(--ruri-text-color);
+  color: var(--ruri-text-main);
   text-shadow: 0 0 4px rgba(var(--ruri-primary-rgb), 0.6);
 }
 
@@ -138,8 +138,8 @@ code,
 /* ---- Panel Corner Accents ---- */
 .ruri-panel-corner {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: var(--ruri-corner-panel-size);
+  height: var(--ruri-corner-panel-size);
   pointer-events: none;
   box-sizing: border-box;
   z-index: 2;
@@ -147,40 +147,40 @@ code,
     border-color 0.4s ease,
     opacity 0.4s ease;
   border-color: currentColor;
-  opacity: 0.85;
+  opacity: var(--ruri-corner-opacity);
 }
 
 .ruri-panel-corner.tl {
-  top: 0;
-  left: 0;
-  border-top: 2px solid currentColor;
-  border-left: 2px solid currentColor;
+  top: var(--ruri-corner-offset);
+  left: var(--ruri-corner-offset);
+  border-top: var(--ruri-corner-stroke) solid currentColor;
+  border-left: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-panel-corner.tr {
-  top: 0;
-  right: 0;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
+  top: var(--ruri-corner-offset);
+  right: var(--ruri-corner-offset);
+  border-top: var(--ruri-corner-stroke) solid currentColor;
+  border-right: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-panel-corner.bl {
-  bottom: 0;
-  left: 0;
-  border-bottom: 2px solid currentColor;
-  border-left: 2px solid currentColor;
+  bottom: var(--ruri-corner-offset);
+  left: var(--ruri-corner-offset);
+  border-bottom: var(--ruri-corner-stroke) solid currentColor;
+  border-left: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-panel-corner.br {
-  bottom: 0;
-  right: 0;
-  border-bottom: 2px solid currentColor;
-  border-right: 2px solid currentColor;
+  bottom: var(--ruri-corner-offset);
+  right: var(--ruri-corner-offset);
+  border-bottom: var(--ruri-corner-stroke) solid currentColor;
+  border-right: var(--ruri-corner-stroke) solid currentColor;
 }
 
 .ruri-panel-wrapper:hover .ruri-panel-corner {
   border-color: currentColor;
-  opacity: 1;
+  opacity: var(--ruri-corner-hover-opacity);
 }
 
 /* Grid overlay background inside panel */
@@ -216,7 +216,7 @@ code,
   background-size: 100% 4px;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.65;
+  opacity: var(--ruri-crt-scanline-opacity);
   animation: ruri-crt-drift 10s linear infinite;
   transition: opacity 0.4s ease;
 }

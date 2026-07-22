@@ -24,16 +24,40 @@
 
   /* RGB Fallbacks & Standard Colors */
   --ruri-primary-rgb: 0, 195, 255;
+  --ruri-success: #10b981;
+  --ruri-success-rgb: 16, 185, 129;
+  --ruri-warning: #f59e0b;
+  --ruri-warning-rgb: 245, 158, 11;
+  --ruri-danger: #f43f5e;
+  --ruri-danger-rgb: 244, 63, 94;
+  --ruri-info: #00c3ff;
+  --ruri-info-rgb: 0, 195, 255;
+  --ruri-neutral: #94a3b8;
+  --ruri-neutral-rgb: 148, 163, 184;
+
+  /* Geometry & Corner Tokens */
+  --ruri-corner-button-size: 8px;
+  --ruri-corner-panel-size: 12px;
+  --ruri-corner-stroke: 2px;
+  --ruri-corner-offset: 0px;
+  --ruri-corner-opacity: 0.85;
+  --ruri-corner-hover-opacity: 1.0;
+
+  /* Glow & Effect Tokens */
+  --ruri-glow-blur: 3px;
+  --ruri-glow-opacity: 0.25;
+  --ruri-crt-scanline-opacity: 0.65;
+
   --ruri-oled: #000000;
-  --ruri-void-bg: var(--ruri-oled);
-  --ruri-text-color: #ffffff;
+  --ruri-bg-void: var(--ruri-oled);
+  --ruri-text-main: #ffffff;
 
   /* Material-style Surface & Text-on-Surface Color System (Dark Mode) */
-  --ruri-surface: rgba(2, 6, 12, 0.75);
-  --ruri-surface-variant: rgba(13, 23, 38, 0.85);
-  --ruri-on-surface: #f8fafc;
-  --ruri-on-surface-variant: rgba(248, 250, 252, 0.7);
-  --ruri-outline: rgba(255, 255, 255, 0.12);
+  --ruri-bg-surface: rgba(2, 6, 12, 0.75);
+  --ruri-bg-surface-variant: rgba(13, 23, 38, 0.85);
+  --ruri-text-main: #f8fafc;
+  --ruri-text-muted: rgba(248, 250, 252, 0.7);
+  --ruri-border-outline: rgba(255, 255, 255, 0.12);
 
   /* Light Mode Tokens */
   --ruri-light-bg: #ffffff;
@@ -78,16 +102,16 @@
 
 /* Light Mode Overrides */
 [data-theme='light'] {
-  --ruri-void-bg: var(--ruri-light-bg);
+  --ruri-bg-void: var(--ruri-light-bg);
   --ruri-primary-rgb: var(--ruri-light-primary-rgb);
-  --ruri-text-color: #0f172a;
+  --ruri-text-main: #0f172a;
 
   /* Material-style Surface & Text-on-Surface Color System (Light Mode) */
-  --ruri-surface: rgba(240, 245, 255, 0.75);
-  --ruri-surface-variant: rgba(226, 232, 240, 0.85);
-  --ruri-on-surface: #0f172a;
-  --ruri-on-surface-variant: rgba(15, 23, 42, 0.7);
-  --ruri-outline: rgba(0, 0, 0, 0.12);
+  --ruri-bg-surface: rgba(240, 245, 255, 0.75);
+  --ruri-bg-surface-variant: rgba(226, 232, 240, 0.85);
+  --ruri-text-main: #0f172a;
+  --ruri-text-muted: rgba(15, 23, 42, 0.7);
+  --ruri-border-outline: rgba(0, 0, 0, 0.12);
   --ruri-shadow-glow: 0 2px 6px rgba(var(--ruri-light-primary-rgb), 0.06);
   --ruri-shadow-glow-hover: 0 4px 16px rgba(var(--ruri-light-primary-rgb), 0.14);
   --ruri-panel-bg-color: rgba(240, 245, 255, 0.45);

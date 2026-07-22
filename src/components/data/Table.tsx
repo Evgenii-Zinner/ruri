@@ -28,7 +28,7 @@ export function Table({
   const stripedClasses = striped ? '[&_tbody_tr:nth-child(even)]:bg-ruriPrimary/[0.04]' : ''
 
   const stickyClasses = stickyHeader
-    ? '[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-[color-mix(in_srgb,rgb(var(--ruri-primary-rgb))_8%,var(--ruri-void-bg))] [&_thead]:backdrop-blur-md [&_thead]:shadow-[0_1px_0_rgba(var(--ruri-primary-rgb),0.3)]'
+    ? '[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-[color-mix(in_srgb,rgb(var(--ruri-primary-rgb))_8%,var(--ruri-bg-void))] [&_thead]:backdrop-blur-md [&_thead]:shadow-[0_1px_0_rgba(var(--ruri-primary-rgb),0.3)]'
     : ''
 
   const wrapperClass =

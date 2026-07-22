@@ -11,17 +11,17 @@ export default defineConfig({
   ],
   theme: {
     colors: {
-      ruriVoid: 'var(--ruri-void-bg)',
-      ruriText: 'var(--ruri-on-surface)',
+      ruriVoid: 'var(--ruri-bg-void)',
+      ruriText: 'var(--ruri-text-main)',
       ruriPrimary: 'rgba(var(--ruri-primary-rgb), <alpha-value>)',
       ruriLightPrimary: 'rgba(var(--ruri-light-primary-rgb), <alpha-value>)',
       
       // Material-Style Surface & Text-On-Surface Token System
-      ruriSurface: 'var(--ruri-surface)',
-      ruriSurfaceVariant: 'var(--ruri-surface-variant)',
-      ruriOnSurface: 'var(--ruri-on-surface)',
-      ruriOnSurfaceMuted: 'var(--ruri-on-surface-variant)',
-      ruriOutline: 'var(--ruri-outline)',
+      ruriSurface: 'var(--ruri-bg-surface)',
+      ruriSurfaceVariant: 'var(--ruri-bg-surface-variant)',
+      ruriOnSurface: 'var(--ruri-text-main)',
+      ruriOnSurfaceMuted: 'var(--ruri-text-muted)',
+      ruriOutline: 'var(--ruri-border-outline)',
     },
   },
 
