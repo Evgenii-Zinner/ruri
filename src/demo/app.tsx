@@ -10,9 +10,12 @@ import { renderFeedbackPage } from './pages/feedback'
 import { renderDataPage } from './pages/data'
 import { renderOverlaysPage } from './pages/overlays'
 import { renderSpinnersPage } from './pages/spinners'
-import { MetricCard } from '../index'
+import { MetricCard, ruriMiddleware } from '../index'
 
 const app = new Hono()
+
+// Register Ruri UI Plug-and-Play Middleware
+app.use('*', ruriMiddleware())
 
 app.get('/', (c) => {
   setCookie(c, 'nav-open', 'false')

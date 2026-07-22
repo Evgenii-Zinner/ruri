@@ -1,9 +1,0 @@
-/* ==========================================================================
-   🌌 RURI UI DESIGN SYSTEM - MODULAR STYLESHEETS
-   ========================================================================== */
-
-@import './styles/01-tokens.css';
-@import './styles/02-base-layout.css';
-@import './styles/03-components.css';
-@import './styles/04-animations-controls.css';
-@import './styles/05-subsystems.css';

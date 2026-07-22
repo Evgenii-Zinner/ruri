@@ -54,3 +54,6 @@ export * from './components/overlays/Tooltip'
 export * from './components/sections/Avatar'
 export * from './components/sections/FAQ'
 export * from './components/sections/CTA'
+
+// Hono Middleware Engine
+export * from './middleware'

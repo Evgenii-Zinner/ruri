@@ -35,9 +35,10 @@ export function Layout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{pageTitle}</title>
         <ThemeScript />
-        <link rel="stylesheet" href="/src/client/ruri.css" />
+        {/* Dynamic style injection handles all styling via ruriMiddleware */}
         <script type="module" src="/src/client/main.ts"></script>
         <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
       </head>
       <body hx-boost="true" class={`${isNavOpen ? 'nav-open' : ''}`.trim()}>
         <Nav
