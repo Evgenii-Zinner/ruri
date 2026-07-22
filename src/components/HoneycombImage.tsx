@@ -8,7 +8,8 @@ export interface HoneycombImageProps {
   headerText?: string
   columns?: number
   rows?: number
-  gap?: number // Gap spacing in pixels when resting
+  gap?: number // Gap displacement in pixels when resting
+  hexSize?: number // Base width of each hex in pixels (default 76px)
   class?: string
   [key: string]: any
 }
@@ -21,6 +22,7 @@ export function HoneycombImage({
   columns = 5,
   rows = 3,
   gap = 8,
+  hexSize = 76,
   class: className = '',
   ...props
 }: HoneycombImageProps) {
@@ -29,11 +31,16 @@ export function HoneycombImage({
 
   const hexClip = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)'
 
-  // even-q flat-top hex grid algorithm:
-  // Flat-top hex relative width = 100% / (1 + (columns - 1) * 0.75)
-  // Flat-top hex relative height = 100% / (rows + 0.5)
-  const hexWidthPercent = 100 / (1 + (columns - 1) * 0.75)
-  const hexHeightPercent = 100 / (rows + 0.5)
+  // Standard flat-top hex ratio: width/height = 32/28
+  const tileWidth = hexSize
+  const tileHeight = hexSize * (28 / 32)
+
+  // Base stride is strictly 0 gap so hexes lock together seamlessly on hover
+  const colStride = tileWidth * 0.75
+  const rowStride = tileHeight
+
+  const totalWidth = (columns - 1) * colStride + tileWidth
+  const totalHeight = (rows - 1) * rowStride + tileHeight + rowStride * 0.5
 
   const centerCol = (columns - 1) / 2
   const centerRow = (rows - 1) / 2
@@ -42,54 +49,41 @@ export function HoneycombImage({
     id: string
     row: number
     col: number
-    leftPercent: number
-    topPercent: number
+    leftPx: number
+    topPx: number
     dx: number
     dy: number
-    bgX: number
-    bgY: number
     delay: number
   }> = []
 
   for (let c = 0; c < columns; c++) {
     const isOddCol = c % 2 === 1
-    const colOffset = c * (hexWidthPercent * 0.75)
-    const vertOffset = isOddCol ? hexHeightPercent * 0.5 : 0
+    const colOffset = c * colStride
+    const vertOffset = isOddCol ? rowStride * 0.5 : 0
 
-    // Dispersion vector from center to create initial gaps / separation
     const dirX = c - centerCol
-    const dirY = (isOddCol ? (rows / 2 - 0.25) : 0)
 
     for (let r = 0; r < rows; r++) {
-      const topPos = r * hexHeightPercent + vertOffset
-      const rowDirY = (r - centerRow) + dirY
+      const topPos = r * rowStride + vertOffset
+      const rowDirY = (r - centerRow) + (isOddCol ? 0.25 : 0)
 
-      // Gap displacement vector in pixels
+      // Displacement offsets added only during resting state
       const dx = Math.round(dirX * gap)
       const dy = Math.round(rowDirY * gap)
       const delay = (c + r) * 30
-
-      // Exact background position percentages for un-squished photo flow
-      const bgX = (colOffset / (100 - hexWidthPercent)) * 100
-      const bgY = (topPos / (100 - hexHeightPercent)) * 100
 
       tiles.push({
         id: `hex-shard-${c}-${r}`,
         row: r,
         col: c,
-        leftPercent: colOffset,
-        topPercent: topPos,
+        leftPx: colOffset,
+        topPx: topPos,
         dx,
         dy,
-        bgX: isNaN(bgX) ? 50 : bgX,
-        bgY: isNaN(bgY) ? 50 : bgY,
         delay
       })
     }
   }
-
-  const bgWidthScale = (100 / hexWidthPercent) * 100
-  const bgHeightScale = (100 / hexHeightPercent) * 100
 
   return (
     <div
@@ -118,25 +112,31 @@ export function HoneycombImage({
           </div>
         )}
 
-        {/* Media Canvas Area */}
-        <div class="relative w-full aspect-video p-6 bg-ruriSurface/90 overflow-hidden">
-          <div class="relative w-full h-full">
+        {/* Media Canvas Container */}
+        <div class="relative w-full p-8 bg-ruriSurface/90 overflow-hidden flex justify-center items-center">
+          <div
+            class="relative transition-all duration-300"
+            style={{
+              width: `${totalWidth}px`,
+              height: `${totalHeight}px`
+            }}
+          >
             {tiles.map((tile) => (
               <div
                 key={tile.id}
                 class="absolute transition-all duration-500 ease-out group-hover:!transform-none group-hover:!z-20"
                 style={{
-                  left: `${tile.leftPercent}%`,
-                  top: `${tile.topPercent}%`,
-                  width: `${hexWidthPercent}%`,
-                  height: `${hexHeightPercent}%`,
-                  transform: `translate(${tile.dx}px, ${tile.dy}px) scale(0.95)`,
+                  left: `${tile.leftPx}px`,
+                  top: `${tile.topPx}px`,
+                  width: `${tileWidth}px`,
+                  height: `${tileHeight}px`,
+                  transform: `translate(${tile.dx}px, ${tile.dy}px) scale(0.96)`,
                   transitionDelay: `${tile.delay}ms`
                 }}
               >
-                {/* Outer Hexagon Seam Frame (Fades out edges on gather) */}
+                {/* Outer Hexagon Seam Frame (Border dissolves to 0 on hover so hexes fuse seamlessly) */}
                 <div
-                  class="w-full h-full p-[1.5px] transition-all duration-500 group-hover:p-0 group-hover:shadow-none"
+                  class="w-full h-full p-[1.5px] transition-all duration-500 group-hover:p-0 group-hover:bg-transparent group-hover:shadow-none"
                   style={{
                     clipPath: hexClip,
                     backgroundColor: colorHex,
@@ -145,12 +145,12 @@ export function HoneycombImage({
                 >
                   {/* Inner Interlocking Image Tile (Un-squished photo) */}
                   <div
-                    class="w-full h-full bg-ruriVoid overflow-hidden transition-all duration-500"
+                    class="w-full h-full bg-ruriVoid overflow-hidden transition-all duration-500 opacity-90 group-hover:opacity-100"
                     style={{
                       clipPath: hexClip,
                       backgroundImage: `url(${src})`,
-                      backgroundSize: `${bgWidthScale}% ${bgHeightScale}%`,
-                      backgroundPosition: `${tile.bgX}% ${tile.bgY}%`
+                      backgroundSize: `${totalWidth}px ${totalHeight}px`,
+                      backgroundPosition: `-${tile.leftPx}px -${tile.topPx}px`
                     }}
                   />
                 </div>
