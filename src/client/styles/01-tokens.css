@@ -41,7 +41,7 @@
   --ruri-corner-stroke: 2px;
   --ruri-corner-offset: 0px;
   --ruri-corner-opacity: 0.85;
-  --ruri-corner-hover-opacity: 1.0;
+  --ruri-corner-hover-opacity: 1;
 
   /* Glow & Effect Tokens */
   --ruri-glow-blur: 3px;
@@ -106,8 +106,21 @@
   --ruri-primary-rgb: var(--ruri-light-primary-rgb);
   --ruri-text-main: #0f172a;
 
+  /* Light Mode Status Color Overrides (High Contrast Accessibility) */
+  --ruri-success: #047857;
+  --ruri-success-rgb: 4, 120, 87;
+  --ruri-warning: #b45309;
+  --ruri-warning-rgb: 180, 83, 9;
+  --ruri-danger: #be123c;
+  --ruri-danger-rgb: 190, 18, 60;
+  --ruri-info: #0284c7;
+  --ruri-info-rgb: 2, 132, 199;
+  --ruri-neutral: #475569;
+  --ruri-neutral-rgb: 71, 85, 105;
+
   /* Material-style Surface & Text-on-Surface Color System (Light Mode) */
   --ruri-bg-surface: rgba(240, 245, 255, 0.75);
+
   --ruri-bg-surface-variant: rgba(226, 232, 240, 0.85);
   --ruri-text-main: #0f172a;
   --ruri-text-muted: rgba(15, 23, 42, 0.7);

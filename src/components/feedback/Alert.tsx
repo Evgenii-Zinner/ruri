@@ -23,15 +23,19 @@ export function Alert({
 
   return (
     <div
-      class={`relative flex flex-col p-4 border-y border-r border-l-4 rounded-sm overflow-hidden ${className}`.trim()}
+      class={`relative flex flex-col p-4 border-y border-r border-l-4 rounded-sm overflow-hidden bg-ruriSurface ${className}`.trim()}
       style={{ borderColor: colorHex }}
       {...props}
     >
-      {/* Background layer for the hazard stripes & subtle surface tint */}
+      {/* Background layer for the hazard stripes & status surface tint */}
       <div
-        class={`absolute inset-0 z-0 opacity-15 ${vStyles.bgClass}`}
-        style={`background-image: ${stripeBg}; background-size: 40px 40px;`}
-      ></div>
+        class="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundColor: vStyles.bgStyle,
+          backgroundImage: stripeBg,
+          backgroundSize: '40px 40px'
+        }}
+      />
 
       <div class="relative z-10 flex flex-col gap-2">
         {title && (
