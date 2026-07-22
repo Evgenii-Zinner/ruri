@@ -1,25 +1,25 @@
-import type { Child, JSX } from "hono/jsx";
-import { getVariantClasses, type ThemeVariant } from "./theme";
-import { STANDARD_HEX_CLIP, HEX_SIZE_DIMENSIONS } from "./constants";
+import type { Child, JSX } from 'hono/jsx'
+import { getVariantClasses, type ThemeVariant } from './theme'
+import { STANDARD_HEX_CLIP, HEX_SIZE_DIMENSIONS } from './constants'
 
 export interface HexProps extends JSX.HTMLAttributes {
-  size?: "sm" | "md" | "lg" | "xl" | "2xl";
-  variant?: ThemeVariant;
-  src?: string;
-  color?: string;
-  icon?: Child;
-  label?: Child;
-  status?: "online" | "away" | "busy" | "offline";
-  glow?: boolean;
-  active?: boolean;
-  fallback?: Child;
-  class?: string;
-  style?: any;
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  variant?: ThemeVariant
+  src?: string
+  color?: string
+  icon?: Child
+  label?: Child
+  status?: 'online' | 'away' | 'busy' | 'offline'
+  glow?: boolean
+  active?: boolean
+  fallback?: Child
+  class?: string
+  style?: any
 }
 
 export function Hex({
-  size = "md",
-  variant = "default",
+  size = 'md',
+  variant = 'default',
   src,
   color,
   icon,
@@ -28,30 +28,30 @@ export function Hex({
   glow = false,
   active = false,
   fallback,
-  class: className = "",
+  class: className = '',
   style: customStyle = {},
   ...props
 }: HexProps) {
-  const vStyles = getVariantClasses(variant);
-  const themeColor = color || vStyles.hex;
+  const vStyles = getVariantClasses(variant)
+  const themeColor = color || vStyles.hex
 
   const {
     width,
     height,
     text: textClass,
-    icon: iconClass,
-  } = HEX_SIZE_DIMENSIONS[size] || HEX_SIZE_DIMENSIONS.md;
+    icon: iconClass
+  } = HEX_SIZE_DIMENSIONS[size] || HEX_SIZE_DIMENSIONS.md
 
-  const hexClip = STANDARD_HEX_CLIP;
+  const hexClip = STANDARD_HEX_CLIP
 
   const statusColors = {
-    online: "#10b981",
-    away: "#f59e0b",
-    busy: "#f43f5e",
-    offline: "#94a3b8",
-  };
-  const statusColor = status ? statusColors[status] : null;
-  const filterGlow = glow || active ? `drop-shadow(0 0 8px ${themeColor})` : "";
+    online: '#10b981',
+    away: '#f59e0b',
+    busy: '#f43f5e',
+    offline: '#94a3b8'
+  }
+  const statusColor = status ? statusColors[status] : null
+  const filterGlow = glow || active ? `drop-shadow(0 0 8px ${themeColor})` : ''
 
   return (
     <div
@@ -60,7 +60,7 @@ export function Hex({
         width: `${width}px`,
         height: `${height}px`,
         filter: filterGlow,
-        ...customStyle,
+        ...customStyle
       }}
       {...props}
     >
@@ -70,7 +70,7 @@ export function Hex({
         style={{
           clipPath: hexClip,
           backgroundColor: themeColor,
-          color: themeColor,
+          color: themeColor
         }}
       >
         {/* Inner Hex Container */}
@@ -78,14 +78,14 @@ export function Hex({
           class="w-full h-full bg-ruriSurface relative flex flex-col items-center justify-center overflow-hidden transition-colors duration-300 group-hover:bg-ruriSurface/80"
           style={{
             clipPath: hexClip,
-            backgroundColor: color ? color : undefined,
+            backgroundColor: color ? color : undefined
           }}
         >
           {/* Background Image Layer */}
           {src && (
             <img
               src={src}
-              alt={typeof label === "string" ? label : ""}
+              alt={typeof label === 'string' ? label : ''}
               loading="lazy"
               decoding="async"
               class="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-300 group-hover:scale-110"
@@ -111,10 +111,7 @@ export function Hex({
             )}
 
             {!src && !icon && !label && fallback && (
-              <span
-                class={`font-mono font-bold ${textClass}`}
-                style={{ color: themeColor }}
-              >
+              <span class={`font-mono font-bold ${textClass}`} style={{ color: themeColor }}>
                 {fallback}
               </span>
             )}
@@ -137,23 +134,20 @@ export function Hex({
           style={{
             clipPath: hexClip,
             backgroundColor: statusColor,
-            boxShadow: glow ? `0 0 6px ${statusColor}` : "none",
+            boxShadow: glow ? `0 0 6px ${statusColor}` : 'none'
           }}
         >
-          <div
-            class="absolute inset-[1.5px] bg-ruriVoid"
-            style={{ clipPath: hexClip }}
-          >
+          <div class="absolute inset-[1.5px] bg-ruriVoid" style={{ clipPath: hexClip }}>
             <div
               class="absolute inset-[1px]"
               style={{
                 clipPath: hexClip,
-                backgroundColor: statusColor,
+                backgroundColor: statusColor
               }}
             />
           </div>
         </div>
       )}
     </div>
-  );
+  )
 }

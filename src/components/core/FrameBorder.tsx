@@ -1,28 +1,17 @@
 export interface FrameBorderProps {
-  shape:
-    | "sci-fi"
-    | "corners"
-    | "rectangle"
-    | "cyber"
-    | "stripes"
-    | "sidebar"
-    | string;
-  colorHex?: string;
-  class?: string;
+  shape: 'sci-fi' | 'corners' | 'rectangle' | 'cyber' | 'stripes' | 'sidebar' | string
+  colorHex?: string
+  class?: string
 }
 
-export function FrameBorder({
-  shape,
-  colorHex,
-  class: className = "",
-}: FrameBorderProps) {
-  const isSciFi = shape === "sci-fi";
-  const isCorners = shape === "corners";
+export function FrameBorder({ shape, colorHex, class: className = '' }: FrameBorderProps) {
+  const isSciFi = shape === 'sci-fi'
+  const isCorners = shape === 'corners'
 
-  if (!isSciFi && !isCorners) return null;
+  if (!isSciFi && !isCorners) return null
 
-  const style = colorHex ? { backgroundColor: colorHex } : undefined;
-  const strokeColor = colorHex || "currentColor";
+  const style = colorHex ? { backgroundColor: colorHex } : undefined
+  const strokeColor = colorHex || 'currentColor'
 
   return (
     <div
@@ -54,53 +43,25 @@ export function FrameBorder({
             class="absolute top-0 left-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
             viewBox="0 0 12 12"
           >
-            <line
-              x1="12"
-              y1="0"
-              x2="0"
-              y2="12"
-              stroke={strokeColor}
-              stroke-width="2"
-            />
+            <line x1="12" y1="0" x2="0" y2="12" stroke={strokeColor} stroke-width="2" />
           </svg>
           <svg
             class="absolute top-0 right-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
             viewBox="0 0 12 12"
           >
-            <line
-              x1="0"
-              y1="0"
-              x2="12"
-              y2="12"
-              stroke={strokeColor}
-              stroke-width="2"
-            />
+            <line x1="0" y1="0" x2="12" y2="12" stroke={strokeColor} stroke-width="2" />
           </svg>
           <svg
             class="absolute bottom-0 right-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
             viewBox="0 0 12 12"
           >
-            <line
-              x1="0"
-              y1="12"
-              x2="12"
-              y2="0"
-              stroke={strokeColor}
-              stroke-width="2"
-            />
+            <line x1="0" y1="12" x2="12" y2="0" stroke={strokeColor} stroke-width="2" />
           </svg>
           <svg
             class="absolute bottom-0 left-0 w-[12px] h-[12px] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
             viewBox="0 0 12 12"
           >
-            <line
-              x1="0"
-              y1="0"
-              x2="12"
-              y2="12"
-              stroke={strokeColor}
-              stroke-width="2"
-            />
+            <line x1="0" y1="0" x2="12" y2="12" stroke={strokeColor} stroke-width="2" />
           </svg>
 
           {/* Sci-Fi Decorative Decals & Accents */}
@@ -166,5 +127,5 @@ export function FrameBorder({
         </>
       )}
     </div>
-  );
+  )
 }

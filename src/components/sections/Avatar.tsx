@@ -1,18 +1,18 @@
-import type { Child, JSX } from "hono/jsx";
-import { Hex } from "../core/Hex";
+import type { Child, JSX } from 'hono/jsx'
+import { Hex } from '../core/Hex'
 
 /**
  * Props for the sci-fi styled Avatar component.
  */
 export interface AvatarProps extends JSX.HTMLAttributes {
-  src?: string;
-  alt?: string;
-  size?: "sm" | "md" | "lg" | "xl" | "2xl";
-  shape?: "hex" | "honeycomb" | "sci-fi" | "square";
-  status?: "online" | "away" | "busy" | "offline";
-  glow?: boolean;
-  fallback?: Child;
-  class?: string;
+  src?: string
+  alt?: string
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  shape?: 'hex' | 'honeycomb' | 'sci-fi' | 'square'
+  status?: 'online' | 'away' | 'busy' | 'offline'
+  glow?: boolean
+  fallback?: Child
+  class?: string
 }
 
 /**
@@ -20,15 +20,15 @@ export interface AvatarProps extends JSX.HTMLAttributes {
  */
 export function Avatar({
   src,
-  alt = "",
-  size = "md",
+  alt = '',
+  size = 'md',
   status,
   glow = false,
   fallback,
-  class: className = "",
+  class: className = '',
   ...props
 }: AvatarProps) {
-  const fallbackText = fallback || (alt ? alt.charAt(0).toUpperCase() : "?");
+  const fallbackText = fallback || (alt ? alt.charAt(0).toUpperCase() : '?')
 
   return (
     <Hex
@@ -41,5 +41,5 @@ export function Avatar({
       class={`group/avatar ${className}`.trim()}
       {...props}
     />
-  );
+  )
 }

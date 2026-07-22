@@ -1,18 +1,18 @@
-import type { Child, JSX } from "hono/jsx";
-import { Button } from "../actions/Button";
+import type { Child, JSX } from 'hono/jsx'
+import { Button } from '../actions/Button'
 
 export interface NavLink {
-  href: string;
-  label: string;
+  href: string
+  label: string
 }
 
 export interface NavProps extends JSX.HTMLAttributes {
-  brand?: Child;
-  links?: NavLink[];
-  actions?: Child;
-  children?: Child;
-  class?: string;
-  currentPath?: string;
+  brand?: Child
+  links?: NavLink[]
+  actions?: Child
+  children?: Child
+  class?: string
+  currentPath?: string
 }
 
 export function Nav({
@@ -20,8 +20,8 @@ export function Nav({
   links = [],
   actions,
   children,
-  class: className = "",
-  currentPath = "",
+  class: className = '',
+  currentPath = '',
   ...props
 }: NavProps) {
   return (
@@ -36,20 +36,20 @@ export function Nav({
         {/* Navigation Links (Desktop) */}
         <div class="ruri-nav-links flex-1 hidden md:flex items-center justify-center gap-6">
           {links.map((link) => {
-            const isActive = currentPath === link.href;
+            const isActive = currentPath === link.href
             return (
               <a
                 href={link.href}
                 class={`font-mono text-xs tracking-widest uppercase transition-all hover:text-ruriPrimary ${
                   isActive
-                    ? "text-ruriPrimary font-bold border-b-2 border-ruriPrimary pb-0.5 ruri-glow-text"
-                    : "text-ruriText/70 hover:opacity-100"
+                    ? 'text-ruriPrimary font-bold border-b-2 border-ruriPrimary pb-0.5 ruri-glow-text'
+                    : 'text-ruriText/70 hover:opacity-100'
                 }`}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
               </a>
-            );
+            )
           })}
           {children}
         </div>
@@ -91,5 +91,5 @@ export function Nav({
         </div>
       </div>
     </nav>
-  );
+  )
 }

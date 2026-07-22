@@ -1,32 +1,32 @@
-import type { Child } from "hono/jsx";
-import { Text, ThemeToggle, ThemeScript, Nav, Footer, Avatar } from "../index";
+import type { Child } from 'hono/jsx'
+import { Text, ThemeToggle, ThemeScript, Nav, Footer, Avatar } from '../index'
 
 export interface LayoutProps {
-  children?: Child;
-  isNavOpen: boolean;
-  title?: string;
-  description?: string;
-  pageTitle?: string;
-  currentPath?: string;
+  children?: Child
+  isNavOpen: boolean
+  title?: string
+  description?: string
+  pageTitle?: string
+  currentPath?: string
 }
 
 export function Layout({
   children,
   isNavOpen,
-  pageTitle = "Ruri UI Demo",
-  currentPath = "/",
+  pageTitle = 'Ruri UI Demo',
+  currentPath = '/'
 }: LayoutProps) {
   const links = [
-    { href: "/", label: "Typography" },
-    { href: "/panels", label: "Panels" },
-    { href: "/graphs", label: "Graphs" },
-    { href: "/buttons", label: "Buttons" },
-    { href: "/forms", label: "Forms" },
-    { href: "/feedback", label: "Feedback" },
-    { href: "/data", label: "Data" },
-    { href: "/overlays", label: "Overlays" },
-    { href: "/spinners", label: "Spinners" },
-  ];
+    { href: '/', label: 'Typography' },
+    { href: '/panels', label: 'Panels' },
+    { href: '/graphs', label: 'Graphs' },
+    { href: '/buttons', label: 'Buttons' },
+    { href: '/forms', label: 'Forms' },
+    { href: '/feedback', label: 'Feedback' },
+    { href: '/data', label: 'Data' },
+    { href: '/overlays', label: 'Overlays' },
+    { href: '/spinners', label: 'Spinners' }
+  ]
 
   return (
     <html lang="en">
@@ -39,7 +39,7 @@ export function Layout({
         <script type="module" src="/src/client/main.ts"></script>
         <script src="https://unpkg.com/htmx.org@1.9.10"></script>
       </head>
-      <body hx-boost="true" class={`${isNavOpen ? "nav-open" : ""}`.trim()}>
+      <body hx-boost="true" class={`${isNavOpen ? 'nav-open' : ''}`.trim()}>
         <Nav
           brand={
             <a href="/" class="flex items-center gap-2 no-underline">
@@ -66,9 +66,7 @@ export function Layout({
           }
         />
 
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-20">
-          {children}
-        </main>
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-20">{children}</main>
 
         <Footer status="RURI.SYS // ONLINE">
           <span>© 2026 Ruri UI Framework</span>
@@ -76,5 +74,5 @@ export function Layout({
         </Footer>
       </body>
     </html>
-  );
+  )
 }

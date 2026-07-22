@@ -1,20 +1,17 @@
-import type { JSX } from "hono/jsx";
-import { Corners } from "../core/Corners";
+import type { JSX } from 'hono/jsx'
+import { Corners } from '../core/Corners'
 
 /**
  * Props for the MotionToggle component.
  */
 export interface MotionToggleProps extends JSX.HTMLAttributes {
-  class?: string;
+  class?: string
 }
 
 /**
  * Interactive button control to toggle UI motion and reduced animations.
  */
-export function MotionToggle({
-  class: className = "",
-  ...props
-}: MotionToggleProps) {
+export function MotionToggle({ class: className = '', ...props }: MotionToggleProps) {
   return (
     <button
       id="motion-toggle"
@@ -26,5 +23,5 @@ export function MotionToggle({
 
       <span class="ruri-btn-label">⚡ Motion</span>
     </button>
-  );
+  )
 }

@@ -1,23 +1,20 @@
-import type { Child } from "hono/jsx";
-import { Panel } from "../layout/Panel";
+import type { Child } from 'hono/jsx'
+import { Panel } from '../layout/Panel'
 
 export interface FAQItem {
-  question: string;
-  answer: Child;
+  question: string
+  answer: Child
 }
 
 export interface FAQProps {
-  items: FAQItem[];
-  class?: string;
-  [key: string]: any;
+  items: FAQItem[]
+  class?: string
+  [key: string]: any
 }
 
-export function FAQ({ items, class: className = "", ...props }: FAQProps) {
+export function FAQ({ items, class: className = '', ...props }: FAQProps) {
   return (
-    <div
-      class={`ruri-faq flex flex-col w-full gap-4 ${className}`.trim()}
-      {...props}
-    >
+    <div class={`ruri-faq flex flex-col w-full gap-4 ${className}`.trim()} {...props}>
       {items.map((item, idx) => (
         <Panel key={idx} class="ruri-faq-panel">
           <details class="group/faq w-full">
@@ -47,5 +44,5 @@ export function FAQ({ items, class: className = "", ...props }: FAQProps) {
         </Panel>
       ))}
     </div>
-  );
+  )
 }

@@ -5,6 +5,6 @@ export function ThemeScript() {
       const theme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
     })();
-  `;
-  return <script dangerouslySetInnerHTML={{ __html: code }} />;
+  `
+  return <script dangerouslySetInnerHTML={{ __html: code }} />
 }

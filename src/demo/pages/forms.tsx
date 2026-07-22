@@ -1,15 +1,7 @@
-import { Layout } from "../Layout";
-import {
-  Text,
-  Input,
-  Textarea,
-  Checkbox,
-  Switch,
-  Slider,
-  Panel,
-} from "../../index";
+import { Layout } from '../Layout'
+import { Text, Input, Textarea, Checkbox, Switch, Slider, Panel } from '../../index'
 
-export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
+export function renderFormsPage(isNavOpen: boolean, currentPath: string = '') {
   return (
     <Layout
       isNavOpen={isNavOpen}
@@ -36,15 +28,8 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
             </Panel>
             <Panel title="Textareas">
               <div class="space-y-4">
-                <Textarea
-                  placeholder="Enter multiline command sequence..."
-                  rows={4}
-                />
-                <Textarea
-                  value="[ERROR] Buffer overflow at 0x00A3..."
-                  disabled
-                  rows={2}
-                />
+                <Textarea placeholder="Enter multiline command sequence..." rows={4} />
+                <Textarea value="[ERROR] Buffer overflow at 0x00A3..." disabled rows={2} />
               </div>
             </Panel>
           </div>
@@ -89,15 +74,11 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
                 <Slider value={75} />
               </div>
               <div>
-                <Text class="text-xs opacity-70 mb-2">
-                  Cooling Factor (30%)
-                </Text>
+                <Text class="text-xs opacity-70 mb-2">Cooling Factor (30%)</Text>
                 <Slider value={30} />
               </div>
               <div>
-                <Text class="text-xs opacity-70 mb-2">
-                  Shield Harmonics (Disabled)
-                </Text>
+                <Text class="text-xs opacity-70 mb-2">Shield Harmonics (Disabled)</Text>
                 <Slider value={50} disabled />
               </div>
             </div>
@@ -105,5 +86,5 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = "") {
         </section>
       </div>
     </Layout>
-  );
+  )
 }

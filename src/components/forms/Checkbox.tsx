@@ -1,13 +1,13 @@
-import type { Child, JSX } from "hono/jsx";
+import type { Child, JSX } from 'hono/jsx'
 
 export interface CheckboxProps extends JSX.HTMLAttributes {
-  checked?: boolean;
-  disabled?: boolean;
-  label?: Child;
-  name?: string;
-  value?: string;
-  id?: string;
-  class?: string;
+  checked?: boolean
+  disabled?: boolean
+  label?: Child
+  name?: string
+  value?: string
+  id?: string
+  class?: string
 }
 
 export function Checkbox({
@@ -17,12 +17,12 @@ export function Checkbox({
   name,
   value,
   id,
-  class: className = "",
+  class: className = '',
   ...props
 }: CheckboxProps) {
   return (
     <label
-      class={`relative inline-flex items-center gap-3 cursor-pointer group ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`.trim()}
+      class={`relative inline-flex items-center gap-3 cursor-pointer group ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`.trim()}
     >
       <input
         type="checkbox"
@@ -60,7 +60,7 @@ export function Checkbox({
       {/* Crosshair Sibling (visible when checked) */}
       <div
         class="absolute left-0 w-[22px] h-[22px] flex items-center justify-center opacity-0 peer-checked:opacity-100 transition-opacity duration-200 text-ruriPrimary pointer-events-none"
-        style={{ filter: "drop-shadow(0 0 3px currentColor)" }}
+        style={{ filter: 'drop-shadow(0 0 3px currentColor)' }}
       >
         <svg
           width="12"
@@ -79,5 +79,5 @@ export function Checkbox({
         </span>
       )}
     </label>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { Layout } from "../Layout";
+import { Layout } from '../Layout'
 import {
   Text,
   Dialog,
@@ -8,13 +8,10 @@ import {
   Avatar,
   HexMenu,
   HoneycombImage,
-  HoneycombCarousel,
-} from "../../index";
+  HoneycombCarousel
+} from '../../index'
 
-export function renderOverlaysPage(
-  isNavOpen: boolean,
-  currentPath: string = "",
-) {
+export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '') {
   return (
     <Layout
       isNavOpen={isNavOpen}
@@ -41,11 +38,11 @@ export function renderOverlaysPage(
                 gap={4}
                 items={[
                   {
-                    id: "services",
+                    id: 'services',
                     row: 0,
                     col: 1,
-                    label: "Services",
-                    variant: "danger",
+                    label: 'Services',
+                    variant: 'danger',
                     icon: (
                       <svg
                         width="20"
@@ -60,20 +57,20 @@ export function renderOverlaysPage(
                         <circle cx="12" cy="12" r="3" />
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                       </svg>
-                    ),
+                    )
                   },
                   {
-                    id: "hero-photo-1",
+                    id: 'hero-photo-1',
                     row: 0,
                     col: 2,
-                    src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=70&w=150&auto=format&fit=crop",
+                    src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=70&w=150&auto=format&fit=crop'
                   },
                   {
-                    id: "about",
+                    id: 'about',
                     row: 0,
                     col: 3,
-                    label: "About Us",
-                    variant: "info",
+                    label: 'About Us',
+                    variant: 'info',
                     icon: (
                       <svg
                         width="20"
@@ -87,14 +84,14 @@ export function renderOverlaysPage(
                       >
                         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                       </svg>
-                    ),
+                    )
                   },
                   {
-                    id: "portfolio",
+                    id: 'portfolio',
                     row: 1,
                     col: 1,
-                    label: "Portfolio",
-                    variant: "success",
+                    label: 'Portfolio',
+                    variant: 'success',
                     icon: (
                       <svg
                         width="20"
@@ -109,14 +106,14 @@ export function renderOverlaysPage(
                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                         <circle cx="12" cy="13" r="4" />
                       </svg>
-                    ),
+                    )
                   },
                   {
-                    id: "lab",
+                    id: 'lab',
                     row: 1,
                     col: 2,
-                    label: "Laboratory",
-                    variant: "warning",
+                    label: 'Laboratory',
+                    variant: 'warning',
                     active: true,
                     icon: (
                       <svg
@@ -132,14 +129,14 @@ export function renderOverlaysPage(
                         <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
                         <line x1="8.5" y1="2" x2="15.5" y2="2" />
                       </svg>
-                    ),
+                    )
                   },
                   {
-                    id: "news",
+                    id: 'news',
                     row: 1,
                     col: 3,
-                    label: "News",
-                    variant: "danger",
+                    label: 'News',
+                    variant: 'danger',
                     icon: (
                       <svg
                         width="20"
@@ -154,20 +151,20 @@ export function renderOverlaysPage(
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                       </svg>
-                    ),
+                    )
                   },
                   {
-                    id: "hero-photo-2",
+                    id: 'hero-photo-2',
                     row: 2,
                     col: 2,
-                    src: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=70&w=150&auto=format&fit=crop",
+                    src: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=70&w=150&auto=format&fit=crop'
                   },
                   {
-                    id: "contact",
+                    id: 'contact',
                     row: 2,
                     col: 3,
-                    label: "Contact",
-                    variant: "info",
+                    label: 'Contact',
+                    variant: 'info',
                     icon: (
                       <svg
                         width="20"
@@ -182,8 +179,8 @@ export function renderOverlaysPage(
                         <line x1="22" y1="2" x2="11" y2="13" />
                         <polygon points="22 2 15 22 11 13 2 9 22 2" />
                       </svg>
-                    ),
-                  },
+                    )
+                  }
                 ]}
               />
             </div>
@@ -227,9 +224,7 @@ export function renderOverlaysPage(
                       src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=70&w=120&auto=format&fit=crop"
                       status="away"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">
-                      Honeycomb
-                    </Text>
+                    <Text class="text-[10px] font-mono opacity-50">Honeycomb</Text>
                   </div>
                   <div class="flex flex-col items-center gap-3">
                     <Avatar
@@ -250,16 +245,8 @@ export function renderOverlaysPage(
                     <Text class="text-[10px] font-mono opacity-50">Square</Text>
                   </div>
                   <div class="flex flex-col items-center gap-3">
-                    <Avatar
-                      shape="hex"
-                      size="lg"
-                      fallback="SYS"
-                      status="online"
-                      glow
-                    />
-                    <Text class="text-[10px] font-mono opacity-50">
-                      Fallback
-                    </Text>
+                    <Avatar shape="hex" size="lg" fallback="SYS" status="online" glow />
+                    <Text class="text-[10px] font-mono opacity-50">Fallback</Text>
                   </div>
                 </div>
               </div>
@@ -354,30 +341,30 @@ export function renderOverlaysPage(
             <HoneycombCarousel
               items={[
                 {
-                  id: "alpha",
-                  src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=70&w=400&auto=format&fit=crop",
-                  alt: "Earth Orbit",
+                  id: 'alpha',
+                  src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=70&w=400&auto=format&fit=crop',
+                  alt: 'Earth Orbit'
                 },
                 {
-                  id: "beta",
-                  src: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=70&w=400&auto=format&fit=crop",
-                  alt: "Nebula",
+                  id: 'beta',
+                  src: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=70&w=400&auto=format&fit=crop',
+                  alt: 'Nebula'
                 },
                 {
-                  id: "gamma",
-                  src: "https://images.unsplash.com/photo-1614729939124-03290b56c9ce?q=70&w=400&auto=format&fit=crop",
-                  alt: "Deep Space",
+                  id: 'gamma',
+                  src: 'https://images.unsplash.com/photo-1614729939124-03290b56c9ce?q=70&w=400&auto=format&fit=crop',
+                  alt: 'Deep Space'
                 },
                 {
-                  id: "delta",
-                  src: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=70&w=400&auto=format&fit=crop",
-                  alt: "Satellite",
+                  id: 'delta',
+                  src: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=70&w=400&auto=format&fit=crop',
+                  alt: 'Satellite'
                 },
                 {
-                  id: "epsilon",
-                  src: "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=70&w=400&auto=format&fit=crop",
-                  alt: "Launch",
-                },
+                  id: 'epsilon',
+                  src: 'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=70&w=400&auto=format&fit=crop',
+                  alt: 'Launch'
+                }
               ]}
             />
           </Panel>
@@ -469,9 +456,7 @@ export function renderOverlaysPage(
           <Panel title="Hover Information">
             <div class="flex flex-wrap gap-8 items-center h-32">
               <Tooltip content="System telemetry stream link">
-                <Button class="bg-transparent border border-ruriPrimary/30">
-                  Hover Me (Top)
-                </Button>
+                <Button class="bg-transparent border border-ruriPrimary/30">Hover Me (Top)</Button>
               </Tooltip>
 
               <Tooltip content="Engage primary thrusters" position="bottom">
@@ -505,12 +490,8 @@ export function renderOverlaysPage(
                 onCancelText="Dismiss"
               >
                 <div class="space-y-4">
-                  <Text>
-                    Primary node is currently operating at nominal parameters.
-                  </Text>
-                  <Text class="font-mono text-xs opacity-70">
-                    Uptime: 45 days, 12 hours.
-                  </Text>
+                  <Text>Primary node is currently operating at nominal parameters.</Text>
+                  <Text class="font-mono text-xs opacity-70">Uptime: 45 days, 12 hours.</Text>
                 </div>
               </Dialog>
               <Button data-ruri-dialog-trigger="dlg-info" variant="info">
@@ -521,8 +502,8 @@ export function renderOverlaysPage(
               <Dialog id="dlg-warn" title="CRITICAL ALERT">
                 <div class="space-y-4">
                   <Text class="text-rose-400 font-mono text-xs">
-                    Warning: Proceeding will purge all active memory caches.
-                    This action cannot be reversed.
+                    Warning: Proceeding will purge all active memory caches. This action cannot be
+                    reversed.
                   </Text>
                   <div class="flex justify-end gap-3 mt-6 pt-3 border-t border-ruriPrimary/15">
                     <Button data-ruri-dialog-close="cancel" variant="neutral">
@@ -542,5 +523,5 @@ export function renderOverlaysPage(
         </section>
       </div>
     </Layout>
-  );
+  )
 }

@@ -1,7 +1,7 @@
-import { Layout } from "../Layout";
-import { Text, Bento, BentoItem, Chart, MetricCard } from "../../index";
+import { Layout } from '../Layout'
+import { Text, Bento, BentoItem, Chart, MetricCard } from '../../index'
 
-export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
+export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
   return (
     <Layout
       isNavOpen={isNavOpen}
@@ -22,20 +22,19 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
           <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <BentoItem title="Processor Core Load (Synced Group A)">
               <Text class="text-xs opacity-70 mb-2">
-                Hover to track closest X-axis point. Synchronized with Memory
-                Array.
+                Hover to track closest X-axis point. Synchronized with Memory Array.
               </Text>
               <div class="mt-4">
                 <Chart
                   data={[
                     [12, 18, 35, 42, 28, 55, 62, 48, 70, 65, 82, 90],
-                    [25, 30, 45, 38, 50, 42, 58, 64, 52, 75, 70, 85],
+                    [25, 30, 45, 38, 50, 42, 58, 64, 52, 75, 70, 85]
                   ]}
                   type="line"
                   height={180}
                   syncGroup="telemetry-sync"
-                  seriesLabels={["CPU Core 0", "GPU Engine"]}
-                  colors={["rgb(0, 195, 255)", "rgb(168, 85, 247)"]}
+                  seriesLabels={['CPU Core 0', 'GPU Engine']}
+                  colors={['rgb(0, 195, 255)', 'rgb(168, 85, 247)']}
                   fillOpacities={[0.2, 0.1]}
                   showAxes={true}
                   showGrid={true}
@@ -45,26 +44,19 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
 
             <BentoItem title="Memory & Network Throughput (Synced Group A)">
               <Text class="text-xs opacity-70 mb-2">
-                Locks to exact same X-point simultaneously with vertical
-                crosshair.
+                Locks to exact same X-point simultaneously with vertical crosshair.
               </Text>
               <div class="mt-4">
                 <Chart
                   data={[
-                    [
-                      4.2, 4.8, 5.5, 6.1, 5.8, 7.2, 7.8, 8.4, 9.1, 8.9, 9.8,
-                      11.2,
-                    ],
-                    [
-                      120, 210, 180, 340, 290, 450, 410, 520, 480, 610, 590,
-                      720,
-                    ],
+                    [4.2, 4.8, 5.5, 6.1, 5.8, 7.2, 7.8, 8.4, 9.1, 8.9, 9.8, 11.2],
+                    [120, 210, 180, 340, 290, 450, 410, 520, 480, 610, 590, 720]
                   ]}
                   type="line"
                   height={180}
                   syncGroup="telemetry-sync"
-                  seriesLabels={["VRAM (GB)", "Net (Mbps)"]}
-                  colors={["rgb(16, 185, 129)", "rgb(245, 158, 11)"]}
+                  seriesLabels={['VRAM (GB)', 'Net (Mbps)']}
+                  colors={['rgb(16, 185, 129)', 'rgb(245, 158, 11)']}
                   fillOpacities={[0.25, 0.15]}
                   dualAxis={true}
                   showAxes={true}
@@ -90,7 +82,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                   data={[10, 15, 13, 20, 18, 25, 22, 30]}
                   type="line"
                   height={150}
-                  seriesLabels={["Primary Stream"]}
+                  seriesLabels={['Primary Stream']}
                 />
               </div>
             </BentoItem>
@@ -100,8 +92,8 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                   data={[30, 22, 25, 18, 20, 13, 15, 10]}
                   type="line"
                   height={150}
-                  colors={["rgb(244, 63, 94)"]} // Rose color
-                  seriesLabels={["Thermal Variance"]}
+                  colors={['rgb(244, 63, 94)']} // Rose color
+                  seriesLabels={['Thermal Variance']}
                 />
               </div>
             </BentoItem>
@@ -111,15 +103,11 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                   data={[
                     [5, 10, 15, 20, 25, 30, 35, 40],
                     [40, 35, 30, 25, 20, 15, 10, 5],
-                    [20, 25, 20, 30, 15, 35, 10, 40],
+                    [20, 25, 20, 30, 15, 35, 10, 40]
                   ]}
                   type="line"
                   height={200}
-                  seriesLabels={[
-                    "Alpha Cluster",
-                    "Beta Cluster",
-                    "Gamma Cluster",
-                  ]}
+                  seriesLabels={['Alpha Cluster', 'Beta Cluster', 'Gamma Cluster']}
                   fillOpacities={[0, 0, 0]} // Transparent fill to show only lines
                 />
               </div>
@@ -129,9 +117,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                 Verifying µPlot's performance capabilities with a large dataset.
               </Text>
               <div class="mt-4" id="stress-test-container">
-                <Text class="text-xs opacity-50 italic">
-                  Generating 10k points on mount...
-                </Text>
+                <Text class="text-xs opacity-50 italic">Generating 10k points on mount...</Text>
                 <script
                   dangerouslySetInnerHTML={{
                     __html: `
@@ -177,7 +163,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
 
                     }, 100);
                   })();
-                `,
+                `
                   }}
                 />
               </div>
@@ -199,22 +185,18 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                 <Chart
                   data={[
                     [10, 30, 20, 50, 40, 70],
-                    [5, 15, 10, 25, 20, 35],
+                    [5, 15, 10, 25, 20, 35]
                   ]}
                   type="line"
                   height={150}
-                  colors={["rgb(16, 185, 129)", "rgb(0, 195, 255)"]} // Emerald, Cyan
+                  colors={['rgb(16, 185, 129)', 'rgb(0, 195, 255)']} // Emerald, Cyan
                   fillOpacities={[0.5, 0.2]}
                 />
               </div>
             </BentoItem>
             <BentoItem title="Standard Bar Chart">
               <div class="mt-4">
-                <Chart
-                  data={[45, 25, 60, 35, 80, 50]}
-                  type="bar"
-                  height={150}
-                />
+                <Chart data={[45, 25, 60, 35, 80, 50]} type="bar" height={150} />
               </div>
             </BentoItem>
             <BentoItem title="Multi-Series Bar Chart" class="md:col-span-2">
@@ -222,11 +204,11 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                 <Chart
                   data={[
                     [20, 40, 30, 60, 50],
-                    [30, 20, 50, 40, 70],
+                    [30, 20, 50, 40, 70]
                   ]}
                   type="bar"
                   height={200}
-                  colors={["rgb(245, 158, 11)", "rgb(0, 195, 255)"]} // Amber, Cyan
+                  colors={['rgb(245, 158, 11)', 'rgb(0, 195, 255)']} // Amber, Cyan
                   fillOpacities={[0.6, 0.6]}
                 />
               </div>
@@ -271,7 +253,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                   data={[Array(50).fill(0)]}
                   type="line"
                   height={200}
-                  colors={["rgb(16, 185, 129)"]}
+                  colors={['rgb(16, 185, 129)']}
                   fillOpacities={[0.1]}
                 />
                 <script
@@ -297,7 +279,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
                       } catch (_) {}
                     }, 500);
                   })();
-                `,
+                `
                   }}
                 />
               </div>
@@ -306,5 +288,5 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = "") {
         </section>
       </div>
     </Layout>
-  );
+  )
 }

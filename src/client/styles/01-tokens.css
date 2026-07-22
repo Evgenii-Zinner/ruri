@@ -41,8 +41,8 @@
   /* Darker variant for shadows */
 
   /* Shadow variables */
-  --ruri-shadow-glow: 0 2px 8px rgba(var(--ruri-primary-rgb), 0.08);
-  --ruri-shadow-glow-hover: 0 6px 20px rgba(var(--ruri-primary-rgb), 0.35);
+  --ruri-shadow-glow: 0 2px 6px rgba(var(--ruri-primary-rgb), 0.05);
+  --ruri-shadow-glow-hover: 0 4px 12px rgba(var(--ruri-primary-rgb), 0.15);
   --ruri-panel-bg-color: rgba(2, 6, 12, 0.75);
   --ruri-panel-border-color: rgba(var(--ruri-primary-rgb), 0.2);
   --ruri-panel-shadow-inset: inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.03);
@@ -54,12 +54,12 @@
   --ruri-btn-corner-color: rgba(var(--ruri-primary-rgb), 0.55);
   --ruri-btn-hover-border: rgba(var(--ruri-primary-rgb), 0.75);
   --ruri-btn-hover-bg: rgba(var(--ruri-primary-rgb), 0.06);
-  --ruri-btn-hover-shadow: 0 0 6px rgba(var(--ruri-primary-rgb), 0.2), 0 0 20px rgba(var(--ruri-primary-rgb), 0.08), inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.04);
+  --ruri-btn-hover-shadow: 0 0 4px rgba(var(--ruri-primary-rgb), 0.15);
   --ruri-btn-corner-hover: rgb(var(--ruri-primary-rgb));
-  --ruri-glow-text-shadow: 0 0 8px currentColor;
+  --ruri-glow-text-shadow: 0 0 3px currentColor;
   --ruri-glow-text-color: rgb(var(--ruri-primary-rgb));
-  --ruri-hud-shadow: drop-shadow(0 0 3px rgba(var(--ruri-primary-rgb), 0.3));
-  --ruri-hud-shadow-hover: drop-shadow(0 0 8px currentColor);
+  --ruri-hud-shadow: drop-shadow(0 0 2px rgba(var(--ruri-primary-rgb), 0.2));
+  --ruri-hud-shadow-hover: drop-shadow(0 0 3px currentColor);
   --ruri-nav-bg: rgba(2, 6, 12, 0.85);
   --ruri-nav-border: rgba(var(--ruri-primary-rgb), 0.2);
   --ruri-frame-bg-color: rgba(2, 6, 12, 0.7);
@@ -67,8 +67,9 @@
   --ruri-frame-color: inherit;
   --ruri-frame-bg-hover: rgba(2, 6, 12, 0.85);
   --ruri-frame-shadow-hover: inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.08);
-  --ruri-tab-active-shadow: 0 0 6px rgba(var(--ruri-primary-rgb), 0.4);
+  --ruri-tab-active-shadow: 0 0 3px rgba(var(--ruri-primary-rgb), 0.25);
   --ruri-tab-inactive-color: rgba(var(--ruri-primary-rgb), 0.4);
+
   --ruri-slider-thumb-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='4,1 12,1 15,8 12,15 4,15 1,8' fill='rgba(0,195,255,0.12)' stroke='rgb(0,195,255)' stroke-width='1.5'/%3E%3C/svg%3E");
 
   /* Mathematically perfect zero-overlap small flat-topped hex grid (31.2px x 18px tile) */
@@ -76,7 +77,7 @@
 }
 
 /* Light Mode Overrides */
-[data-theme="light"] {
+[data-theme='light'] {
   --ruri-void-bg: var(--ruri-light-bg);
   --ruri-primary-rgb: var(--ruri-light-primary-rgb);
   --ruri-text-color: #0f172a;
@@ -100,7 +101,9 @@
   --ruri-btn-corner-color: rgba(var(--ruri-light-primary-rgb), 0.45);
   --ruri-btn-hover-border: rgba(var(--ruri-light-primary-rgb), 0.7);
   --ruri-btn-hover-bg: rgba(var(--ruri-light-primary-rgb), 0.05);
-  --ruri-btn-hover-shadow: 0 1px 4px rgba(var(--ruri-light-primary-rgb), 0.12), inset 0 0 10px rgba(var(--ruri-light-primary-rgb), 0.03);
+  --ruri-btn-hover-shadow:
+    0 1px 4px rgba(var(--ruri-light-primary-rgb), 0.12),
+    inset 0 0 10px rgba(var(--ruri-light-primary-rgb), 0.03);
   --ruri-btn-corner-hover: rgb(var(--ruri-light-primary-rgb));
   --ruri-glow-text-shadow: none;
   --ruri-glow-text-color: rgb(var(--ruri-light-primary-rgb));

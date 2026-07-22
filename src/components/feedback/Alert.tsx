@@ -1,25 +1,25 @@
-import type { Child, JSX } from "hono/jsx";
-import { getVariantClasses, type ThemeVariant } from "../core/theme";
+import type { Child, JSX } from 'hono/jsx'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
 
 export interface AlertProps extends JSX.HTMLAttributes {
-  title?: string;
-  children?: Child;
-  variant?: ThemeVariant | "default" | "danger" | "warning" | "info";
-  class?: string;
+  title?: string
+  children?: Child
+  variant?: ThemeVariant | 'default' | 'danger' | 'warning' | 'info'
+  class?: string
 }
 
 export function Alert({
   title,
   children,
-  variant = "default",
-  class: className = "",
+  variant = 'default',
+  class: className = '',
   ...props
 }: AlertProps) {
-  const vStyles = getVariantClasses(variant);
-  const colorHex = vStyles.hex;
+  const vStyles = getVariantClasses(variant)
+  const colorHex = vStyles.hex
 
   // Create SVG data URI for stripes based on color
-  const stripeBg = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='${encodeURIComponent(vStyles.stripeColor)}' stroke-width='10'/%3E%3C/svg%3E")`;
+  const stripeBg = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='${encodeURIComponent(vStyles.stripeColor)}' stroke-width='10'/%3E%3C/svg%3E")`
 
   return (
     <div
@@ -39,7 +39,7 @@ export function Alert({
             class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest font-bold"
             style={{
               color: colorHex,
-              textShadow: "var(--ruri-glow-text-shadow)",
+              textShadow: 'var(--ruri-glow-text-shadow)'
             }}
           >
             {/* Flat-Top Hexagon Icon */}
@@ -58,10 +58,8 @@ export function Alert({
             <span>{title}</span>
           </div>
         )}
-        <div class="font-sans text-sm text-ruriOnSurface leading-relaxed">
-          {children}
-        </div>
+        <div class="font-sans text-sm text-ruriOnSurface leading-relaxed">{children}</div>
       </div>
     </div>
-  );
+  )
 }

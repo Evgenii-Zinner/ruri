@@ -4,7 +4,9 @@ body {
   background-color: var(--ruri-void-bg);
   color: var(--ruri-text-color);
   font-family: 'Inter', sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
   position: relative;
   overflow-x: hidden;
 }
@@ -52,7 +54,11 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 50% 30%, rgba(var(--ruri-primary-rgb), 0.08) 0%, transparent 70%);
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(var(--ruri-primary-rgb), 0.08) 0%,
+    transparent 70%
+  );
   pointer-events: none;
   z-index: -2;
 }
@@ -124,7 +130,9 @@ code,
   background: var(--ruri-panel-bg-color);
   border: 1px solid var(--ruri-panel-border-color);
   box-shadow: var(--ruri-panel-shadow-inset);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
 /* ---- Panel Corner Accents ---- */
@@ -192,11 +200,13 @@ code,
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(to bottom,
-      var(--ruri-crt-color-1) 0px,
-      var(--ruri-crt-color-1) 1px,
-      transparent 1px,
-      transparent 4px);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--ruri-crt-color-1) 0px,
+    var(--ruri-crt-color-1) 1px,
+    transparent 1px,
+    transparent 4px
+  );
   background-size: 100% 4px;
   pointer-events: none;
   z-index: 1;
@@ -224,7 +234,7 @@ code,
   overflow: hidden;
 }
 
-.ruri-panel-bg>* {
+.ruri-panel-bg > * {
   position: relative;
   z-index: 2;
 }
@@ -297,25 +307,25 @@ code,
   z-index: -1;
 }
 
-.ruri-tooltip-content[data-pos="top"] .ruri-tooltip-arrow {
+.ruri-tooltip-content[data-pos='top'] .ruri-tooltip-arrow {
   bottom: -4px;
   left: 50%;
   transform: translateX(-50%);
 }
 
-.ruri-tooltip-content[data-pos="bottom"] .ruri-tooltip-arrow {
+.ruri-tooltip-content[data-pos='bottom'] .ruri-tooltip-arrow {
   top: -4px;
   left: 50%;
   transform: translateX(-50%) rotate(180deg);
 }
 
-.ruri-tooltip-content[data-pos="left"] .ruri-tooltip-arrow {
+.ruri-tooltip-content[data-pos='left'] .ruri-tooltip-arrow {
   right: -4px;
   top: 50%;
   transform: translateY(-50%) rotate(-90deg);
 }
 
-.ruri-tooltip-content[data-pos="right"] .ruri-tooltip-arrow {
+.ruri-tooltip-content[data-pos='right'] .ruri-tooltip-arrow {
   left: -4px;
   top: 50%;
   transform: translateY(-50%) rotate(90deg);

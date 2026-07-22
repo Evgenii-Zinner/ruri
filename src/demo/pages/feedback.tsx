@@ -1,10 +1,7 @@
-import { Layout } from "../Layout";
-import { Text, Alert, Badge, Progress, Panel } from "../../index";
+import { Layout } from '../Layout'
+import { Text, Alert, Badge, Progress, Panel } from '../../index'
 
-export function renderFeedbackPage(
-  isNavOpen: boolean,
-  currentPath: string = "",
-) {
+export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '') {
   return (
     <Layout
       isNavOpen={isNavOpen}
@@ -26,12 +23,10 @@ export function renderFeedbackPage(
               Telemetry link established successfully on port 8080.
             </Alert>
             <Alert variant="success" title="Success">
-              System calibration complete. All nodes operating at 100%
-              efficiency.
+              System calibration complete. All nodes operating at 100% efficiency.
             </Alert>
             <Alert variant="warning" title="Warning">
-              Thermal threshold approaching limits. Recommend initiating cooling
-              sequence.
+              Thermal threshold approaching limits. Recommend initiating cooling sequence.
             </Alert>
             <Alert variant="danger" title="Critical Error">
               Main engine failure detected. Immediate shutdown required.
@@ -49,9 +44,7 @@ export function renderFeedbackPage(
           <Panel title="System Status Tags">
             <div class="space-y-6">
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">
-                  Normal State
-                </Text>
+                <Text class="text-xs opacity-60 mb-3 font-mono">Normal State</Text>
                 <div class="flex flex-wrap gap-4">
                   <Badge variant="default">Default</Badge>
                   <Badge variant="neutral">Neutral</Badge>
@@ -61,9 +54,7 @@ export function renderFeedbackPage(
                 </div>
               </div>
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">
-                  Glowing State
-                </Text>
+                <Text class="text-xs opacity-60 mb-3 font-mono">Glowing State</Text>
                 <div class="flex flex-wrap gap-4">
                   <Badge variant="default" glow>
                     Default
@@ -83,9 +74,7 @@ export function renderFeedbackPage(
                 </div>
               </div>
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">
-                  Blinking / Alerting State
-                </Text>
+                <Text class="text-xs opacity-60 mb-3 font-mono">Blinking / Alerting State</Text>
                 <div class="flex flex-wrap gap-4">
                   <Badge variant="default" blink>
                     Default
@@ -143,5 +132,5 @@ export function renderFeedbackPage(
         </section>
       </div>
     </Layout>
-  );
+  )
 }

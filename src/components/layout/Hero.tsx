@@ -1,20 +1,14 @@
-import type { Child } from "hono/jsx";
+import type { Child } from 'hono/jsx'
 
 export interface HeroProps {
-  title?: Child;
-  description?: Child;
-  children?: Child;
-  class?: string;
-  [key: string]: any;
+  title?: Child
+  description?: Child
+  children?: Child
+  class?: string
+  [key: string]: any
 }
 
-export function Hero({
-  title,
-  description,
-  children,
-  class: className = "",
-  ...props
-}: HeroProps) {
+export function Hero({ title, description, children, class: className = '', ...props }: HeroProps) {
   return (
     <section class={`ruri-hero ${className}`.trim()} {...props}>
       <div class="z-1 space-y-6 max-w-4xl px-6 text-center">
@@ -28,10 +22,8 @@ export function Hero({
             {description}
           </p>
         )}
-        {children && (
-          <div class="pt-2 flex gap-4 justify-center">{children}</div>
-        )}
+        {children && <div class="pt-2 flex gap-4 justify-center">{children}</div>}
       </div>
     </section>
-  );
+  )
 }

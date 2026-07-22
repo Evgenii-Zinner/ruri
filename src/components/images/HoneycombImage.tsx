@@ -1,23 +1,23 @@
-import type { JSX } from "hono/jsx";
-import { Corners } from "../core/Corners";
-import { getVariantClasses, type ThemeVariant } from "../core/theme";
-import { STANDARD_HEX_CLIP } from "../core/constants";
+import type { JSX } from 'hono/jsx'
+import { Corners } from '../core/Corners'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
+import { STANDARD_HEX_CLIP } from '../core/constants'
 
 /**
  * Props for the HoneycombImage tactical image container.
  */
 export interface HoneycombImageProps extends JSX.HTMLAttributes {
-  src: string;
-  alt?: string;
-  variant?: ThemeVariant;
-  headerText?: string;
-  columns?: number;
-  rows?: number;
+  src: string
+  alt?: string
+  variant?: ThemeVariant
+  headerText?: string
+  columns?: number
+  rows?: number
   /** Gap displacement in pixels when resting (default: 8px) */
-  gap?: number;
+  gap?: number
   /** Base width of each hex tile in pixels (default: 76px) */
-  hexSize?: number;
-  class?: string;
+  hexSize?: number
+  class?: string
 }
 
 /**
@@ -25,61 +25,61 @@ export interface HoneycombImageProps extends JSX.HTMLAttributes {
  */
 export function HoneycombImage({
   src,
-  alt = "",
-  variant = "default",
+  alt = '',
+  variant = 'default',
   headerText,
   columns = 5,
   rows = 3,
   gap = 8,
   hexSize = 76,
-  class: className = "",
+  class: className = '',
   ...props
 }: HoneycombImageProps) {
-  const vStyles = getVariantClasses(variant);
-  const colorHex = vStyles.hex;
+  const vStyles = getVariantClasses(variant)
+  const colorHex = vStyles.hex
 
-  const hexClip = STANDARD_HEX_CLIP;
+  const hexClip = STANDARD_HEX_CLIP
 
   // Standard flat-top hex ratio: width/height = 32/28
-  const tileWidth = hexSize;
-  const tileHeight = hexSize * (28 / 32);
+  const tileWidth = hexSize
+  const tileHeight = hexSize * (28 / 32)
 
   // Base stride is strictly 0 gap so hexes lock together seamlessly on hover
-  const colStride = tileWidth * 0.75;
-  const rowStride = tileHeight;
+  const colStride = tileWidth * 0.75
+  const rowStride = tileHeight
 
-  const totalWidth = (columns - 1) * colStride + tileWidth;
-  const totalHeight = (rows - 1) * rowStride + tileHeight + rowStride * 0.5;
+  const totalWidth = (columns - 1) * colStride + tileWidth
+  const totalHeight = (rows - 1) * rowStride + tileHeight + rowStride * 0.5
 
-  const centerCol = (columns - 1) / 2;
-  const centerRow = (rows - 1) / 2;
+  const centerCol = (columns - 1) / 2
+  const centerRow = (rows - 1) / 2
 
   const tiles: Array<{
-    id: string;
-    row: number;
-    col: number;
-    leftPx: number;
-    topPx: number;
-    dx: number;
-    dy: number;
-    delay: number;
-  }> = [];
+    id: string
+    row: number
+    col: number
+    leftPx: number
+    topPx: number
+    dx: number
+    dy: number
+    delay: number
+  }> = []
 
   for (let c = 0; c < columns; c++) {
-    const isOddCol = c % 2 === 1;
-    const colOffset = c * colStride;
-    const vertOffset = isOddCol ? rowStride * 0.5 : 0;
+    const isOddCol = c % 2 === 1
+    const colOffset = c * colStride
+    const vertOffset = isOddCol ? rowStride * 0.5 : 0
 
-    const dirX = c - centerCol;
+    const dirX = c - centerCol
 
     for (let r = 0; r < rows; r++) {
-      const topPos = r * rowStride + vertOffset;
-      const rowDirY = r - centerRow + (isOddCol ? 0.25 : 0);
+      const topPos = r * rowStride + vertOffset
+      const rowDirY = r - centerRow + (isOddCol ? 0.25 : 0)
 
       // Displacement offsets added only during resting state
-      const dx = Math.round(dirX * gap);
-      const dy = Math.round(rowDirY * gap);
-      const delay = (c + r) * 30;
+      const dx = Math.round(dirX * gap)
+      const dy = Math.round(rowDirY * gap)
+      const delay = (c + r) * 30
 
       tiles.push({
         id: `hex-shard-${c}-${r}`,
@@ -89,8 +89,8 @@ export function HoneycombImage({
         topPx: topPos,
         dx,
         dy,
-        delay,
-      });
+        delay
+      })
     }
   }
 
@@ -117,9 +117,7 @@ export function HoneycombImage({
               </svg>
               <span>{headerText}</span>
             </div>
-            <span class="text-[10px] opacity-70 font-mono">
-              [ HOVER TO ASSEMBLE HEXES ]
-            </span>
+            <span class="text-[10px] opacity-70 font-mono">[ HOVER TO ASSEMBLE HEXES ]</span>
           </div>
         )}
 
@@ -129,7 +127,7 @@ export function HoneycombImage({
             class="relative transition-all duration-300"
             style={{
               width: `${totalWidth}px`,
-              height: `${totalHeight}px`,
+              height: `${totalHeight}px`
             }}
           >
             {tiles.map((tile) => (
@@ -142,7 +140,7 @@ export function HoneycombImage({
                   width: `${tileWidth}px`,
                   height: `${tileHeight}px`,
                   transform: `translate(${tile.dx}px, ${tile.dy}px) scale(0.96)`,
-                  transitionDelay: `${tile.delay}ms`,
+                  transitionDelay: `${tile.delay}ms`
                 }}
               >
                 {/* Outer Hexagon Seam Frame (Border dissolves to 0 on hover so hexes fuse seamlessly) */}
@@ -151,7 +149,7 @@ export function HoneycombImage({
                   style={{
                     clipPath: hexClip,
                     backgroundColor: colorHex,
-                    color: colorHex,
+                    color: colorHex
                   }}
                 >
                   {/* Inner Interlocking Image Tile (Un-squished photo) */}
@@ -161,7 +159,7 @@ export function HoneycombImage({
                       clipPath: hexClip,
                       backgroundImage: `url(${src})`,
                       backgroundSize: `${totalWidth}px ${totalHeight}px`,
-                      backgroundPosition: `-${tile.leftPx}px -${tile.topPx}px`,
+                      backgroundPosition: `-${tile.leftPx}px -${tile.topPx}px`
                     }}
                   />
                 </div>
@@ -174,5 +172,5 @@ export function HoneycombImage({
         </div>
       </div>
     </div>
-  );
+  )
 }

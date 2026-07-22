@@ -1,10 +1,7 @@
-import { Layout } from "../Layout";
-import { Text, Hero, Panel, Spinner, Button } from "../../index";
+import { Layout } from '../Layout'
+import { Text, Hero, Panel, Spinner, Button } from '../../index'
 
-export function renderSpinnersPage(
-  isNavOpen: boolean,
-  currentPath: string = "",
-) {
+export function renderSpinnersPage(isNavOpen: boolean, currentPath: string = '') {
   return (
     <Layout
       isNavOpen={isNavOpen}
@@ -73,9 +70,7 @@ export function renderSpinnersPage(
 
               <div class="flex flex-col items-center gap-3">
                 <Spinner size="xl" />
-                <Text class="text-xs font-mono opacity-60">
-                  Extra Large (96px)
-                </Text>
+                <Text class="text-xs font-mono opacity-60">Extra Large (96px)</Text>
               </div>
             </div>
           </Panel>
@@ -84,11 +79,7 @@ export function renderSpinnersPage(
           <Panel title="Labeled System Process Feedback">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div class="p-6 border border-ruriPrimary/20 bg-ruriPrimary/5 rounded flex items-center justify-center">
-                <Spinner
-                  variant="default"
-                  size="md"
-                  label="SYS.SYNC // 98.4%"
-                />
+                <Spinner variant="default" size="md" label="SYS.SYNC // 98.4%" />
               </div>
 
               <div class="p-6 border border-emerald-500/20 bg-emerald-500/5 rounded flex items-center justify-center text-emerald-400">
@@ -119,20 +110,12 @@ export function renderSpinnersPage(
                 <span>SYNCHRONIZING...</span>
               </Button>
 
-              <Button
-                shape="cyber"
-                variant="success"
-                class="flex items-center gap-3"
-              >
+              <Button shape="cyber" variant="success" class="flex items-center gap-3">
                 <Spinner size="sm" variant="hex" class="text-emerald-400" />
                 <span>UPLOADING PAYLOAD</span>
               </Button>
 
-              <Button
-                shape="stripes"
-                variant="danger"
-                class="flex items-center gap-3"
-              >
+              <Button shape="stripes" variant="danger" class="flex items-center gap-3">
                 <Spinner size="sm" variant="pulse" class="text-rose-400" />
                 <span>PURGING CACHE</span>
               </Button>
@@ -141,5 +124,5 @@ export function renderSpinnersPage(
         </div>
       </div>
     </Layout>
-  );
+  )
 }

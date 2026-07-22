@@ -1,10 +1,7 @@
-import { Layout } from "../Layout";
-import { Text, Button, CTA, Badge, Frame } from "../../index";
+import { Layout } from '../Layout'
+import { Text, Button, CTA, Badge, Frame } from '../../index'
 
-export function renderButtonsPage(
-  isNavOpen: boolean,
-  currentPath: string = "",
-) {
+export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') {
   return (
     <Layout
       isNavOpen={isNavOpen}
@@ -20,8 +17,7 @@ export function renderButtonsPage(
             as="h2"
             class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
           >
-            1. Signature Cyberpunk HUD Shapes (2-Layer Clip-Path Outline &
-            Glowing Shadows)
+            1. Signature Cyberpunk HUD Shapes (2-Layer Clip-Path Outline & Glowing Shadows)
           </Text>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -213,21 +209,14 @@ export function renderButtonsPage(
               <div class="flex flex-col gap-2 font-mono text-[11px] opacity-80 py-1">
                 <div>SYS.MODE: RADAR_RUN</div>
                 <div>VECTOR.LOCK: 142.18 / 0.942</div>
-                <div class="text-emerald-500 font-semibold">
-                  [TARGET ENGAGED]
-                </div>
+                <div class="text-emerald-500 font-semibold">[TARGET ENGAGED]</div>
               </div>
             </Frame>
 
-            <Frame
-              variant="stripes"
-              title="System Telemetry"
-              class="h-[140px] text-ruriPrimary/85"
-            >
+            <Frame variant="stripes" title="System Telemetry" class="h-[140px] text-ruriPrimary/85">
               <span class="text-xs font-sans tracking-wide py-2 leading-relaxed">
-                Cyberpunk frame layout using the signature tech stripes and
-                chamfered edges. Fully fluid and styled for high-density HUD
-                sub-modules.
+                Cyberpunk frame layout using the signature tech stripes and chamfered edges. Fully
+                fluid and styled for high-density HUD sub-modules.
               </span>
             </Frame>
           </div>
@@ -248,5 +237,5 @@ export function renderButtonsPage(
         </section>
       </div>
     </Layout>
-  );
+  )
 }

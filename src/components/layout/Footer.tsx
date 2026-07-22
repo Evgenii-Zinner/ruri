@@ -1,16 +1,16 @@
-import type { Child } from "hono/jsx";
+import type { Child } from 'hono/jsx'
 
 export interface FooterProps {
-  children?: Child;
-  status?: string;
-  class?: string;
-  [key: string]: any;
+  children?: Child
+  status?: string
+  class?: string
+  [key: string]: any
 }
 
 export function Footer({
   children,
-  status = "SYS.OK",
-  class: className = "",
+  status = 'SYS.OK',
+  class: className = '',
   ...props
 }: FooterProps) {
   return (
@@ -21,9 +21,7 @@ export function Footer({
       <div class="flex items-center gap-4">
         {/* Animated grid indicator */}
         <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse"></div>
-        <span class="tracking-widest uppercase text-ruriPrimary font-bold">
-          {status}
-        </span>
+        <span class="tracking-widest uppercase text-ruriPrimary font-bold">{status}</span>
       </div>
 
       <div class="flex items-center gap-6">{children}</div>
@@ -32,5 +30,5 @@ export function Footer({
       <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-ruriPrimary/50 to-transparent"></div>
       <div class="absolute -top-1 left-4 w-12 h-[3px] bg-ruriPrimary/80 skew-x-[45deg]"></div>
     </footer>
-  );
+  )
 }

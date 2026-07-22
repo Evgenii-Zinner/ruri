@@ -1,28 +1,28 @@
-import type { Child, JSX } from "hono/jsx";
-import { HexMenu, type HexMenuItem } from "../actions/HexMenu";
-import { getVariantClasses, type ThemeVariant } from "../core/theme";
-import { Corners } from "../core/Corners";
+import type { Child, JSX } from 'hono/jsx'
+import { HexMenu, type HexMenuItem } from '../actions/HexMenu'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
+import { Corners } from '../core/Corners'
 
 export interface CarouselItem {
-  id: string;
-  row?: number;
-  col?: number;
-  title?: string;
-  code?: string;
-  src: string;
-  alt?: string;
-  description?: string;
-  variant?: ThemeVariant;
-  icon?: Child;
+  id: string
+  row?: number
+  col?: number
+  title?: string
+  code?: string
+  src: string
+  alt?: string
+  description?: string
+  variant?: ThemeVariant
+  icon?: Child
 }
 
 /**
  * Props for the HoneycombCarousel component.
  */
 export interface HoneycombCarouselProps extends JSX.HTMLAttributes {
-  items: CarouselItem[];
-  hexSize?: "sm" | "md" | "lg" | "xl" | "2xl";
-  class?: string;
+  items: CarouselItem[]
+  hexSize?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  class?: string
 }
 
 /**
@@ -30,24 +30,22 @@ export interface HoneycombCarouselProps extends JSX.HTMLAttributes {
  */
 export function HoneycombCarousel({
   items,
-  hexSize = "lg",
-  class: className = "",
+  hexSize = 'lg',
+  class: className = '',
   ...props
 }: HoneycombCarouselProps) {
-  if (!items || items.length === 0) return null;
+  if (!items || items.length === 0) return null
 
-  const columnsPerRow = 3;
+  const columnsPerRow = 3
 
   // Map carousel items into HexMenuItem coordinates and styles
   const menuItems: HexMenuItem[] = items.map((item, index) => {
-    const r =
-      item.row !== undefined ? item.row : Math.floor(index / columnsPerRow);
-    const c = item.col !== undefined ? item.col : (index % columnsPerRow) + 1;
+    const r = item.row !== undefined ? item.row : Math.floor(index / columnsPerRow)
+    const c = item.col !== undefined ? item.col : (index % columnsPerRow) + 1
     const code =
-      item.code ||
-      (item.title ? item.title.substring(0, 3).toUpperCase() : `0${index + 1}`);
-    const variant = item.variant || "default";
-    const vStyles = getVariantClasses(variant);
+      item.code || (item.title ? item.title.substring(0, 3).toUpperCase() : `0${index + 1}`)
+    const variant = item.variant || 'default'
+    const vStyles = getVariantClasses(variant)
 
     return {
       id: item.id,
@@ -58,9 +56,9 @@ export function HoneycombCarousel({
       src: item.src,
       icon: item.icon,
       variant,
-      color: vStyles.hex,
-    };
-  });
+      color: vStyles.hex
+    }
+  })
 
   return (
     <div
@@ -95,10 +93,10 @@ export function HoneycombCarousel({
                 pointer-events: auto !important;
                 transform: scale(1);
               }
-            `,
+            `
               )
-              .join("\n")}
-          `,
+              .join('\n')}
+          `
         }}
       />
 
@@ -112,8 +110,8 @@ export function HoneycombCarousel({
         <Corners variant="panel" />
 
         {items.map((item, index) => {
-          const variant = item.variant || "default";
-          const vStyles = getVariantClasses(variant);
+          const variant = item.variant || 'default'
+          const vStyles = getVariantClasses(variant)
 
           return (
             <div
@@ -122,7 +120,7 @@ export function HoneycombCarousel({
             >
               <img
                 src={item.src}
-                alt={item.alt || item.title || ""}
+                alt={item.alt || item.title || ''}
                 loading="lazy"
                 decoding="async"
                 class="w-full h-full object-cover"
@@ -138,18 +136,16 @@ export function HoneycombCarousel({
               >
                 <div class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-current animate-pulse" />
-                  <span class="font-bold uppercase tracking-wider">
-                    {item.title || item.id}
-                  </span>
+                  <span class="font-bold uppercase tracking-wider">{item.title || item.id}</span>
                 </div>
                 <span class="text-[10px] opacity-80">
                   {item.description || `STREAM // 0${index + 1}`}
                 </span>
               </div>
             </div>
-          );
+          )
         })}
       </div>
     </div>
-  );
+  )
 }

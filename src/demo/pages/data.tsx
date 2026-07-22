@@ -1,4 +1,4 @@
-import { Layout } from "../Layout";
+import { Layout } from '../Layout'
 import {
   Text,
   Table,
@@ -9,104 +9,104 @@ import {
   TableCell,
   Separator,
   Panel,
-  Badge,
-} from "../../index";
+  Badge
+} from '../../index'
 
-export function renderDataPage(isNavOpen: boolean, currentPath: string = "") {
-  const tableHeaders = ["Node ID", "Status", "Uptime", "Load", "Region"];
+export function renderDataPage(isNavOpen: boolean, currentPath: string = '') {
+  const tableHeaders = ['Node ID', 'Status', 'Uptime', 'Load', 'Region']
 
   const nodes = [
     {
-      id: "N-001",
-      status: "online",
+      id: 'N-001',
+      status: 'online',
       glow: true,
-      uptime: "45d 12h",
-      load: "14%",
-      region: "us-east-1",
-      loadColor: "text-emerald-400",
+      uptime: '45d 12h',
+      load: '14%',
+      region: 'us-east-1',
+      loadColor: 'text-emerald-400'
     },
     {
-      id: "N-002",
-      status: "online",
+      id: 'N-002',
+      status: 'online',
       glow: false,
-      uptime: "45d 12h",
-      load: "22%",
-      region: "us-west-2",
-      loadColor: "text-emerald-400",
+      uptime: '45d 12h',
+      load: '22%',
+      region: 'us-west-2',
+      loadColor: 'text-emerald-400'
     },
     {
-      id: "N-003",
-      status: "standby",
+      id: 'N-003',
+      status: 'standby',
       blink: true,
-      uptime: "2d 4h",
-      load: "2%",
-      region: "eu-central-1",
-      loadColor: "text-amber-400",
+      uptime: '2d 4h',
+      load: '2%',
+      region: 'eu-central-1',
+      loadColor: 'text-amber-400'
     },
     {
-      id: "N-004",
-      status: "offline",
+      id: 'N-004',
+      status: 'offline',
       blink: true,
-      uptime: "0d 0h",
-      load: "0%",
-      region: "ap-northeast-1",
-      loadColor: "text-rose-400",
+      uptime: '0d 0h',
+      load: '0%',
+      region: 'ap-northeast-1',
+      loadColor: 'text-rose-400'
     },
     {
-      id: "N-005",
-      status: "online",
+      id: 'N-005',
+      status: 'online',
       glow: false,
-      uptime: "12d 8h",
-      load: "88%",
-      region: "sa-east-1",
-      loadColor: "text-rose-400",
+      uptime: '12d 8h',
+      load: '88%',
+      region: 'sa-east-1',
+      loadColor: 'text-rose-400'
     },
     {
-      id: "N-006",
-      status: "online",
+      id: 'N-006',
+      status: 'online',
       glow: false,
-      uptime: "90d 1h",
-      load: "41%",
-      region: "us-east-2",
-      loadColor: "text-emerald-400",
+      uptime: '90d 1h',
+      load: '41%',
+      region: 'us-east-2',
+      loadColor: 'text-emerald-400'
     },
     {
-      id: "N-007",
-      status: "online",
+      id: 'N-007',
+      status: 'online',
       glow: true,
-      uptime: "15d 6h",
-      load: "63%",
-      region: "eu-west-1",
-      loadColor: "text-amber-400",
+      uptime: '15d 6h',
+      load: '63%',
+      region: 'eu-west-1',
+      loadColor: 'text-amber-400'
     },
     {
-      id: "N-008",
-      status: "standby",
+      id: 'N-008',
+      status: 'standby',
       blink: false,
-      uptime: "4d 18h",
-      load: "5%",
-      region: "ap-southeast-1",
-      loadColor: "text-emerald-400",
+      uptime: '4d 18h',
+      load: '5%',
+      region: 'ap-southeast-1',
+      loadColor: 'text-emerald-400'
     },
     {
-      id: "N-009",
-      status: "offline",
+      id: 'N-009',
+      status: 'offline',
       blink: true,
-      uptime: "0d 0h",
-      load: "0%",
-      region: "me-south-1",
-      loadColor: "text-rose-400",
+      uptime: '0d 0h',
+      load: '0%',
+      region: 'me-south-1',
+      loadColor: 'text-rose-400'
     },
     {
-      id: "N-010",
-      status: "online",
+      id: 'N-010',
+      status: 'online',
       glow: false,
-      uptime: "33d 19h",
-      load: "30%",
-      region: "af-south-1",
-      loadColor: "text-emerald-400",
-    },
-  ];
+      uptime: '33d 19h',
+      load: '30%',
+      region: 'af-south-1',
+      loadColor: 'text-emerald-400'
+    }
+  ]
 
   return (
     <Layout
@@ -136,21 +136,19 @@ export function renderDataPage(isNavOpen: boolean, currentPath: string = "") {
               <TableBody>
                 {nodes.map((node) => (
                   <TableRow key={node.id}>
-                    <TableCell class="font-bold text-ruriPrimary">
-                      {node.id}
-                    </TableCell>
+                    <TableCell class="font-bold text-ruriPrimary">{node.id}</TableCell>
                     <TableCell>
-                      {node.status === "online" && (
+                      {node.status === 'online' && (
                         <Badge variant="success" glow={node.glow}>
                           Online
                         </Badge>
                       )}
-                      {node.status === "standby" && (
+                      {node.status === 'standby' && (
                         <Badge variant="warning" blink={node.blink}>
                           Standby
                         </Badge>
                       )}
-                      {node.status === "offline" && (
+                      {node.status === 'offline' && (
                         <Badge variant="danger" blink={node.blink}>
                           Offline
                         </Badge>
@@ -176,29 +174,17 @@ export function renderDataPage(isNavOpen: boolean, currentPath: string = "") {
           <Panel title="Content Divisions">
             <div class="space-y-6">
               <div>
-                <Text class="text-xs opacity-60 mb-2 font-mono">
-                  Standard 1px Line Separator
-                </Text>
-                <Text>
-                  Section Alpha: Primary configurations and user settings.
-                </Text>
+                <Text class="text-xs opacity-60 mb-2 font-mono">Standard 1px Line Separator</Text>
+                <Text>Section Alpha: Primary configurations and user settings.</Text>
                 <Separator />
-                <Text>
-                  Section Beta: Advanced hardware toggles and telemetry streams.
-                </Text>
+                <Text>Section Beta: Advanced hardware toggles and telemetry streams.</Text>
               </div>
 
               <div>
-                <Text class="text-xs opacity-60 mb-2 font-mono">
-                  Labelled 1px Line Separator
-                </Text>
-                <Text>
-                  Section Beta: Advanced hardware toggles and telemetry streams.
-                </Text>
+                <Text class="text-xs opacity-60 mb-2 font-mono">Labelled 1px Line Separator</Text>
+                <Text>Section Beta: Advanced hardware toggles and telemetry streams.</Text>
                 <Separator label="SYS.CFG" />
-                <Text>
-                  Section Gamma: Experimental features. Use with caution.
-                </Text>
+                <Text>Section Gamma: Experimental features. Use with caution.</Text>
               </div>
 
               <div>
@@ -218,5 +204,5 @@ export function renderDataPage(isNavOpen: boolean, currentPath: string = "") {
         </section>
       </div>
     </Layout>
-  );
+  )
 }

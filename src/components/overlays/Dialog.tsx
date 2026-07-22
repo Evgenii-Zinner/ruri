@@ -1,36 +1,34 @@
-import type { Child, JSX } from "hono/jsx";
-import { Panel } from "../layout/Panel";
-import { Button } from "../actions/Button";
+import type { Child, JSX } from 'hono/jsx'
+import { Panel } from '../layout/Panel'
+import { Button } from '../actions/Button'
 
 export interface DialogProps extends JSX.HTMLAttributes {
-  children?: Child;
-  class?: string;
-  title?: string;
-  isOpen?: boolean;
-  position?: "center" | "default";
-  id: string;
-  onConfirmText?: string;
-  onCancelText?: string;
-  showActions?: boolean;
+  children?: Child
+  class?: string
+  title?: string
+  isOpen?: boolean
+  position?: 'center' | 'default'
+  id: string
+  onConfirmText?: string
+  onCancelText?: string
+  showActions?: boolean
 }
 
 export function Dialog({
   children,
-  class: className = "",
+  class: className = '',
   title,
   isOpen = false,
-  position = "center",
+  position = 'center',
   id,
-  onConfirmText = "OK",
-  onCancelText = "Cancel",
+  onConfirmText = 'OK',
+  onCancelText = 'Cancel',
   showActions = false,
   ...props
 }: DialogProps) {
   const alignClass =
-    position === "center"
-      ? "items-center justify-center"
-      : "items-start justify-center pt-20";
-  const displayClass = isOpen ? "flex" : "hidden";
+    position === 'center' ? 'items-center justify-center' : 'items-start justify-center pt-20'
+  const displayClass = isOpen ? 'flex' : 'hidden'
 
   return (
     <div
@@ -102,5 +100,5 @@ export function Dialog({
         </Panel>
       </div>
     </div>
-  );
+  )
 }

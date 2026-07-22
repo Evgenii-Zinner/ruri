@@ -1,25 +1,22 @@
-import type { Child } from "hono/jsx";
+import type { Child } from 'hono/jsx'
 
 export interface SeparatorProps {
-  label?: Child;
-  orientation?: "horizontal" | "vertical";
-  class?: string;
-  [key: string]: any;
+  label?: Child
+  orientation?: 'horizontal' | 'vertical'
+  class?: string
+  [key: string]: any
 }
 
 export function Separator({
   label,
-  orientation = "horizontal",
-  class: className = "",
+  orientation = 'horizontal',
+  class: className = '',
   ...props
 }: SeparatorProps) {
-  if (orientation === "vertical") {
+  if (orientation === 'vertical') {
     return (
-      <div
-        class={`self-stretch w-[1px] bg-ruriPrimary/30 mx-2 ${className}`.trim()}
-        {...props}
-      />
-    );
+      <div class={`self-stretch w-[1px] bg-ruriPrimary/30 mx-2 ${className}`.trim()} {...props} />
+    )
   }
 
   return (
@@ -32,5 +29,5 @@ export function Separator({
       )}
       {label && <div class="flex-grow h-[1px] bg-ruriPrimary/30"></div>}
     </div>
-  );
+  )
 }

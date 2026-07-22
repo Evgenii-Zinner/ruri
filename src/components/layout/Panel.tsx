@@ -1,26 +1,26 @@
-import type { Child, JSX } from "hono/jsx";
-import { Corners } from "../core/Corners";
-import { FrameBorder } from "../core/FrameBorder";
-import { getVariantClasses, type ThemeVariant } from "../core/theme";
+import type { Child, JSX } from 'hono/jsx'
+import { Corners } from '../core/Corners'
+import { FrameBorder } from '../core/FrameBorder'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
 
-export interface PanelProps extends Omit<JSX.HTMLAttributes, "title"> {
-  children?: Child;
-  shape?: "rectangle" | "sci-fi" | "corners";
-  variant?: ThemeVariant;
-  class?: string;
-  title?: Child;
-  status?: string;
-  headerRight?: Child;
-  footer?: Child;
-  noPadding?: boolean;
-  glow?: boolean;
+export interface PanelProps extends Omit<JSX.HTMLAttributes, 'title'> {
+  children?: Child
+  shape?: 'rectangle' | 'sci-fi' | 'corners'
+  variant?: ThemeVariant
+  class?: string
+  title?: Child
+  status?: string
+  headerRight?: Child
+  footer?: Child
+  noPadding?: boolean
+  glow?: boolean
 }
 
 export function Panel({
   children,
-  shape = "rectangle",
-  variant = "default",
-  class: className = "",
+  shape = 'rectangle',
+  variant = 'default',
+  class: className = '',
   title,
   status,
   headerRight,
@@ -29,15 +29,15 @@ export function Panel({
   glow = false,
   ...props
 }: PanelProps) {
-  const vStyles = getVariantClasses(variant);
-  const isSciFi = shape === "sci-fi";
-  const isRectangle = shape === "rectangle";
+  const vStyles = getVariantClasses(variant)
+  const isSciFi = shape === 'sci-fi'
+  const isRectangle = shape === 'rectangle'
 
-  const clipClass = isSciFi ? "ruri-clip-sci-fi" : "";
-  const colorHex = vStyles.hex;
+  const clipClass = isSciFi ? 'ruri-clip-sci-fi' : ''
+  const colorHex = vStyles.hex
 
-  const glowStyle = glow ? { filter: vStyles.dropShadow } : {};
-  const borderStyle = { borderColor: colorHex };
+  const glowStyle = glow ? { filter: vStyles.dropShadow } : {}
+  const borderStyle = { borderColor: colorHex }
 
   return (
     <div
@@ -80,7 +80,7 @@ export function Panel({
 
         {/* Main Content Area - Text on Surface */}
         <div
-          class={`${noPadding ? "p-0" : "p-6"} flex-1 relative z-1 flex flex-col text-ruriOnSurface`.trim()}
+          class={`${noPadding ? 'p-0' : 'p-6'} flex-1 relative z-1 flex flex-col text-ruriOnSurface`.trim()}
         >
           {children}
         </div>
@@ -93,5 +93,5 @@ export function Panel({
         )}
       </div>
     </div>
-  );
+  )
 }

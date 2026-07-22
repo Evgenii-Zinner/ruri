@@ -77,7 +77,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;   /* slightly wider than tall to match flat-top hex ratio */
+  width: 2.25rem; /* slightly wider than tall to match flat-top hex ratio */
   height: 2rem;
   cursor: pointer;
   background: transparent;
@@ -98,7 +98,10 @@
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+  transition:
+    stroke 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
 }
 
 /* Default: TL + BL + R always visible */
@@ -120,7 +123,7 @@
 .ruri-btn-icon:focus-visible .ruri-hex-corner {
   stroke: var(--ruri-primary);
   opacity: 1;
-  filter: drop-shadow(0 0 3px rgba(var(--ruri-primary-rgb), 0.8));
+  filter: drop-shadow(0 0 2px rgba(var(--ruri-primary-rgb), 0.35));
 }
 
 /* ---- Stepped Button Shape ---- */
@@ -216,13 +219,7 @@
 /* STYLE 2: Tech Stripes & Chamfered Edges */
 .ruri-style-stripes .ruri-hud-btn,
 .ruri-style-stripes .ruri-hud-btn-content {
-  clip-path: polygon(
-    0% 0%,
-    100% 0%,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    0% 100%
-  );
+  clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%);
 }
 
 .ruri-style-stripes .hud-stripes {
@@ -266,12 +263,14 @@
   bottom: 4px;
   width: 4px;
   background-color: currentColor;
-  box-shadow: 0 0 6px currentColor;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 3px currentColor;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .ruri-style-sidebar:hover .hud-side-bar {
-  box-shadow: 0 0 8px currentColor;
+  box-shadow: 0 0 4px currentColor;
 }
 
 /* ---- Label ---- */
@@ -340,11 +339,11 @@
   display: none;
 }
 
-[data-theme="light"] #theme-toggle .dark-icon {
+[data-theme='light'] #theme-toggle .dark-icon {
   display: none;
 }
 
-[data-theme="light"] #theme-toggle .light-icon {
+[data-theme='light'] #theme-toggle .light-icon {
   display: inline;
 }
 
@@ -392,7 +391,9 @@
    ========================================================================== */
 
 .ruri-glow-text {
-  transition: text-shadow 0.3s ease, color 0.3s ease;
+  transition:
+    text-shadow 0.3s ease,
+    color 0.3s ease;
 }
 
 .ruri-glow-text {
@@ -416,7 +417,9 @@
   background: var(--ruri-nav-bg);
   border-bottom: 1px solid var(--ruri-nav-border);
   padding: 1rem 2rem;
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .ruri-nav::after {
@@ -461,7 +464,9 @@ body.nav-open .ruri-nav-icon-close {
   font-size: 0.8rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  transition: opacity 0.2s ease, text-shadow 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    text-shadow 0.2s ease;
 }
 
 .ruri-nav-links a:hover {
@@ -493,7 +498,11 @@ body.nav-open .ruri-nav-icon-close {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, padding 0.35s ease, visibility 0.35s ease;
+    transition:
+      max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.25s ease,
+      padding 0.35s ease,
+      visibility 0.35s ease;
     display: flex;
     flex-direction: column;
     background: var(--ruri-void-bg);
@@ -529,7 +538,9 @@ body.nav-open .ruri-nav-icon-close {
    9. Reusable Sci-Fi Frame Outlines (Responsive SVG Frame System)
    ========================================================================== */
 .ruri-frame-wrapper {
-  transition: filter 0.4s ease, transform 0.4s ease;
+  transition:
+    filter 0.4s ease,
+    transform 0.4s ease;
   color: var(--ruri-frame-color);
 }
 
@@ -538,7 +549,9 @@ body.nav-open .ruri-nav-icon-close {
   background: var(--ruri-frame-bg-color);
   border: 1px solid transparent;
   box-shadow: var(--ruri-frame-shadow);
-  transition: background-color 0.3s, box-shadow 0.3s;
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
 }
 
 .ruri-frame-wrapper:hover .ruri-frame-bg {
@@ -548,14 +561,16 @@ body.nav-open .ruri-nav-icon-close {
 
 /* Clip path for sci-fi background shape */
 .ruri-clip-sci-fi {
-  clip-path: polygon(12px 0,
-      calc(100% - 12px) 0,
-      100% 12px,
-      100% calc(100% - 12px),
-      calc(100% - 12px) 100%,
-      12px 100%,
-      0 calc(100% - 12px),
-      0 12px);
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
+  );
 }
 
 .ruri-clip-cyber {
@@ -693,7 +708,8 @@ button:focus-visible {
    14. Hex Spinner
    ========================================================================== */
 @keyframes ruri-hex-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.2;
     transform: scale(0.9);
   }
@@ -717,6 +733,11 @@ button:focus-visible {
   pointer-events: none;
   opacity: 0.18;
   mix-blend-mode: overlay;
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, black 2px, black 4px);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    black 2px,
+    black 4px
+  );
 }
-

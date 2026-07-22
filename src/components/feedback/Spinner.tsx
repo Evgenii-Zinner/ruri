@@ -1,25 +1,25 @@
 export interface SpinnerProps {
-  size?: "sm" | "md" | "lg" | "xl";
-  variant?: "default" | "hex" | "pulse" | "orbit";
-  label?: string;
-  class?: string;
-  [key: string]: any;
+  size?: 'sm' | 'md' | 'lg' | 'xl'
+  variant?: 'default' | 'hex' | 'pulse' | 'orbit'
+  label?: string
+  class?: string
+  [key: string]: any
 }
 
 export function Spinner({
-  size = "md",
-  variant = "default",
+  size = 'md',
+  variant = 'default',
   label,
-  class: className = "",
+  class: className = '',
   ...props
 }: SpinnerProps) {
   const sizeMap = {
-    sm: "w-6 h-6",
-    md: "w-10 h-10",
-    lg: "w-16 h-16",
-    xl: "w-24 h-24",
-  };
-  const containerSize = sizeMap[size];
+    sm: 'w-6 h-6',
+    md: 'w-10 h-10',
+    lg: 'w-16 h-16',
+    xl: 'w-24 h-24'
+  }
+  const containerSize = sizeMap[size]
 
   return (
     <div
@@ -28,7 +28,7 @@ export function Spinner({
     >
       <div class={`relative flex items-center justify-center ${containerSize}`}>
         {/* Default Variant: Non-rotating flat hex with overlapping segment lighting */}
-        {variant === "default" && (
+        {variant === 'default' && (
           <svg
             class="w-full h-full text-current overflow-visible"
             viewBox="-6 -6 52 47"
@@ -50,7 +50,7 @@ export function Spinner({
               x2="30"
               y2="1.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0s" }}
+              style={{ animationDelay: '0s' }}
             />
             <line
               x1="30"
@@ -58,7 +58,7 @@ export function Spinner({
               x2="38.5"
               y2="17.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.15s" }}
+              style={{ animationDelay: '0.15s' }}
             />
             <line
               x1="38.5"
@@ -66,7 +66,7 @@ export function Spinner({
               x2="30"
               y2="33.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.30s" }}
+              style={{ animationDelay: '0.30s' }}
             />
             <line
               x1="30"
@@ -74,7 +74,7 @@ export function Spinner({
               x2="10"
               y2="33.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.45s" }}
+              style={{ animationDelay: '0.45s' }}
             />
             <line
               x1="10"
@@ -82,7 +82,7 @@ export function Spinner({
               x2="1.5"
               y2="17.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.60s" }}
+              style={{ animationDelay: '0.60s' }}
             />
             <line
               x1="1.5"
@@ -90,7 +90,7 @@ export function Spinner({
               x2="10"
               y2="1.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.75s" }}
+              style={{ animationDelay: '0.75s' }}
             />
 
             {/* Centered core hex */}
@@ -108,7 +108,7 @@ export function Spinner({
         )}
 
         {/* Hex Variant: Counter-directional segment light sweep (Outer CW, Inner CCW) */}
-        {variant === "hex" && (
+        {variant === 'hex' && (
           <svg
             class="w-full h-full text-current overflow-visible"
             viewBox="-6 -6 52 47"
@@ -137,7 +137,7 @@ export function Spinner({
               x2="30"
               y2="1.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0s" }}
+              style={{ animationDelay: '0s' }}
             />
             <line
               x1="30"
@@ -145,7 +145,7 @@ export function Spinner({
               x2="38.5"
               y2="17.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.15s" }}
+              style={{ animationDelay: '0.15s' }}
             />
             <line
               x1="38.5"
@@ -153,7 +153,7 @@ export function Spinner({
               x2="30"
               y2="33.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.30s" }}
+              style={{ animationDelay: '0.30s' }}
             />
             <line
               x1="30"
@@ -161,7 +161,7 @@ export function Spinner({
               x2="10"
               y2="33.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.45s" }}
+              style={{ animationDelay: '0.45s' }}
             />
             <line
               x1="10"
@@ -169,7 +169,7 @@ export function Spinner({
               x2="1.5"
               y2="17.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.60s" }}
+              style={{ animationDelay: '0.60s' }}
             />
             <line
               x1="1.5"
@@ -177,7 +177,7 @@ export function Spinner({
               x2="10"
               y2="1.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.75s" }}
+              style={{ animationDelay: '0.75s' }}
             />
 
             {/* Inner Ring Segments (Counter-Clockwise sweep) */}
@@ -187,7 +187,7 @@ export function Spinner({
               x2="8.9"
               y2="17.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0s" }}
+              style={{ animationDelay: '0s' }}
             />
             <line
               x1="8.9"
@@ -195,7 +195,7 @@ export function Spinner({
               x2="14"
               y2="27.1"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.15s" }}
+              style={{ animationDelay: '0.15s' }}
             />
             <line
               x1="14"
@@ -203,7 +203,7 @@ export function Spinner({
               x2="26"
               y2="27.1"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.30s" }}
+              style={{ animationDelay: '0.30s' }}
             />
             <line
               x1="26"
@@ -211,7 +211,7 @@ export function Spinner({
               x2="31.1"
               y2="17.5"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.45s" }}
+              style={{ animationDelay: '0.45s' }}
             />
             <line
               x1="31.1"
@@ -219,7 +219,7 @@ export function Spinner({
               x2="26"
               y2="7.9"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.60s" }}
+              style={{ animationDelay: '0.60s' }}
             />
             <line
               x1="26"
@@ -227,13 +227,13 @@ export function Spinner({
               x2="14"
               y2="7.9"
               class="ruri-spinner-chase-segment"
-              style={{ animationDelay: "0.75s" }}
+              style={{ animationDelay: '0.75s' }}
             />
           </svg>
         )}
 
         {/* Pulse Variant: Flat hex core pulse */}
-        {variant === "pulse" && (
+        {variant === 'pulse' && (
           <svg
             class="w-full h-full text-current overflow-visible"
             viewBox="-6 -6 52 47"
@@ -258,7 +258,7 @@ export function Spinner({
         )}
 
         {/* Orbit Variant: 6 Inner Flat-Top Hex Nodes (1 -> 2 -> 3 -> 4 -> 5 -> 6 clockwise) */}
-        {variant === "orbit" && (
+        {variant === 'orbit' && (
           <svg
             class="w-full h-full text-current overflow-visible"
             viewBox="-6 -6 52 47"
@@ -277,37 +277,37 @@ export function Spinner({
             <polygon
               points="23.25,7.35 25.75,7.35 27,9.5 25.75,11.65 23.25,11.65 22,9.5"
               class="ruri-spinner-corner-node"
-              style={{ animationDelay: "0s" }}
+              style={{ animationDelay: '0s' }}
             />
             {/* Inner Hex Node 2 (Right) */}
             <polygon
               points="28.25,15.35 30.75,15.35 32,17.5 30.75,19.65 28.25,19.65 27,17.5"
               class="ruri-spinner-corner-node"
-              style={{ animationDelay: "0.15s" }}
+              style={{ animationDelay: '0.15s' }}
             />
             {/* Inner Hex Node 3 (Bottom-Right) */}
             <polygon
               points="23.25,23.35 25.75,23.35 27,25.5 25.75,27.65 23.25,27.65 22,25.5"
               class="ruri-spinner-corner-node"
-              style={{ animationDelay: "0.30s" }}
+              style={{ animationDelay: '0.30s' }}
             />
             {/* Inner Hex Node 4 (Bottom-Left) */}
             <polygon
               points="14.25,23.35 16.75,23.35 18,25.5 16.75,27.65 14.25,27.65 13,25.5"
               class="ruri-spinner-corner-node"
-              style={{ animationDelay: "0.45s" }}
+              style={{ animationDelay: '0.45s' }}
             />
             {/* Inner Hex Node 5 (Left) */}
             <polygon
               points="9.25,15.35 11.75,15.35 13,17.5 11.75,19.65 9.25,19.65 8,17.5"
               class="ruri-spinner-corner-node"
-              style={{ animationDelay: "0.60s" }}
+              style={{ animationDelay: '0.60s' }}
             />
             {/* Inner Hex Node 6 (Top-Left) */}
             <polygon
               points="14.25,7.35 16.75,7.35 18,9.5 16.75,11.65 14.25,11.65 13,9.5"
               class="ruri-spinner-corner-node"
-              style={{ animationDelay: "0.75s" }}
+              style={{ animationDelay: '0.75s' }}
             />
           </svg>
         )}
@@ -319,5 +319,5 @@ export function Spinner({
         </span>
       )}
     </div>
-  );
+  )
 }
