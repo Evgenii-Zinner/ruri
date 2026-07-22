@@ -1,19 +1,26 @@
-export interface TextareaProps {
+import type { JSX } from 'hono/jsx'
+
+/**
+ * Props for the sci-fi styled Textarea component.
+ */
+export interface TextareaProps extends JSX.HTMLAttributes {
   class?: string
   value?: string
-  onChange?: any
   placeholder?: string
   disabled?: boolean
   rows?: number
   name?: string
-  [key: string]: any
 }
 
+/**
+ * Multiline tactical terminal textarea input control.
+ */
 export function Textarea({
   class: className = '',
   rows = 4,
   ...props
 }: TextareaProps) {
+
   const containerClass = `relative flex bg-ruriVoid border border-ruriPrimary/30 p-3 transition-all duration-300 focus-within:border-ruriPrimary focus-within:shadow-[0_0_10px_rgba(var(--ruri-light-primary-rgb),0.5)] font-mono text-sm text-ruriPrimary ${className}`.trim()
 
   return (

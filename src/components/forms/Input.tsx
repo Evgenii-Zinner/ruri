@@ -1,21 +1,29 @@
-export interface InputProps {
+import type { JSX } from 'hono/jsx'
+
+/**
+ * Props for the sci-fi styled Input component.
+ */
+export interface InputProps extends JSX.HTMLAttributes {
   class?: string
   value?: string
-  onChange?: any
   placeholder?: string
   type?: string
   disabled?: boolean
   name?: string
+  /** Decorative prefix string displayed before input text (default: '>') */
   prefix?: string
-  [key: string]: any
 }
 
+/**
+ * Tactical terminal-style text/password input component with custom prompt prefix.
+ */
 export function Input({
   class: className = '',
   type = 'text',
   prefix = '>',
   ...props
 }: InputProps) {
+
   const isPassword = type === 'password'
   const containerClass = `relative flex items-center bg-ruriVoid border border-ruriPrimary/30 px-3 py-2 transition-all duration-300 focus-within:border-ruriPrimary focus-within:shadow-[0_0_10px_rgba(var(--ruri-light-primary-rgb),0.5)] font-mono text-sm text-ruriPrimary ${className}`.trim()
 

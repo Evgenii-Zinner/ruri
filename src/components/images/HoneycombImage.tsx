@@ -1,22 +1,30 @@
+import type { JSX } from 'hono/jsx'
 import { Corners } from '../core/Corners'
 import { getVariantClasses, type ThemeVariant } from '../core/theme'
 import { STANDARD_HEX_CLIP } from '../core/constants'
 
-
-export interface HoneycombImageProps {
+/**
+ * Props for the HoneycombImage tactical image container.
+ */
+export interface HoneycombImageProps extends JSX.HTMLAttributes {
   src: string
   alt?: string
   variant?: ThemeVariant
   headerText?: string
   columns?: number
   rows?: number
-  gap?: number // Gap displacement in pixels when resting
-  hexSize?: number // Base width of each hex in pixels (default 76px)
+  /** Gap displacement in pixels when resting (default: 8px) */
+  gap?: number
+  /** Base width of each hex tile in pixels (default: 76px) */
+  hexSize?: number
   class?: string
-  [key: string]: any
 }
 
+/**
+ * Tactical media component that splits images into an interactive hexagonal grid array.
+ */
 export function HoneycombImage({
+
   src,
   alt = '',
   variant = 'default',

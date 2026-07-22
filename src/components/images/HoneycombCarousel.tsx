@@ -1,8 +1,7 @@
-import type { Child } from 'hono/jsx'
+import type { Child, JSX } from 'hono/jsx'
 import { HexMenu, type HexMenuItem } from '../actions/HexMenu'
 import { getVariantClasses, type ThemeVariant } from '../core/theme'
 import { Corners } from '../core/Corners'
-
 
 export interface CarouselItem {
   id: string
@@ -17,14 +16,20 @@ export interface CarouselItem {
   icon?: Child
 }
 
-export interface HoneycombCarouselProps {
+/**
+ * Props for the HoneycombCarousel component.
+ */
+export interface HoneycombCarouselProps extends JSX.HTMLAttributes {
   items: CarouselItem[]
   hexSize?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
   class?: string
-  [key: string]: any
 }
 
+/**
+ * Interactive media carousel driven by hexagonal navigation controls and slide telemetry overlays.
+ */
 export function HoneycombCarousel({
+
   items,
   hexSize = 'lg',
   class: className = '',
