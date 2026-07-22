@@ -22,6 +22,8 @@ export interface CarouselItem {
 export interface HoneycombCarouselProps extends JSX.HTMLAttributes {
   items: CarouselItem[]
   hexSize?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  /** Position of the hexagonal picker grid relative to the image stage (default: 'left') */
+  pickerPosition?: 'left' | 'right' | 'top' | 'bottom'
   class?: string
 }
 
@@ -31,10 +33,18 @@ export interface HoneycombCarouselProps extends JSX.HTMLAttributes {
 export function HoneycombCarousel({
   items,
   hexSize = 'lg',
+  pickerPosition = 'left',
   class: className = '',
   ...props
 }: HoneycombCarouselProps) {
   if (!items || items.length === 0) return null
+
+  const layoutClasses = {
+    left: 'flex-col md:flex-row',
+    right: 'flex-col md:flex-row-reverse',
+    top: 'flex-col',
+    bottom: 'flex-col-reverse'
+  }
 
   const columnsPerRow = 3
 
@@ -62,7 +72,7 @@ export function HoneycombCarousel({
 
   return (
     <div
-      class={`relative w-full flex flex-col md:flex-row items-center gap-8 ${className}`.trim()}
+      class={`relative w-full flex items-center gap-8 ${layoutClasses[pickerPosition] || layoutClasses.left} ${className}`.trim()}
       {...props}
     >
       {/* Hidden radio inputs for zero-JS CSS peer slide selection */}

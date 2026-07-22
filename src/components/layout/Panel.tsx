@@ -46,7 +46,7 @@ export function Panel({
       {...props}
     >
       {/* Corner accents for standard rectangular panels */}
-      {isRectangle && <Corners variant="panel" />}
+      {isRectangle && <Corners variant="panel" color={colorHex} />}
 
       {/* Frame / Shape Overlay lines & decals bound directly to colorHex with interactive hover transition */}
       <FrameBorder shape={shape} colorHex={colorHex} />

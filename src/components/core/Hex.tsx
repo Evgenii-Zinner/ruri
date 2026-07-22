@@ -51,11 +51,11 @@ export function Hex({
     offline: '#94a3b8'
   }
   const statusColor = status ? statusColors[status] : null
-  const filterGlow = glow || active ? `drop-shadow(0 0 8px ${themeColor})` : ''
+  const filterGlow = glow || active ? `drop-shadow(0 0 3px ${themeColor})` : ''
 
   return (
     <div
-      class={`relative inline-flex items-center justify-center cursor-pointer transition-all duration-300 ${className}`.trim()}
+      class={`relative inline-flex items-center justify-center cursor-pointer group/hex transition-all duration-300 ${className}`.trim()}
       style={{
         width: `${width}px`,
         height: `${height}px`,
@@ -75,7 +75,7 @@ export function Hex({
       >
         {/* Inner Hex Container */}
         <div
-          class="w-full h-full bg-ruriSurface relative flex flex-col items-center justify-center overflow-hidden transition-colors duration-300 group-hover:bg-ruriSurface/80"
+          class="w-full h-full bg-ruriSurface relative flex flex-col items-center justify-center overflow-hidden transition-colors duration-300 group-hover/hex:bg-ruriSurface/80"
           style={{
             clipPath: hexClip,
             backgroundColor: color ? color : undefined
@@ -88,15 +88,15 @@ export function Hex({
               alt={typeof label === 'string' ? label : ''}
               loading="lazy"
               decoding="async"
-              class="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-300 group-hover:scale-110"
+              class="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-300 group-hover/hex:scale-110"
             />
           )}
 
           {/* Content Overlay Layer */}
-          <div className="relative z-10 flex flex-col items-center justify-center p-1 text-center gap-0.5 text-ruriOnSurface">
+          <div className="relative z-10 flex flex-col items-center justify-center px-1.5 py-1 w-full text-center gap-0.5 text-ruriOnSurface">
             {icon && (
               <div
-                class={`${iconClass} flex items-center justify-center transition-transform duration-300 group-hover:scale-110`}
+                class={`${iconClass} flex items-center justify-center transition-transform duration-300 group-hover/hex:scale-110`}
               >
                 {icon}
               </div>
@@ -104,7 +104,7 @@ export function Hex({
 
             {label && (
               <span
-                class={`font-sans font-bold uppercase tracking-wider leading-none ${textClass}`}
+                class={`font-sans font-semibold uppercase tracking-wider leading-tight text-center break-words max-w-[85%] ${textClass}`}
               >
                 {label}
               </span>

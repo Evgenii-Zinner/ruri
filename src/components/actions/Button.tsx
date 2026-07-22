@@ -115,7 +115,8 @@ export function Button({
       style={{ color: colorHex, borderColor: colorHex }}
       {...props}
     >
-      {shape === 'default' && <Corners variant="button" />}
+      {shape === 'default' && <Corners variant="button" color={colorHex} />}
+
       {isBlock && (
         <span class="absolute left-0 top-[15%] bottom-[15%] w-[3px] bg-current opacity-80 group-hover:opacity-100 transition-opacity" />
       )}

@@ -141,40 +141,46 @@ code,
   width: 12px;
   height: 12px;
   pointer-events: none;
+  box-sizing: border-box;
   z-index: 2;
-  transition: border-color 0.4s ease;
+  transition:
+    border-color 0.4s ease,
+    opacity 0.4s ease;
+  border-color: currentColor;
+  opacity: 0.85;
 }
 
 .ruri-panel-corner.tl {
-  top: -1px;
-  left: -1px;
-  border-top: 1.5px solid var(--ruri-btn-corner-color);
-  border-left: 1.5px solid var(--ruri-btn-corner-color);
+  top: 0;
+  left: 0;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
 }
 
 .ruri-panel-corner.tr {
-  top: -1px;
-  right: -1px;
-  border-top: 1.5px solid var(--ruri-btn-corner-color);
-  border-right: 1.5px solid var(--ruri-btn-corner-color);
+  top: 0;
+  right: 0;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
 }
 
 .ruri-panel-corner.bl {
-  bottom: -1px;
-  left: -1px;
-  border-bottom: 1.5px solid var(--ruri-btn-corner-color);
-  border-left: 1.5px solid var(--ruri-btn-corner-color);
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
 }
 
 .ruri-panel-corner.br {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1.5px solid var(--ruri-btn-corner-color);
-  border-right: 1.5px solid var(--ruri-btn-corner-color);
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
 }
 
 .ruri-panel-wrapper:hover .ruri-panel-corner {
-  border-color: var(--ruri-primary);
+  border-color: currentColor;
+  opacity: 1;
 }
 
 /* Grid overlay background inside panel */
