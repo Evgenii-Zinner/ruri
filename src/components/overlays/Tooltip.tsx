@@ -1,13 +1,14 @@
-import type { Child } from 'hono/jsx'
-import { Corners } from './Corners'
+import type { Child, JSX } from 'hono/jsx'
+import { Corners } from '../core/Corners'
 
-export interface TooltipProps {
+
+export interface TooltipProps extends JSX.HTMLAttributes {
   children?: Child
   content: string | Child
   position?: 'top' | 'bottom' | 'left' | 'right'
   class?: string
-  [key: string]: any
 }
+
 
 export function Tooltip({
   children,

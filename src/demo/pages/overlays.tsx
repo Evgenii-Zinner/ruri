@@ -35,7 +35,7 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "")
                     id: 'hero-photo-1',
                     row: 0,
                     col: 2,
-                    src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=300&auto=format&fit=crop'
+                    src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=70&w=150&auto=format&fit=crop'
                   },
                   {
                     id: 'about',
@@ -90,7 +90,7 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "")
                     id: 'hero-photo-2',
                     row: 2,
                     col: 2,
-                    src: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=300&auto=format&fit=crop'
+                    src: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=70&w=150&auto=format&fit=crop'
                   },
                   {
                     id: 'contact',
@@ -124,19 +124,19 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "")
                 <Text as="h3" class="text-[10px] uppercase font-mono tracking-widest opacity-60 mb-4">Target Shapes</Text>
                 <div class="flex flex-wrap gap-8 items-end">
                    <div class="flex flex-col items-center gap-3">
-                     <Avatar shape="hex" size="lg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" status="online" />
+                     <Avatar shape="hex" size="lg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=70&w=120&auto=format&fit=crop" status="online" />
                      <Text class="text-[10px] font-mono opacity-50">Hex</Text>
                    </div>
                    <div class="flex flex-col items-center gap-3">
-                     <Avatar shape="honeycomb" size="lg" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" status="away" />
+                     <Avatar shape="honeycomb" size="lg" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=70&w=120&auto=format&fit=crop" status="away" />
                      <Text class="text-[10px] font-mono opacity-50">Honeycomb</Text>
                    </div>
                    <div class="flex flex-col items-center gap-3">
-                     <Avatar shape="sci-fi" size="lg" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" status="busy" />
+                     <Avatar shape="sci-fi" size="lg" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=70&w=120&auto=format&fit=crop" status="busy" />
                      <Text class="text-[10px] font-mono opacity-50">Sci-Fi</Text>
                    </div>
                    <div class="flex flex-col items-center gap-3">
-                     <Avatar shape="square" size="lg" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=200&auto=format&fit=crop" status="offline" />
+                     <Avatar shape="square" size="lg" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=70&w=120&auto=format&fit=crop" status="offline" />
                      <Text class="text-[10px] font-mono opacity-50">Square</Text>
                    </div>
                    <div class="flex flex-col items-center gap-3">
@@ -151,19 +151,19 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "")
                 <Text as="h3" class="text-[10px] uppercase font-mono tracking-widest opacity-60 mb-4">Scales</Text>
                 <div class="flex flex-wrap gap-8 items-end">
                    <div class="flex flex-col items-center gap-2">
-                     <Avatar size="sm" shape="honeycomb" status="online" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" />
+                     <Avatar size="sm" shape="honeycomb" status="online" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=70&w=120&auto=format&fit=crop" />
                      <Text class="text-[10px] font-mono opacity-50">SM</Text>
                    </div>
                    <div class="flex flex-col items-center gap-2">
-                     <Avatar size="md" shape="honeycomb" status="away" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" />
+                     <Avatar size="md" shape="honeycomb" status="away" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=70&w=120&auto=format&fit=crop" />
                      <Text class="text-[10px] font-mono opacity-50">MD</Text>
                    </div>
                    <div class="flex flex-col items-center gap-2">
-                     <Avatar size="lg" shape="honeycomb" status="busy" glow src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" />
+                     <Avatar size="lg" shape="honeycomb" status="busy" glow src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=70&w=120&auto=format&fit=crop" />
                      <Text class="text-[10px] font-mono opacity-50">LG</Text>
                    </div>
                    <div class="flex flex-col items-center gap-2">
-                     <Avatar size="xl" shape="honeycomb" status="offline" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=200&auto=format&fit=crop" />
+                     <Avatar size="xl" shape="honeycomb" status="offline" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=70&w=120&auto=format&fit=crop" />
                      <Text class="text-[10px] font-mono opacity-50">XL</Text>
                    </div>
                 </div>
@@ -181,12 +181,12 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "")
           </Text>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
              <HoneycombImage
-               src="https://images.unsplash.com/photo-1614729939124-03290b56c9ce?q=80&w=1000&auto=format&fit=crop"
+               src="https://images.unsplash.com/photo-1614729939124-03290b56c9ce?q=70&w=400&auto=format&fit=crop"
                headerText="Sector 7G Overview"
                variant="info"
              />
              <HoneycombImage
-               src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=1000&auto=format&fit=crop"
+               src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=70&w=400&auto=format&fit=crop"
                headerText="Security Alert: Breach Detected"
                variant="danger"
              />
@@ -203,15 +203,16 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = "")
           <Panel title="Honeycomb Preview Carousel">
              <HoneycombCarousel
                items={[
-                 { id: 'alpha', src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop', alt: 'Earth Orbit' },
-                 { id: 'beta', src: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop', alt: 'Nebula' },
-                 { id: 'gamma', src: 'https://images.unsplash.com/photo-1614729939124-03290b56c9ce?q=80&w=1200&auto=format&fit=crop', alt: 'Deep Space' },
-                 { id: 'delta', src: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1200&auto=format&fit=crop', alt: 'Satellite' },
-                 { id: 'epsilon', src: 'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=80&w=1200&auto=format&fit=crop', alt: 'Launch' }
+                 { id: 'alpha', src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=70&w=400&auto=format&fit=crop', alt: 'Earth Orbit' },
+                 { id: 'beta', src: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=70&w=400&auto=format&fit=crop', alt: 'Nebula' },
+                 { id: 'gamma', src: 'https://images.unsplash.com/photo-1614729939124-03290b56c9ce?q=70&w=400&auto=format&fit=crop', alt: 'Deep Space' },
+                 { id: 'delta', src: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=70&w=400&auto=format&fit=crop', alt: 'Satellite' },
+                 { id: 'epsilon', src: 'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=70&w=400&auto=format&fit=crop', alt: 'Launch' }
                ]}
              />
           </Panel>
         </section>
+
 
         <section>
           <Text as="h2" class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80">

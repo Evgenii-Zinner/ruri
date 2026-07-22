@@ -54,3 +54,6 @@ wrangler.toml
 
 # Reference/temporary files
 temp/
+playwright-report/
+test-results/
+

@@ -1,6 +1,9 @@
 import type { Child } from 'hono/jsx'
-import { Hex } from './Hex'
-import type { ThemeVariant } from './theme'
+import { Hex } from '../core/Hex'
+import type { ThemeVariant } from '../core/theme'
+import { HEX_SIZE_DIMENSIONS } from '../core/constants'
+
+
 
 export interface HexMenuItem {
   id: string
@@ -35,15 +38,8 @@ export function HexMenu({
 }: HexMenuProps) {
   if (!items || items.length === 0) return null
 
-  const sizeMap = {
-    sm: { width: 32, height: 28 },
-    md: { width: 48, height: 42 },
-    lg: { width: 64, height: 56 },
-    xl: { width: 96, height: 84 },
-    '2xl': { width: 128, height: 112 }
-  }
+  const { width: hexWidth, height: hexHeight } = HEX_SIZE_DIMENSIONS[size] || HEX_SIZE_DIMENSIONS.lg
 
-  const { width: hexWidth, height: hexHeight } = sizeMap[size] || sizeMap.lg
 
   // Calculate container total bounding box
   let maxCol = 0

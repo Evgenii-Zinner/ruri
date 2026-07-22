@@ -1,9 +1,9 @@
-import type { Child } from 'hono/jsx'
-import { Panel } from './Panel'
-import { Button } from './Button'
+import type { Child, JSX } from 'hono/jsx'
+import { Panel } from '../layout/Panel'
+import { Button } from '../actions/Button'
 
 
-export interface DialogProps {
+export interface DialogProps extends JSX.HTMLAttributes {
   children?: Child
   class?: string
   title?: string
@@ -13,8 +13,8 @@ export interface DialogProps {
   onConfirmText?: string
   onCancelText?: string
   showActions?: boolean
-  [key: string]: any
 }
+
 
 export function Dialog({
   children,

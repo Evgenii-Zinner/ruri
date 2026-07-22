@@ -1,4 +1,5 @@
-import { Corners } from './Corners'
+import { Corners } from '../core/Corners'
+
 
 export interface MotionToggleProps {
   class?: string

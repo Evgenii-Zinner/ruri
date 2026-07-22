@@ -1,5 +1,6 @@
 import type { Child } from 'hono/jsx'
-import { getVariantClasses, type ThemeVariant } from './theme'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
+
 
 export interface BadgeProps {
   children?: Child

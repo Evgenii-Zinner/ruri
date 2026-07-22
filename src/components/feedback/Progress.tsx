@@ -1,14 +1,18 @@
-import { getVariantClasses, type ThemeVariant } from './theme'
+import type { JSX } from 'hono/jsx'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
+import { STANDARD_HEX_CLIP } from '../core/constants'
 
-export interface ProgressProps {
+
+
+export interface ProgressProps extends JSX.HTMLAttributes {
   value: number
   max?: number
   variant?: ThemeVariant | 'success' | 'warning' | 'danger' | 'default'
   label?: string
   class?: string
   segments?: number
-  [key: string]: any
 }
+
 
 export function Progress({
   value,
@@ -77,10 +81,11 @@ export function Progress({
           <div
             class="w-full h-full bg-current"
             style={{
-              clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)',
+              clipPath: STANDARD_HEX_CLIP,
               filter: dropShadow
             }}
           />
+
         </div>
       </div>
     </div>

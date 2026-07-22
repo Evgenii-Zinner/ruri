@@ -1,4 +1,6 @@
-export interface ChartProps {
+import type { JSX } from 'hono/jsx'
+
+export interface ChartProps extends JSX.HTMLAttributes {
   data: number[] | number[][]
   type?: 'line' | 'bar'
   class?: string
@@ -14,8 +16,8 @@ export interface ChartProps {
   showTooltip?: boolean
   syncGroup?: string
   seriesLabels?: string[]
-  [key: string]: any
 }
+
 
 export function Chart({ 
   data, 

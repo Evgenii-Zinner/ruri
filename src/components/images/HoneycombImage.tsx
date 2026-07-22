@@ -1,5 +1,7 @@
-import { Corners } from './Corners'
-import { getVariantClasses, type ThemeVariant } from './theme'
+import { Corners } from '../core/Corners'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
+import { STANDARD_HEX_CLIP } from '../core/constants'
+
 
 export interface HoneycombImageProps {
   src: string
@@ -29,7 +31,8 @@ export function HoneycombImage({
   const vStyles = getVariantClasses(variant)
   const colorHex = vStyles.hex
 
-  const hexClip = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)'
+  const hexClip = STANDARD_HEX_CLIP
+
 
   // Standard flat-top hex ratio: width/height = 32/28
   const tileWidth = hexSize
@@ -159,10 +162,7 @@ export function HoneycombImage({
           </div>
 
           {/* CRT Scanline Overlay */}
-          <div
-            class="absolute inset-0 pointer-events-none opacity-15 mix-blend-overlay z-30"
-            style={{ background: 'repeating-linear-gradient(to bottom, transparent 0, transparent 2px, black 2px, black 4px)' }}
-          />
+          <div class="ruri-crt-overlay z-30" />
         </div>
       </div>
     </div>

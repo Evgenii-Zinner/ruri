@@ -37,7 +37,8 @@ test.describe('Cross-Browser Support Validation', () => {
   test('Ensure app loads without crashing', async ({ page }) => {
     const title = await page.title();
     expect(title).toBe('Typography - Ruri UI');
-    const header = page.locator('text=Ruri.sys');
+    const header = page.locator('.ruri-nav-brand');
     await expect(header).toBeVisible();
   });
 });
+

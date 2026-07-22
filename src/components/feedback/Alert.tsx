@@ -1,13 +1,14 @@
-import type { Child } from 'hono/jsx'
-import { getVariantClasses, type ThemeVariant } from './theme'
+import type { Child, JSX } from 'hono/jsx'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
 
-export interface AlertProps {
+
+export interface AlertProps extends JSX.HTMLAttributes {
   title?: string
   children?: Child
   variant?: ThemeVariant | 'default' | 'danger' | 'warning' | 'info'
   class?: string
-  [key: string]: any
 }
+
 
 export function Alert({
   title,

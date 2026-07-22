@@ -1,5 +1,6 @@
 import type { Child } from 'hono/jsx'
-import { Panel } from './Panel'
+import { Panel } from '../layout/Panel'
+
 
 export interface FAQItem {
   question: string

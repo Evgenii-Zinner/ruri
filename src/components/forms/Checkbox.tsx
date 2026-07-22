@@ -1,6 +1,6 @@
-import type { Child } from 'hono/jsx'
+import type { Child, JSX } from 'hono/jsx'
 
-export interface CheckboxProps {
+export interface CheckboxProps extends JSX.HTMLAttributes {
   checked?: boolean
   disabled?: boolean
   label?: Child
@@ -8,8 +8,8 @@ export interface CheckboxProps {
   value?: string
   id?: string
   class?: string
-  [key: string]: any
 }
+
 
 export function Checkbox({
   checked = false,

@@ -8,5 +8,16 @@ export default defineConfig({
     devServer({
       entry: 'src/demo/app.tsx'
     })
-  ]
+  ],
+  build: {
+    lib: {
+      entry: 'src/index.ts',
+      formats: ['es'],
+      fileName: 'index'
+    },
+    rollupOptions: {
+      external: ['hono', 'hono/jsx', 'htmx.org', 'uplot']
+    }
+  }
 })
+

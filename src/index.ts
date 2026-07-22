@@ -1,36 +1,56 @@
-export * from './components/Panel'
-export * from './components/Text'
-export * from './components/Button'
-export * from './components/ThemeToggle'
-export * from './components/ThemeScript'
-export * from './components/Nav'
-export * from './components/Hero'
-export * from './components/Bento'
-export * from './components/Frame'
-export * from './components/Tabs'
-export * from './components/Metrics'
-export * from './components/FAQ'
-export * from './components/CTA'
-export * from './components/MotionToggle'
-export * from './components/Chart'
-export * from './components/Dialog'
-export * from './components/Tooltip'
-export * from './components/Avatar'
-export * from './components/Hex'
-export * from './components/HexMenu'
-export * from './components/List'
-export * from './components/Spinner'
-export * from './components/Table'
-export * from './components/Separator'
-export * from './components/Footer'
-export * from './components/Input'
-export * from './components/Textarea'
-export * from './components/Badge'
-export * from './components/Progress'
-export * from './components/Alert'
-export * from './components/Checkbox'
-export * from './components/Switch'
-export * from './components/Slider'
-export * from './components/Corners'
-export * from './components/HoneycombImage'
-export * from './components/HoneycombCarousel'
+// Core & Primitives
+export * from './components/core/Text'
+export * from './components/core/Corners'
+export * from './components/core/FrameBorder'
+export * from './components/core/Separator'
+export * from './components/core/Hex'
+export * from './components/core/constants'
+export * from './components/core/theme'
+
+// Actions & Toggles
+export * from './components/actions/Button'
+export * from './components/actions/HexMenu'
+export * from './components/actions/MotionToggle'
+export * from './components/actions/ThemeToggle'
+export * from './components/actions/ThemeScript'
+
+// Images & Media
+export * from './components/images/HoneycombImage'
+export * from './components/images/HoneycombCarousel'
+
+// Forms & Inputs
+export * from './components/forms/Input'
+export * from './components/forms/Textarea'
+export * from './components/forms/Checkbox'
+export * from './components/forms/Switch'
+export * from './components/forms/Slider'
+
+// Layout & Structural Containers
+export * from './components/layout/Panel'
+export * from './components/layout/Frame'
+export * from './components/layout/Bento'
+export * from './components/layout/Nav'
+export * from './components/layout/Footer'
+export * from './components/layout/Hero'
+export * from './components/layout/Tabs'
+
+// Feedback & Status Indicators
+export * from './components/feedback/Alert'
+export * from './components/feedback/Badge'
+export * from './components/feedback/Progress'
+export * from './components/feedback/Spinner'
+
+// Data Visualization
+export * from './components/data/Chart'
+export * from './components/data/Table'
+export * from './components/data/Metrics'
+export * from './components/data/List'
+
+// Overlays & Floating Elements
+export * from './components/overlays/Dialog'
+export * from './components/overlays/Tooltip'
+
+// Sections & Avatars
+export * from './components/sections/Avatar'
+export * from './components/sections/FAQ'
+export * from './components/sections/CTA'

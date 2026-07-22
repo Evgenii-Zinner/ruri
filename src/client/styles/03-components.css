@@ -707,3 +707,16 @@ button:focus-visible {
   animation: ruri-hex-pulse 1.2s infinite ease-in-out;
   transform-origin: center;
 }
+
+/* ==========================================================================
+   15. CRT Scanline Overlay
+   ========================================================================== */
+.ruri-crt-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, black 2px, black 4px);
+}
+

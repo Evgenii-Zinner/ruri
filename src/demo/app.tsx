@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
-import { getCookie, setCookie } from 'hono/cookie'
+import { setCookie } from 'hono/cookie'
+
 import { renderTypographyPage } from './pages/typography'
 import { renderPanelsPage } from './pages/panels'
 import { renderGraphsPage } from './pages/graphs'
@@ -75,23 +76,5 @@ app.get('/api/metrics', (c) => {
   )
 })
 
-app.post('/toggle-nav', (c) => {
-  const isOpened = getCookie(c, 'nav-open') === 'true'
-  setCookie(c, 'nav-open', isOpened ? 'false' : 'true')
-
-  const hxCurrentUrl = c.req.header('hx-current-url') || c.req.header('referer') || 'http://localhost/'
-  const path = new URL(hxCurrentUrl, 'http://localhost').pathname
-
-  if (path === '/panels') return c.html(renderPanelsPage(!isOpened, path))
-  if (path === '/graphs') return c.html(renderGraphsPage(!isOpened, path))
-  if (path === '/buttons') return c.html(renderButtonsPage(!isOpened, path))
-  if (path === '/forms') return c.html(renderFormsPage(!isOpened, path))
-  if (path === '/feedback') return c.html(renderFeedbackPage(!isOpened, path))
-  if (path === '/data') return c.html(renderDataPage(!isOpened, path))
-  if (path === '/overlays') return c.html(renderOverlaysPage(!isOpened, path))
-  if (path === '/spinners') return c.html(renderSpinnersPage(!isOpened, path))
-
-  return c.html(renderTypographyPage(!isOpened, '/'))
-})
-
 export default app
+

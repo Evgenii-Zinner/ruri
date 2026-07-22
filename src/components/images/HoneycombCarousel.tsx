@@ -1,7 +1,8 @@
 import type { Child } from 'hono/jsx'
-import { HexMenu, type HexMenuItem } from './HexMenu'
-import { getVariantClasses, type ThemeVariant } from './theme'
-import { Corners } from './Corners'
+import { HexMenu, type HexMenuItem } from '../actions/HexMenu'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
+import { Corners } from '../core/Corners'
+
 
 export interface CarouselItem {
   id: string
@@ -109,13 +110,12 @@ export function HoneycombCarousel({
               key={item.id}
               class={`slide-${item.id} absolute inset-0 opacity-0 pointer-events-none transition-all duration-500 transform scale-95 flex flex-col bg-ruriSurface`}
             >
-              <img src={item.src} alt={item.alt || item.title || ''} class="w-full h-full object-cover" />
+              <img src={item.src} alt={item.alt || item.title || ''} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+
               
               {/* CRT Overlay */}
-              <div
-                class="absolute inset-0 pointer-events-none opacity-20 mix-blend-overlay"
-                style={{ background: 'repeating-linear-gradient(to bottom, transparent 0, transparent 2px, black 2px, black 4px)' }}
-              />
+              <div class="ruri-crt-overlay" />
+
 
               {/* HUD Telemetry Footer Overlay */}
               <div

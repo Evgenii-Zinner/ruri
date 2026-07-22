@@ -1,16 +1,17 @@
-import type { Child } from 'hono/jsx'
-import { Corners } from './Corners'
-import { getVariantClasses, type ThemeVariant } from './theme'
+import type { Child, JSX } from 'hono/jsx'
+import { Corners } from '../core/Corners'
+import { getVariantClasses, type ThemeVariant } from '../core/theme'
 
-export interface ButtonProps {
+
+export interface ButtonProps extends JSX.HTMLAttributes {
   children?: Child
   shape?: 'default' | 'stepped' | 'notch' | 'grate' | 'dots' | 'block' | 'cyber' | 'stripes' | 'side-bar' | 'icon'
   variant?: ThemeVariant
   class?: string
   jitter?: boolean
   type?: 'button' | 'submit' | 'reset'
-  [key: string]: any
 }
+
 
 export function Button({
   children,

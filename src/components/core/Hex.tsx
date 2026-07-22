@@ -1,7 +1,8 @@
-import type { Child } from 'hono/jsx'
+import type { Child, JSX } from 'hono/jsx'
 import { getVariantClasses, type ThemeVariant } from './theme'
+import { STANDARD_HEX_CLIP, HEX_SIZE_DIMENSIONS } from './constants'
 
-export interface HexProps {
+export interface HexProps extends JSX.HTMLAttributes {
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
   variant?: ThemeVariant
   src?: string
@@ -14,7 +15,6 @@ export interface HexProps {
   fallback?: Child
   class?: string
   style?: any
-  [key: string]: any
 }
 
 export function Hex({
@@ -35,17 +35,10 @@ export function Hex({
   const vStyles = getVariantClasses(variant)
   const themeColor = color || vStyles.hex
 
-  const sizeDimensions = {
-    sm: { width: 32, height: 28, text: 'text-[9px]', icon: 'w-3 h-3' },
-    md: { width: 48, height: 42, text: 'text-xs', icon: 'w-4 h-4' },
-    lg: { width: 64, height: 56, text: 'text-sm', icon: 'w-5 h-5' },
-    xl: { width: 96, height: 84, text: 'text-base', icon: 'w-7 h-7' },
-    '2xl': { width: 128, height: 112, text: 'text-lg', icon: 'w-9 h-9' }
-  }
+  const { width, height, text: textClass, icon: iconClass } = HEX_SIZE_DIMENSIONS[size] || HEX_SIZE_DIMENSIONS.md
 
-  const { width, height, text: textClass, icon: iconClass } = sizeDimensions[size] || sizeDimensions.md
+  const hexClip = STANDARD_HEX_CLIP
 
-  const hexClip = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)'
 
   const statusColors = {
     online: '#10b981',
@@ -89,9 +82,12 @@ export function Hex({
             <img
               src={src}
               alt={typeof label === 'string' ? label : ''}
+              loading="lazy"
+              decoding="async"
               class="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-300 group-hover:scale-110"
             />
           )}
+
 
           {/* Content Overlay Layer */}
           <div className="relative z-10 flex flex-col items-center justify-center p-1 text-center gap-0.5 text-ruriOnSurface">

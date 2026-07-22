@@ -1,19 +1,19 @@
-import type { Child } from 'hono/jsx'
-import { Button } from './Button'
+import type { Child, JSX } from 'hono/jsx'
+import { Button } from '../actions/Button'
+
 
 export interface NavLink {
   href: string
   label: string
 }
 
-export interface NavProps {
+export interface NavProps extends JSX.HTMLAttributes {
   brand?: Child
   links?: NavLink[]
   actions?: Child
   children?: Child
   class?: string
   currentPath?: string
-  [key: string]: any
 }
 
 export function Nav({ brand, links = [], actions, children, class: className = '', currentPath = '', ...props }: NavProps) {
@@ -52,9 +52,6 @@ export function Nav({ brand, links = [], actions, children, class: className = '
           <Button
             shape="icon"
             class="ruri-nav-toggle md:hidden border border-ruriPrimary/30"
-            hx-post="/toggle-nav"
-            hx-target="body"
-            hx-swap="outerHTML"
             aria-label="Toggle navigation menu"
           >
             <svg class="ruri-nav-icon-hamburger w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -72,4 +69,5 @@ export function Nav({ brand, links = [], actions, children, class: className = '
     </nav>
   )
 }
+
 

@@ -1,5 +1,6 @@
 import type { Child } from 'hono/jsx'
-import { Hex } from './Hex'
+import { Hex } from '../core/Hex'
+
 
 export interface AvatarProps {
   src?: string

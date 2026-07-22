@@ -1,4 +1,6 @@
-export interface SliderProps {
+import type { JSX } from 'hono/jsx'
+
+export interface SliderProps extends JSX.HTMLAttributes {
   min?: number | string
   max?: number | string
   step?: number | string
@@ -7,8 +9,8 @@ export interface SliderProps {
   name?: string
   id?: string
   class?: string
-  [key: string]: any
 }
+
 
 export function Slider({
   min = 0,
