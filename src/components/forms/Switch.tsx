@@ -36,24 +36,24 @@ export function Switch({
       />
 
       {/* Switch Track Outlines - Sibling of peer input */}
-      <div class="relative w-[32px] h-[20px] text-ruriPrimary pointer-events-none">
+      <div class="relative w-[33px] h-[20px] text-ruriPrimary pointer-events-none">
         <svg
           class="w-full h-full text-current"
-          viewBox="0 0 32 20"
+          viewBox="0 0 33 20"
           fill="none"
           stroke="currentColor"
           stroke-width="1.2"
         >
           {/* Left Hexagon Outline */}
           <polygon
-            points="5,1 15,1 19,10 15,19 5,19 1,10"
+            points="5.2,1 15.6,1 20.8,10 15.6,19 5.2,19 0,10"
             class="opacity-40 group-hover:opacity-60 transition-opacity"
             fill="var(--ruri-bg-surface)"
           />
 
           {/* Right Hexagon Outline */}
           <polygon
-            points="17,1 27,1 31,10 27,19 17,19 13,10"
+            points="17.2,1 27.6,1 32.8,10 27.6,19 17.2,19 12,10"
             class="opacity-40 group-hover:opacity-60 transition-opacity"
             fill="var(--ruri-bg-surface)"
           />
@@ -62,11 +62,11 @@ export function Switch({
 
       {/* Sliding Solid Hexagon Thumb - Sibling of peer input */}
       <div
-        class="absolute left-0 w-[19px] h-[20px] transition-transform duration-300 transform translate-x-0 peer-checked:translate-x-[12px] text-ruriPrimary pointer-events-none"
+        class="absolute left-0 w-[20.8px] h-[20px] transition-transform duration-300 transform translate-x-0 peer-checked:translate-x-[12px] text-ruriPrimary pointer-events-none"
         style={{ filter: 'drop-shadow(0 0 3px currentColor)' }}
       >
-        <svg viewBox="0 0 19 20" class="w-full h-full" fill="currentColor">
-          <polygon points="5,1 15,1 19,10 15,19 5,19 1,10" />
+        <svg viewBox="0 0 20.8 20" class="w-full h-full" fill="currentColor">
+          <polygon points="5.2,1 15.6,1 20.8,10 15.6,19 5.2,19 0,10" />
         </svg>
       </div>
 

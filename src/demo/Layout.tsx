@@ -35,7 +35,7 @@ export function Layout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{pageTitle}</title>
         <ThemeScript />
-        {/* Dynamic style injection handles all styling via ruriMiddleware */}
+        {/* 100% UnoCSS preflights and ruriMiddleware handle all styling */}
         <script type="module" src="/src/client/main.ts"></script>
         <script src="https://unpkg.com/htmx.org@1.9.10"></script>
 

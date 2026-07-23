@@ -36,25 +36,25 @@ export function Checkbox({
       />
 
       {/* Checkbox Outline Sibling */}
-      <div class="relative w-[22px] h-[22px] text-ruriPrimary/40 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors duration-200">
+      <div class="relative w-[22px] h-[19px] text-ruriPrimary/40 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors duration-200">
         <svg
           class="absolute inset-0 w-full h-full text-current"
-          viewBox="0 0 24 24"
+          viewBox="0 0 22 19"
           fill="var(--ruri-bg-surface)"
           stroke="currentColor"
           stroke-width="1.5"
         >
-          <polygon points="7,2 17,2 23,12 17,22 7,22 1,12" />
+          <polygon points="5.5,0.75 16.5,0.75 21.25,9.5 16.5,18.25 5.5,18.25 0.75,9.5" />
         </svg>
       </div>
 
       {/* Hexagon Fill Sibling (visible when checked) */}
       <svg
-        class="absolute left-0 w-[22px] h-[22px] p-[2px] text-ruriPrimary/15 opacity-0 peer-checked:opacity-100 transition-opacity duration-200 pointer-events-none"
-        viewBox="0 0 24 24"
+        class="absolute left-0 w-[22px] h-[19px] p-[2px] text-ruriPrimary/15 opacity-0 peer-checked:opacity-100 transition-opacity duration-200 pointer-events-none"
+        viewBox="0 0 22 19"
         fill="currentColor"
       >
-        <polygon points="7,2 17,2 23,12 17,22 7,22 1,12" />
+        <polygon points="5.5,0.75 16.5,0.75 21.25,9.5 16.5,18.25 5.5,18.25 0.75,9.5" />
       </svg>
 
       {/* Crosshair Sibling (visible when checked) */}

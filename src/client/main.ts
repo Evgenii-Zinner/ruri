@@ -1,7 +1,7 @@
 import 'virtual:uno.css'
-import './ruri.css'
 import 'uplot/dist/uPlot.min.css'
 import uPlot from 'uplot'
+
 
 function initThemeToggle() {
   const themeToggle = document.getElementById('theme-toggle')
