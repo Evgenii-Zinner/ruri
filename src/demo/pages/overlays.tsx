@@ -197,56 +197,80 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
           >
             Avatars (Nodes & Operatives)
           </Text>
-          <Panel title="Avatar Shapes & Statuses" class="mb-8">
+          <Panel title="Avatar Statuses & Color Themes" class="mb-8">
             <div class="space-y-10">
-              {/* Shapes */}
+              {/* Status Indicators */}
               <div>
                 <Text
                   as="h3"
                   class="text-[10px] uppercase font-mono tracking-widest opacity-60 mb-4"
                 >
-                  Target Shapes
+                  Operative Statuses
                 </Text>
                 <div class="flex flex-wrap gap-8 items-end">
                   <div class="flex flex-col items-center gap-3">
                     <Avatar
-                      shape="hex"
                       size="lg"
                       src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=70&w=120&auto=format&fit=crop"
                       status="online"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">Hex</Text>
+                    <Text class="text-[10px] font-mono opacity-50">Online</Text>
                   </div>
                   <div class="flex flex-col items-center gap-3">
                     <Avatar
-                      shape="honeycomb"
                       size="lg"
                       src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=70&w=120&auto=format&fit=crop"
                       status="away"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">Honeycomb</Text>
+                    <Text class="text-[10px] font-mono opacity-50">Away</Text>
                   </div>
                   <div class="flex flex-col items-center gap-3">
                     <Avatar
-                      shape="sci-fi"
                       size="lg"
                       src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=70&w=120&auto=format&fit=crop"
                       status="busy"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">Sci-Fi</Text>
+                    <Text class="text-[10px] font-mono opacity-50">Busy</Text>
                   </div>
                   <div class="flex flex-col items-center gap-3">
                     <Avatar
-                      shape="square"
                       size="lg"
                       src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=70&w=120&auto=format&fit=crop"
                       status="offline"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">Square</Text>
+                    <Text class="text-[10px] font-mono opacity-50">Offline</Text>
                   </div>
                   <div class="flex flex-col items-center gap-3">
-                    <Avatar shape="hex" size="lg" fallback="SYS" status="online" glow />
-                    <Text class="text-[10px] font-mono opacity-50">Fallback</Text>
+                    <Avatar size="lg" fallback="SYS" status="online" glow variant="info" />
+                    <Text class="text-[10px] font-mono opacity-50">Fallback & Glow</Text>
+                  </div>
+                </div>
+              </div>
+
+              {/* Color Themes & Glow */}
+              <div>
+                <Text
+                  as="h3"
+                  class="text-[10px] uppercase font-mono tracking-widest opacity-60 mb-4"
+                >
+                  Color Themes & Tactical Glow
+                </Text>
+                <div class="flex flex-wrap gap-8 items-end">
+                  <div class="flex flex-col items-center gap-3">
+                    <Avatar size="md" variant="info" fallback="INF" glow />
+                    <Text class="text-[10px] font-mono opacity-50">Info</Text>
+                  </div>
+                  <div class="flex flex-col items-center gap-3">
+                    <Avatar size="md" variant="success" fallback="OK" glow />
+                    <Text class="text-[10px] font-mono opacity-50">Success</Text>
+                  </div>
+                  <div class="flex flex-col items-center gap-3">
+                    <Avatar size="md" variant="warning" fallback="WRN" glow />
+                    <Text class="text-[10px] font-mono opacity-50">Warning</Text>
+                  </div>
+                  <div class="flex flex-col items-center gap-3">
+                    <Avatar size="md" variant="danger" fallback="ERR" glow />
+                    <Text class="text-[10px] font-mono opacity-50">Danger</Text>
                   </div>
                 </div>
               </div>
@@ -263,39 +287,44 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
                   <div class="flex flex-col items-center gap-2">
                     <Avatar
                       size="sm"
-                      shape="honeycomb"
                       status="online"
                       src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=70&w=120&auto=format&fit=crop"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">SM</Text>
+                    <Text class="text-[10px] font-mono opacity-50">SM (32px)</Text>
                   </div>
                   <div class="flex flex-col items-center gap-2">
                     <Avatar
                       size="md"
-                      shape="honeycomb"
                       status="away"
                       src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=70&w=120&auto=format&fit=crop"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">MD</Text>
+                    <Text class="text-[10px] font-mono opacity-50">MD (48px)</Text>
                   </div>
                   <div class="flex flex-col items-center gap-2">
                     <Avatar
                       size="lg"
-                      shape="honeycomb"
                       status="busy"
                       glow
                       src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=70&w=120&auto=format&fit=crop"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">LG</Text>
+                    <Text class="text-[10px] font-mono opacity-50">LG (64px)</Text>
                   </div>
                   <div class="flex flex-col items-center gap-2">
                     <Avatar
                       size="xl"
-                      shape="honeycomb"
                       status="offline"
                       src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=70&w=120&auto=format&fit=crop"
                     />
-                    <Text class="text-[10px] font-mono opacity-50">XL</Text>
+                    <Text class="text-[10px] font-mono opacity-50">XL (96px)</Text>
+                  </div>
+                  <div class="flex flex-col items-center gap-2">
+                    <Avatar
+                      size="2xl"
+                      status="online"
+                      glow
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=70&w=120&auto=format&fit=crop"
+                    />
+                    <Text class="text-[10px] font-mono opacity-50">2XL (128px)</Text>
                   </div>
                 </div>
               </div>

@@ -36,11 +36,17 @@ export function Spinner({
             stroke="currentColor"
           >
             {/* Background static hex track */}
-            <polygon
-              points="10,1.5 30,1.5 38.5,17.5 30,33.5 10,33.5 1.5,17.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="1.5"
+              y="1.5"
+              width="37"
+              height="32.04"
+              fill="none"
               stroke="currentColor"
               stroke-opacity="0.15"
-              stroke-width="1.5"
+              stroke-width="45"
+              preserveAspectRatio="none"
             />
 
             {/* 6 Overlapping Light Sweep Segments (Clockwise) */}
@@ -94,16 +100,19 @@ export function Spinner({
             />
 
             {/* Centered core hex */}
-            <g transform="translate(20, 17.5)">
-              <polygon
-                points="-4,-7.5 4,-7.5 8,0 4,7.5 -4,7.5 -8,0"
-                fill="currentColor"
-                fill-opacity="0.2"
-                stroke="currentColor"
-                stroke-opacity="0.4"
-                stroke-width="1"
-              />
-            </g>
+            <use
+              href="#ruri-hex-symbol"
+              x="12"
+              y="10.59"
+              width="16"
+              height="13.86"
+              fill="currentColor"
+              fill-opacity="0.2"
+              stroke="currentColor"
+              stroke-opacity="0.4"
+              stroke-width="40"
+              preserveAspectRatio="none"
+            />
           </svg>
         )}
 
@@ -116,18 +125,30 @@ export function Spinner({
             stroke="currentColor"
           >
             {/* Outer static hex track */}
-            <polygon
-              points="10,1.5 30,1.5 38.5,17.5 30,33.5 10,33.5 1.5,17.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="1.5"
+              y="1.5"
+              width="37"
+              height="32.04"
+              fill="none"
               stroke="currentColor"
               stroke-opacity="0.15"
-              stroke-width="1.5"
+              stroke-width="45"
+              preserveAspectRatio="none"
             />
             {/* Inner static hex track */}
-            <polygon
-              points="14,7.9 26,7.9 31.1,17.5 26,27.1 14,27.1 8.9,17.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="8.9"
+              y="7.9"
+              width="22.2"
+              height="19.2"
+              fill="none"
               stroke="currentColor"
               stroke-opacity="0.15"
-              stroke-width="1.5"
+              stroke-width="45"
+              preserveAspectRatio="none"
             />
 
             {/* Outer Ring Segments (Clockwise sweep) */}
@@ -240,19 +261,31 @@ export function Spinner({
             fill="none"
             stroke="currentColor"
           >
-            <polygon
-              points="10,1.5 30,1.5 38.5,17.5 30,33.5 10,33.5 1.5,17.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="1.5"
+              y="1.5"
+              width="37"
+              height="32.04"
+              fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="50"
               class="ruri-spinner-pulse"
+              preserveAspectRatio="none"
             />
-            {/* Centered group positioned at (20, 17.5) */}
-            <g transform="translate(20, 17.5)">
-              <polygon
-                points="-4,-7.5 4,-7.5 8,0 4,7.5 -4,7.5 -8,0"
-                fill="currentColor"
-                class="ruri-spinner-pulse-core"
-              />
+            {/* Centered core pulse hex */}
+            <g transform="translate(20, 17.52)">
+              <g class="ruri-spinner-pulse-core">
+                <use
+                  href="#ruri-hex-symbol"
+                  x="-8"
+                  y="-6.93"
+                  width="16"
+                  height="13.86"
+                  fill="currentColor"
+                  preserveAspectRatio="none"
+                />
+              </g>
             </g>
           </svg>
         )}
@@ -266,46 +299,76 @@ export function Spinner({
             stroke="currentColor"
           >
             {/* Outer perimeter flat-top hex frame */}
-            <polygon
-              points="10,1.5 30,1.5 38.5,17.5 30,33.5 10,33.5 1.5,17.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="1.5"
+              y="1.5"
+              width="37"
+              height="32.04"
+              fill="none"
               stroke="currentColor"
               stroke-opacity="0.35"
-              stroke-width="2"
+              stroke-width="50"
+              preserveAspectRatio="none"
             />
 
             {/* Inner Hex Node 1 (Top-Right) */}
-            <polygon
-              points="23.25,7.35 25.75,7.35 27,9.5 25.75,11.65 23.25,11.65 22,9.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="22"
+              y="7.35"
+              width="5"
+              height="4.33"
               class="ruri-spinner-corner-node"
               style={{ animationDelay: '0s' }}
             />
             {/* Inner Hex Node 2 (Right) */}
-            <polygon
-              points="28.25,15.35 30.75,15.35 32,17.5 30.75,19.65 28.25,19.65 27,17.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="27"
+              y="15.35"
+              width="5"
+              height="4.33"
               class="ruri-spinner-corner-node"
               style={{ animationDelay: '0.15s' }}
             />
             {/* Inner Hex Node 3 (Bottom-Right) */}
-            <polygon
-              points="23.25,23.35 25.75,23.35 27,25.5 25.75,27.65 23.25,27.65 22,25.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="22"
+              y="23.35"
+              width="5"
+              height="4.33"
               class="ruri-spinner-corner-node"
               style={{ animationDelay: '0.30s' }}
             />
             {/* Inner Hex Node 4 (Bottom-Left) */}
-            <polygon
-              points="14.25,23.35 16.75,23.35 18,25.5 16.75,27.65 14.25,27.65 13,25.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="13"
+              y="23.35"
+              width="5"
+              height="4.33"
               class="ruri-spinner-corner-node"
               style={{ animationDelay: '0.45s' }}
             />
             {/* Inner Hex Node 5 (Left) */}
-            <polygon
-              points="9.25,15.35 11.75,15.35 13,17.5 11.75,19.65 9.25,19.65 8,17.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="8"
+              y="15.35"
+              width="5"
+              height="4.33"
               class="ruri-spinner-corner-node"
               style={{ animationDelay: '0.60s' }}
             />
             {/* Inner Hex Node 6 (Top-Left) */}
-            <polygon
-              points="14.25,7.35 16.75,7.35 18,9.5 16.75,11.65 14.25,11.65 13,9.5"
+            <use
+              href="#ruri-hex-symbol"
+              x="13"
+              y="7.35"
+              width="5"
+              height="4.33"
               class="ruri-spinner-corner-node"
               style={{ animationDelay: '0.75s' }}
             />

@@ -1,5 +1,5 @@
 import type { Child } from 'hono/jsx'
-import { Text, ThemeToggle, ThemeScript, Nav, Footer, Avatar } from '../index'
+import { Text, ThemeToggle, ThemeScript, Nav, Footer, Avatar, HexSprite } from '../index'
 
 export interface LayoutProps {
   children?: Child
@@ -41,6 +41,7 @@ export function Layout({
 
       </head>
       <body hx-boost="true" class={`${isNavOpen ? 'nav-open' : ''}`.trim()}>
+        <HexSprite />
         <Nav
           brand={
             <a href="/" class="flex items-center gap-2 no-underline">

@@ -49,15 +49,12 @@ export function Alert({
             {/* Flat-Top Hexagon Icon */}
             <svg
               width="10"
-              height="9"
-              viewBox="0 0 10 9"
+              height="8.66"
+              viewBox="0 0 1000 866"
               class="shrink-0 overflow-visible"
               style={{ color: colorHex }}
             >
-              <polygon
-                points="2.5,0.5 7.5,0.5 9.5,4.5 7.5,8.5 2.5,8.5 0.5,4.5"
-                fill="currentColor"
-              />
+              <use href="#ruri-hex-symbol" fill="currentColor" />
             </svg>
             <span>{title}</span>
           </div>

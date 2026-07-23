@@ -218,7 +218,7 @@ h1, h2, h3, h4, h5, h6, .font-orbitron { font-family: 'Orbitron', sans-serif; le
 /* Navbar */
 .ruri-nav { position: sticky; top: 0; z-index: 100; background: var(--ruri-nav-bg); border-bottom: 1px solid var(--ruri-nav-border); padding: 1rem 2rem; transition: background 0.3s ease, border-color 0.3s ease; }
 .ruri-nav::after { content: ''; position: absolute; inset: 0; background-image: var(--ruri-hex-grid); background-size: 31.2px 18px; pointer-events: none; z-index: -1; opacity: 0.35; }
-.ruri-nav-toggle { display: none; }
+.ruri-nav-toggle { display: none !important; }
 .ruri-nav-icon-close { display: none !important; }
 body.nav-open .ruri-nav-icon-hamburger { display: none !important; }
 body.nav-open .ruri-nav-icon-close { display: block !important; }
@@ -228,7 +228,7 @@ body.nav-open .ruri-nav-icon-close { display: block !important; }
 .ruri-nav-links a.ruri-nav-link-active { opacity: 1; text-shadow: 0 0 8px rgba(var(--ruri-primary-rgb), 0.6); border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.5); }
 
 @media (max-width: 768px) {
-  .ruri-nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .ruri-nav-toggle { display: inline-flex !important; align-items: center; justify-content: center; }
   .ruri-nav-links { position: absolute; top: 100%; left: 0; right: 0; z-index: 100; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease, visibility 0.35s ease; display: flex; flex-direction: column; background: var(--ruri-bg-void); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.3); box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.7); padding: 0 1.5rem; gap: 1rem; }
   body.nav-open .ruri-nav-links { max-height: 500px; opacity: 1; visibility: visible; pointer-events: auto; padding: 1.5rem; }
 }
@@ -343,7 +343,7 @@ body.nav-open .ruri-nav-icon-close { display: block !important; }
 @keyframes ruri-corner-node-light { 0% { fill-opacity: 0.15; stroke-opacity: 0.3; filter: none; } 30% { fill-opacity: 1; stroke-opacity: 1; filter: drop-shadow(0 0 3px currentColor); } 60%, 100% { fill-opacity: 0.15; stroke-opacity: 0.3; filter: none; } }
 
 .ruri-spinner-pulse { animation: ruri-pulse-opacity 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-.ruri-spinner-pulse-core { transform-box: fill-box; transform-origin: center; animation: ruri-pulse-scale 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.ruri-spinner-pulse-core { transform-origin: 0 0; animation: ruri-pulse-scale 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 
 @keyframes ruri-pulse-opacity { 0%, 100% { opacity: 0.25; stroke-width: 1.5px; } 50% { opacity: 1; stroke-width: 2.5px; } }
 @keyframes ruri-pulse-scale { 0%, 100% { transform: scale(0.7); opacity: 0.35; } 50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 3px currentColor); } }
@@ -353,30 +353,9 @@ body.nav-open .ruri-nav-icon-close { display: block !important; }
 `
 
 /**
- * Client-side listener snippet for HTMX swap style re-evaluation.
- * Uses attribute querySelectorAll('[class*="group/hex"]') to prevent DOM syntax errors on slash characters.
- */
-const RURI_HTMX_SWAP_SCRIPT = `
-<script>
-if (typeof window !== 'undefined' && !window.__ruriHtmxBound) {
-  window.__ruriHtmxBound = true;
-  document.body?.addEventListener('htmx:afterSwap', function(evt) {
-    if (evt && evt.detail && evt.detail.target) {
-      try {
-        evt.detail.target.querySelectorAll('[class*="group/hex"]').forEach(function(el) {
-          el.style.transform = 'scale(1)';
-        });
-      } catch (err) {}
-    }
-  });
-}
-</script>
-`
-
-/**
  * Plug-and-Play Hono Middleware (`ruriMiddleware`)
- * Intercepts HTML responses, injecting design system tokens, OKLCH engine variables,
- * and HTMX swap enhancements dynamically into full pages or HTMX fragments.
+ * Intercepts HTML responses, injecting design system tokens and OKLCH engine variables
+ * into full HTML pages without polluting HTMX swapped fragments.
  */
 export function ruriMiddleware(options: RuriMiddlewareOptions = {}): MiddlewareHandler {
   return async (c, next) => {
@@ -387,6 +366,13 @@ export function ruriMiddleware(options: RuriMiddlewareOptions = {}): MiddlewareH
       const responseClone = c.res.clone()
       const html = await responseClone.text()
       const isHtmx = c.req.header('HX-Request') === 'true'
+
+      // For HTMX fragments, return clean HTML without injecting duplicate <style> blocks or scripts
+      if (isHtmx) {
+        c.res = new Response(html, c.res)
+        c.res.headers.delete('Content-Length')
+        return
+      }
 
       let customOverrides = ''
       if (options.primaryHue !== undefined) {
@@ -405,25 +391,28 @@ ${customOverrides ? `:root { ${customOverrides} }` : ''}
 </style>
 `
 
+      const hexSpriteBlock = `
+<svg style="display:none" id="ruri-hex-sprite-container">
+  <symbol id="ruri-hex-symbol" viewBox="0 0 1000 866">
+    <polygon points="250,0 750,0 1000,433 750,866 250,866 0,433"/>
+  </symbol>
+</svg>
+`
+
       let finalHtml = html
 
-      if (isHtmx) {
-        // Injects style block at top of HTMX swapped fragment
-        finalHtml = `${styleBlock}\n${html}`
+      // Inject into <head> of full HTML page if present
+      if (html.includes('</head>')) {
+        finalHtml = html.replace('</head>', `${styleBlock}\n</head>`)
       } else {
-        // Inject into <head> of full HTML page if present
-        if (html.includes('</head>')) {
-          finalHtml = html.replace('</head>', `${styleBlock}\n</head>`)
-        } else {
-          finalHtml = `${styleBlock}\n${html}`
-        }
+        finalHtml = `${styleBlock}\n${html}`
+      }
 
-        if (options.injectClientScript !== false) {
-          if (finalHtml.includes('</body>')) {
-            finalHtml = finalHtml.replace('</body>', `${RURI_HTMX_SWAP_SCRIPT}\n</body>`)
-          } else {
-            finalHtml = `${finalHtml}\n${RURI_HTMX_SWAP_SCRIPT}`
-          }
+      if (options.injectClientScript !== false) {
+        if (finalHtml.includes('</body>')) {
+          finalHtml = finalHtml.replace('</body>', `${hexSpriteBlock}\n</body>`)
+        } else {
+          finalHtml = `${finalHtml}\n${hexSpriteBlock}`
         }
       }
 

@@ -195,6 +195,15 @@ body {
   .ruri-bento-item.md\\:col-span-3, .ruri-bento-item.col-span-3 { grid-column: span 3 / span 3; }
 }
 
+.ruri-nav-toggle { display: none !important; }
+.ruri-nav-icon-close { display: none !important; }
+body.nav-open .ruri-nav-icon-hamburger { display: none !important; }
+body.nav-open .ruri-nav-icon-close { display: block !important; }
+
+@media (max-width: 768px) {
+  .ruri-nav-toggle { display: inline-flex !important; align-items: center; justify-content: center; }
+}
+
 .ruri-button {
   position: relative;
   display: inline-flex;
@@ -261,6 +270,7 @@ body {
 .ruri-slider-input::-moz-range-thumb { background-color: transparent; background-image: var(--ruri-slider-thumb-bg); background-repeat: no-repeat; background-size: contain; filter: drop-shadow(0 0 3px rgba(var(--ruri-primary-rgb), 0.5)); height: 17px; width: 20px; cursor: pointer; border: none; }
 .ruri-slider-input::-webkit-slider-runnable-track { width: 100%; height: 2px; cursor: pointer; background: transparent; border: none; }
 .ruri-slider-input::-moz-range-track { width: 100%; height: 2px; cursor: pointer; background: transparent; border: none; }
+`
     },
   ],
   safelist: ['ruri-visible', 'ruri-active-swap', 'nav-open', 'data-theme'],

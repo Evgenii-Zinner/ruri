@@ -4,6 +4,7 @@ export * from './components/core/Corners'
 export * from './components/core/FrameBorder'
 export * from './components/core/Separator'
 export * from './components/core/Hex'
+export * from './components/core/HexSprite'
 export * from './components/core/constants'
 export * from './components/core/theme'
 

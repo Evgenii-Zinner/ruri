@@ -40,9 +40,9 @@ export function HoneycombImage({
 
   const hexClip = STANDARD_HEX_CLIP
 
-  // Standard flat-top hex ratio: width/height = 32/28
+  // Standard flat-top hex ratio: height/width = sqrt(3)/2 ≈ 0.8660254
   const tileWidth = hexSize
-  const tileHeight = hexSize * (28 / 32)
+  const tileHeight = hexSize * (Math.sqrt(3) / 2)
 
   // Base stride is strictly 0 gap so hexes lock together seamlessly on hover
   const colStride = tileWidth * 0.75
@@ -112,8 +112,8 @@ export function HoneycombImage({
             style={{ borderColor: colorHex, color: colorHex }}
           >
             <div class="flex items-center gap-2">
-              <svg width="8" height="8" viewBox="0 0 8 8" class="fill-current">
-                <polygon points="2,0 6,0 8,4 6,8 2,8 0,4" />
+              <svg width="8" height="6.93" viewBox="0 0 1000 866" class="fill-current">
+                <use href="#ruri-hex-symbol" />
               </svg>
               <span>{headerText}</span>
             </div>
