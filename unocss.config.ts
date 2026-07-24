@@ -66,6 +66,11 @@ export default defineConfig({
   --ruri-corner-panel-size: 12px;
   --ruri-corner-stroke: 2px;
   --ruri-corner-offset: 0px;
+  --ruri-container-sm: 640px;
+  --ruri-container-md: 768px;
+  --ruri-container-lg: 1024px;
+  --ruri-container-xl: 1280px;
+  --ruri-container-2xl: 1536px;
   --ruri-corner-opacity: 0.85;
   --ruri-corner-hover-opacity: 1.0;
   --ruri-glow-blur: 3px;
@@ -113,6 +118,11 @@ export default defineConfig({
 @supports (background: oklch(0% 0 0)) {
   :root {
     --ruri-primary: oklch(var(--ruri-l) var(--ruri-chroma) var(--ruri-primary-h));
+    --ruri-container-sm: 640px;
+    --ruri-container-md: 768px;
+    --ruri-container-lg: 1024px;
+    --ruri-container-xl: 1280px;
+    --ruri-container-2xl: 1536px;
   }
 }
 
@@ -184,13 +194,11 @@ body {
 }
 
 /* Bento Grid Layout & Asymmetric Spans */
-.ruri-bento-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1.5rem; }
 .ruri-bento-item { position: relative; }
 .ruri-bento-item::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px), rgba(var(--ruri-primary-rgb), 0.15), transparent 40%); pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.3s ease; border-radius: inherit; }
 .ruri-bento-item:hover::before { opacity: 1; }
 
 @media (min-width: 768px) {
-  .ruri-bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ruri-bento-item.md\\:col-span-2, .ruri-bento-item.col-span-2 { grid-column: span 2 / span 2; }
   .ruri-bento-item.md\\:col-span-3, .ruri-bento-item.col-span-3 { grid-column: span 3 / span 3; }
 }
