@@ -27,6 +27,7 @@ export * from './components/forms/Switch'
 export * from './components/forms/Slider'
 
 // Layout & Structural Containers
+export * from './components/layout/Container'
 export * from './components/layout/Panel'
 export * from './components/layout/Frame'
 export * from './components/layout/Bento'
