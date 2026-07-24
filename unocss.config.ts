@@ -40,6 +40,12 @@ export default defineConfig({
   rules: [
     ['ruri-clip-hex', { 'clip-path': 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }],
     ['ruri-clip-notch', { 'clip-path': 'polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)' }],
+
+    /* Fluid Typography Rules */
+    [/^ruri-text-(xs|sm|base|lg|xl|2xl|3xl|4xl)$/, ([, size]) => ({ 'font-size': `var(--ruri-text-${size})` })],
+
+    /* Container Utilities */
+    [/^ruri-container-(sm|md|lg|xl|2xl)$/, ([, size]) => ({ 'max-width': `var(--ruri-container-${size})`, width: '100%', margin: '0 auto' })],
   ],
   preflights: [
     {
@@ -57,6 +63,37 @@ export default defineConfig({
 *, ::before, ::after { box-sizing: border-box; }
 
 :root {
+  /* Spacing Scale (8px based) */
+  --ruri-space-1: 0.5rem;
+  --ruri-space-2: 1rem;
+  --ruri-space-3: 1.5rem;
+  --ruri-space-4: 2rem;
+  --ruri-space-5: 2.5rem;
+  --ruri-space-6: 3rem;
+  --ruri-space-7: 3.5rem;
+  --ruri-space-8: 4rem;
+  --ruri-space-9: 4.5rem;
+  --ruri-space-10: 5rem;
+  --ruri-space-11: 5.5rem;
+  --ruri-space-12: 6rem;
+
+  /* Fluid Typography Scale */
+  --ruri-text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --ruri-text-sm: clamp(0.875rem, 0.825rem + 0.25vw, 1rem);
+  --ruri-text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --ruri-text-lg: clamp(1.125rem, 1.075rem + 0.25vw, 1.25rem);
+  --ruri-text-xl: clamp(1.25rem, 1.2rem + 0.25vw, 1.5rem);
+  --ruri-text-2xl: clamp(1.5rem, 1.4rem + 0.5vw, 1.875rem);
+  --ruri-text-3xl: clamp(1.875rem, 1.7rem + 0.8vw, 2.25rem);
+  --ruri-text-4xl: clamp(2.25rem, 2rem + 1.2vw, 3rem);
+
+  /* Container Max Widths */
+  --ruri-container-sm: 640px;
+  --ruri-container-md: 768px;
+  --ruri-container-lg: 1024px;
+  --ruri-container-xl: 1280px;
+  --ruri-container-2xl: 1536px;
+
   --ruri-primary-h: 210;
   --ruri-warning-h: 70;
   --ruri-danger-h: 25;
