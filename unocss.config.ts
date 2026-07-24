@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { defineConfig, presetUno, presetIcons } from 'unocss'
 
 export default defineConfig({
@@ -40,6 +42,16 @@ export default defineConfig({
     ['ruri-clip-notch', { 'clip-path': 'polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)' }],
   ],
   preflights: [
+    {
+      getCSS: () => {
+        try {
+          return fs.readFileSync(path.resolve(process.cwd(), 'src/styles/ruri-content.css'), 'utf-8')
+        } catch (e) {
+          console.warn('Could not read ruri-content.css', e)
+          return ''
+        }
+      }
+    },
     {
       getCSS: () => `
 *, ::before, ::after { box-sizing: border-box; }
@@ -273,5 +285,5 @@ body.nav-open .ruri-nav-icon-close { display: block !important; }
 `
     },
   ],
-  safelist: ['ruri-visible', 'ruri-active-swap', 'nav-open', 'data-theme'],
+  safelist: ['ruri-visible', 'ruri-active-swap', 'nav-open', 'data-theme', 'ruri-content'],
 })
