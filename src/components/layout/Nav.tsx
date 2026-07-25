@@ -24,27 +24,6 @@ export function Nav({
   currentPath = '',
   ...props
 }: NavProps) {
-  const scriptContent = `
-    if (!window._ruriNavEventsBound) {
-      window._ruriNavEventsBound = true;
-      document.addEventListener('click', (e) => {
-        const toggle = e.target.closest('.ruri-nav-toggle');
-        if (toggle) {
-          e.preventDefault();
-          const isOpen = document.body.classList.toggle('nav-open');
-          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          document.cookie = 'nav-open=' + isOpen + '; path=/; max-age=86400';
-          return;
-        }
-
-        if (e.target.closest('.ruri-nav-mobile-drawer a')) {
-          document.body.classList.remove('nav-open');
-          document.cookie = 'nav-open=false; path=/; max-age=86400';
-        }
-      });
-    }
-  `;
-
   return (
     <nav
       class={`ruri-nav sticky top-0 z-50 w-full border-b border-[var(--ruri-primary)]/20 bg-[var(--ruri-bg-void)]/90 backdrop-blur-md px-4 sm:px-6 py-2.5 ${className}`.trim()}
@@ -64,7 +43,7 @@ export function Nav({
                 class={`font-mono text-xs tracking-widest uppercase transition-all hover:text-[var(--ruri-primary)] ${
                   isActive
                     ? 'text-[var(--ruri-primary)] font-bold border-b-2 border-[var(--ruri-primary)] pb-0.5 ruri-glow-text'
-                    : 'text-[var(--ruri-text)]/70 hover:opacity-100'
+                    : 'text-[var(--ruri-text-main)]/70 hover:opacity-100'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
@@ -112,29 +91,31 @@ export function Nav({
         </div>
       </div>
 
-      {/* Mobile Drawer (Shared Behavior with Header) */}
-      <div class="ruri-nav-mobile-drawer hidden fixed inset-x-0 top-[56px] bottom-0 bg-[var(--ruri-bg-void)] z-40 p-4 border-t border-[var(--ruri-primary)]/20 overflow-y-auto">
-         <div class="flex flex-col gap-6 pt-4">
+      {/* Mobile Drawer */}
+      <div class="ruri-nav-mobile-drawer hidden absolute inset-x-0 top-[100%] h-[calc(100vh-100%)] bg-[var(--ruri-bg-void)]/95 backdrop-blur-xl z-40 p-6 border-t border-[var(--ruri-primary)]/20 overflow-y-auto">
+        <div class="flex flex-col items-center justify-start gap-8 pt-12 pb-20">
           {links.map((link) => {
-              const isActive = currentPath === link.href
-              return (
-                <a
-                  href={link.href}
-                  class={`font-mono text-lg uppercase transition-all hover:text-[var(--ruri-primary)] ${
-                    isActive
-                      ? 'text-[var(--ruri-primary)] font-bold ruri-glow-text'
-                      : 'text-[var(--ruri-text)]'
-                  }`}
-                  aria-current={isActive ? 'page' : undefined}
-                >
-                  {link.label}
-                </a>
-              )
-            })}
-         </div>
+            const isActive = currentPath === link.href
+            return (
+              <a
+                href={link.href}
+                class={`font-mono text-xl tracking-widest uppercase no-underline transition-all duration-300 hover:text-[var(--ruri-primary)] hover:scale-105 ${
+                  isActive
+                    ? 'text-[var(--ruri-primary)] font-bold ruri-glow-text scale-105'
+                    : 'text-[var(--ruri-text-main)]/70 hover:opacity-100'
+                }`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            )
+          })}
+        </div>
       </div>
 
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         body.nav-open .ruri-nav-mobile-drawer {
           display: block;
         }
@@ -144,8 +125,9 @@ export function Nav({
         body.nav-open .ruri-nav-toggle .ruri-nav-icon-close {
           display: block !important;
         }
-      ` }} />
-      <script dangerouslySetInnerHTML={{ __html: scriptContent }} />
+      `
+        }}
+      />
     </nav>
   )
 }

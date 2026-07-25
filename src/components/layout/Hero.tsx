@@ -27,10 +27,13 @@ export function Hero({
   ...props
 }: HeroProps) {
   const alignClass =
-    align === 'left' ? 'text-left items-start' : align === 'right' ? 'text-right items-end' : 'text-center items-center'
+    align === 'left'
+      ? 'text-left items-start'
+      : align === 'right'
+      ? 'text-right items-end'
+      : 'text-center items-center'
 
-  const contentAlignClass =
-    align === 'left' ? 'mr-auto' : align === 'right' ? 'ml-auto' : 'mx-auto'
+  const contentAlignClass = align === 'left' ? 'mr-auto' : align === 'right' ? 'ml-auto' : 'mx-auto'
 
   const flexJustifyClass =
     align === 'left' ? 'justify-start' : align === 'right' ? 'justify-end' : 'justify-center'
@@ -39,12 +42,16 @@ export function Hero({
 
   const content = (
     <div class={`relative z-10 w-full p-8 md:p-16 flex flex-col ${alignClass}`}>
-      <h1 class={`ruri-glow-text text-3xl md:text-5xl lg:text-[var(--ruri-text-4xl,3rem)] font-light tracking-widest uppercase font-sans mb-4 ${glowClass}`}>
+      <h1
+        class={`ruri-glow-text text-3xl md:text-5xl lg:text-[var(--ruri-text-4xl,3rem)] font-light tracking-widest uppercase font-sans mb-4 ${glowClass}`}
+      >
         {title}
       </h1>
 
       {subtitle && (
-        <p class={`text-sm md:text-base lg:text-lg opacity-80 leading-relaxed font-sans tracking-wide max-w-2xl ${contentAlignClass} mb-8`}>
+        <p
+          class={`text-sm md:text-base lg:text-lg opacity-80 leading-relaxed font-sans tracking-wide max-w-2xl ${contentAlignClass} mb-8`}
+        >
           {subtitle}
         </p>
       )}

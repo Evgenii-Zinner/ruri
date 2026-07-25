@@ -15,7 +15,7 @@ export interface RuriMiddlewareOptions {
  * 100% Complete Ruri UI design system tokens, OKLCH engine variables, base resets,
  * colors, bento grid layout, mouse-tracking spotlights, sci-fi clip-paths, component rules, icon buttons, theme switcher, keyframe animations, and subsystems.
  */
-const RURI_CORE_CSS_TOKENS = `
+export const RURI_CORE_CSS_TOKENS = `
 *, ::before, ::after { box-sizing: border-box; }
 
 :root {
@@ -203,10 +203,14 @@ h1, h2, h3, h4, h5, h6, .font-orbitron { font-family: 'Orbitron', sans-serif; le
 .ruri-panel-bg > * { position: relative; z-index: 2; }
 .ruri-panel-bg::before { content: ''; position: absolute; inset: 0; background-image: var(--ruri-hex-grid); background-size: 31.2px 18px; background-attachment: fixed; pointer-events: none; z-index: 0; opacity: 0.25; transition: opacity 0.4s ease; }
 .ruri-panel-wrapper:hover .ruri-panel-bg::before { opacity: 0.55; }
-.ruri-panel-bg::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, var(--ruri-crt-color-1) 0px, var(--ruri-crt-color-1) 1px, transparent 1px, transparent 4px); background-size: 100% 4px; pointer-events: none; z-index: 1; opacity: var(--ruri-crt-scanline-opacity); animation: ruri-crt-drift 10s linear infinite; transition: opacity 0.4s ease; }
+.ruri-panel-bg::after { content: ''; position: absolute; top: -16px; left: 0; right: 0; bottom: -16px; background: repeating-linear-gradient(to bottom, var(--ruri-crt-color-1) 0px, var(--ruri-crt-color-1) 1px, transparent 1px, transparent 4px); background-size: 100% 4px; pointer-events: none; z-index: 1; opacity: var(--ruri-crt-scanline-opacity); animation: ruri-crt-drift 10s linear infinite; transition: opacity 0.4s ease; }
 .ruri-panel-wrapper:hover .ruri-panel-bg::after { opacity: 0.85; }
 
-@keyframes ruri-crt-drift { from { background-position-y: 0px; } to { background-position-y: 16px; } }
+@media (max-width: 768px) {
+  .ruri-panel-bg::after { background: repeating-linear-gradient(to bottom, var(--ruri-crt-color-1) 0px, var(--ruri-crt-color-1) 0.5px, transparent 0.5px, transparent 2px); background-size: 100% 2px; }
+}
+
+@keyframes ruri-crt-drift { from { transform: translateY(0px); } to { transform: translateY(16px); } }
 
 /* Frames & Outlines */
 .ruri-frame-wrapper { transition: filter 0.4s ease, transform 0.4s ease; color: var(--ruri-frame-color); }

@@ -72,7 +72,9 @@ export function HoneycombCarousel({
 
   return (
     <div
-      class={`relative w-full flex items-center gap-8 ${layoutClasses[pickerPosition] || layoutClasses.left} ${className}`.trim()}
+      class={`relative w-full flex items-center gap-8 ${
+        layoutClasses[pickerPosition] || layoutClasses.left
+      } ${className}`.trim()}
       {...props}
     >
       {/* Hidden radio inputs for zero-JS CSS peer slide selection */}

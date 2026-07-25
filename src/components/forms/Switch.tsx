@@ -22,7 +22,9 @@ export function Switch({
 }: SwitchProps) {
   return (
     <label
-      class={`relative inline-flex items-center gap-3 cursor-pointer group ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`.trim()}
+      class={`relative inline-flex items-center gap-3 cursor-pointer group ${
+        disabled ? 'opacity-50 cursor-not-allowed' : ''
+      } ${className}`.trim()}
     >
       <input
         type="checkbox"
@@ -45,7 +47,14 @@ export function Switch({
           stroke-width="1.2"
         >
           {/* Left Hexagon Outline */}
-          <svg x="0" y="0" width="20.8" height="20" viewBox="0 0 1000 866" preserveAspectRatio="none">
+          <svg
+            x="0"
+            y="0"
+            width="20.8"
+            height="20"
+            viewBox="0 0 1000 866"
+            preserveAspectRatio="none"
+          >
             <use
               href="#ruri-hex-symbol"
               fill="var(--ruri-bg-surface)"
@@ -56,7 +65,14 @@ export function Switch({
           </svg>
 
           {/* Right Hexagon Outline */}
-          <svg x="12" y="0" width="20.8" height="20" viewBox="0 0 1000 866" preserveAspectRatio="none">
+          <svg
+            x="12"
+            y="0"
+            width="20.8"
+            height="20"
+            viewBox="0 0 1000 866"
+            preserveAspectRatio="none"
+          >
             <use
               href="#ruri-hex-symbol"
               fill="var(--ruri-bg-surface)"

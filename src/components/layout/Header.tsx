@@ -18,14 +18,16 @@ export function Header({
   sticky = true,
   glassmorphism = true,
   actions,
-  class: className = '',
+  class: className = ''
 }: HeaderProps) {
   const containerClasses = [
     'ruri-header w-full border-b border-ruriPrimary/20',
     sticky ? 'sticky top-0 z-50' : '',
     glassmorphism ? 'bg-ruriVoidBg/90 backdrop-blur-md' : 'bg-ruriVoidBg',
     className
-  ].filter(Boolean).join(' ')
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   const scriptContent = `
     if (!window._ruriHeaderEventsBound) {
@@ -46,7 +48,7 @@ export function Header({
         }
       });
     }
-  `;
+  `
 
   return (
     <header class={containerClasses}>
@@ -54,7 +56,9 @@ export function Header({
         {/* Brand & Logo */}
         <div class="flex items-center gap-2 flex-shrink-0">
           {logo && <div class="ruri-header-logo">{logo}</div>}
-          <span class="font-bold tracking-widest text-sm font-sans uppercase text-ruriText">{brandName}</span>
+          <span class="font-bold tracking-widest text-sm font-sans uppercase text-ruriText">
+            {brandName}
+          </span>
         </div>
 
         {/* Desktop Nav */}
@@ -116,27 +120,27 @@ export function Header({
 
       {/* Mobile Drawer */}
       <div class="ruri-header-mobile-nav hidden fixed inset-x-0 top-[56px] bottom-0 bg-ruriVoidBg z-40 p-4 border-t border-ruriPrimary/20 overflow-y-auto">
-         <div class="flex flex-col gap-6 pt-4">
+        <div class="flex flex-col gap-6 pt-4">
           {navItems.map((item) => {
-              const isActive = item.active
-              return (
-                <a
-                  href={item.href}
-                  class={`font-mono text-lg uppercase transition-all hover:text-ruriPrimary ${
-                    isActive
-                      ? 'text-ruriPrimary font-bold ruri-glow-text'
-                      : 'text-ruriText'
-                  }`}
-                  aria-current={isActive ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
-              )
-            })}
-         </div>
+            const isActive = item.active
+            return (
+              <a
+                href={item.href}
+                class={`font-mono text-lg uppercase transition-all hover:text-ruriPrimary ${
+                  isActive ? 'text-ruriPrimary font-bold ruri-glow-text' : 'text-ruriText'
+                }`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            )
+          })}
+        </div>
       </div>
 
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         body.nav-open .ruri-header-mobile-nav {
           display: block;
         }
@@ -146,7 +150,9 @@ export function Header({
         body.nav-open .ruri-header-toggle .ruri-header-icon-close {
           display: block !important;
         }
-      ` }} />
+      `
+        }}
+      />
       <script dangerouslySetInnerHTML={{ __html: scriptContent }} />
     </header>
   )

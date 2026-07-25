@@ -28,7 +28,9 @@ export function Slider({
 
   return (
     <div
-      class={`relative flex items-center w-full h-8 group ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`.trim()}
+      class={`relative flex items-center w-full h-8 group ${
+        disabled ? 'opacity-50 cursor-not-allowed' : ''
+      } ${className}`.trim()}
     >
       {/* Decorative Track Background */}
       <div class="absolute inset-0 top-1/2 -translate-y-1/2 h-[2px] w-full bg-ruriPrimary/20"></div>

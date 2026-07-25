@@ -31,8 +31,9 @@ export function Table({
     ? '[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-[color-mix(in_srgb,rgb(var(--ruri-primary-rgb))_8%,var(--ruri-bg-void))] [&_thead]:backdrop-blur-md [&_thead]:shadow-[0_1px_0_rgba(var(--ruri-primary-rgb),0.3)]'
     : ''
 
-  const wrapperClass =
-    `w-full overflow-x-auto ${stickyHeader ? 'max-h-[320px] overflow-y-auto' : ''} ${className}`.trim()
+  const wrapperClass = `w-full overflow-x-auto ${
+    stickyHeader ? 'max-h-[320px] overflow-y-auto' : ''
+  } ${className}`.trim()
   const tableClass =
     `w-full text-left border-collapse font-mono text-sm text-ruriText/80 ${gridClasses} ${stripedClasses} ${stickyClasses}`.trim()
 

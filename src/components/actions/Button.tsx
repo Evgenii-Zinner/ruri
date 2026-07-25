@@ -77,8 +77,8 @@ export function Button({
     const styleClass = isCyber
       ? 'ruri-style-cyber'
       : isStripes
-        ? 'ruri-style-stripes'
-        : 'ruri-style-sidebar'
+      ? 'ruri-style-stripes'
+      : 'ruri-style-sidebar'
 
     const wrapperClass =
       `ruri-hud-btn-wrapper ${styleClass} ${vStyles.textClass} ${className}`.trim()
@@ -105,8 +105,9 @@ export function Button({
   const isBlock = shape === 'block'
 
   const shapeClass = isStepped ? 'ruri-btn-stepped' : ''
-  const buttonClass =
-    `ruri-button group ${vStyles.textClass} ${shapeClass} ${jitter ? 'jitter' : ''} ${className}`.trim()
+  const buttonClass = `ruri-button group ${vStyles.textClass} ${shapeClass} ${
+    jitter ? 'jitter' : ''
+  } ${className}`.trim()
 
   return (
     <button

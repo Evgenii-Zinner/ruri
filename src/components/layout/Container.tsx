@@ -24,10 +24,7 @@ export function Container({
   const sizeClass = sizeMap[size] || sizeMap.lg
 
   return (
-    <div
-      class={`w-full mx-auto px-4 sm:px-6 lg:px-8 ${sizeClass} ${className}`.trim()}
-      {...props}
-    >
+    <div class={`w-full mx-auto px-4 sm:px-6 lg:px-8 ${sizeClass} ${className}`.trim()} {...props}>
       {children}
     </div>
   )

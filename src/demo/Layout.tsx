@@ -34,11 +34,11 @@ export function Layout({
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{pageTitle}</title>
+        <link rel="preconnect" href="https://unpkg.com" />
         <ThemeScript />
         {/* 100% UnoCSS preflights and ruriMiddleware handle all styling */}
         <script type="module" src="/src/client/main.ts"></script>
-        <script src="https://unpkg.com/htmx.org@1.9.10"></script>
-
+        <script src="https://unpkg.com/htmx.org@1.9.10" defer></script>
       </head>
       <body hx-boost="true" class={`${isNavOpen ? 'nav-open' : ''}`.trim()}>
         <HexSprite />

@@ -34,8 +34,8 @@ export function Frame({
     const styleClass = isCyber
       ? 'ruri-style-cyber'
       : isStripes
-        ? 'ruri-style-stripes'
-        : 'ruri-style-sidebar'
+      ? 'ruri-style-stripes'
+      : 'ruri-style-sidebar'
 
     const wrapperClass =
       `ruri-hud-btn-wrapper w-full h-full ${styleClass} ${colorClass} ${className}`.trim()

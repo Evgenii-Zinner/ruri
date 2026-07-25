@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "automate-github-issues": {
+      "source": "google-labs-code/jules-skills",
+      "sourceType": "github",
+      "skillPath": "skills/automate-github-issues/SKILL.md",
+      "computedHash": "438813c94c20af4d94d1d0e75ce7251d302ccea865fb7b06229ffec9e52957fd"
+    },
+    "local-action-verification": {
+      "source": "google-labs-code/jules-skills",
+      "sourceType": "github",
+      "skillPath": "skills/local-action-verification/SKILL.md",
+      "computedHash": "3dcddd917d92ede8268fa19df54b6011e19297e3c787c46ed24b1e53ba4b8dd3"
+    }
+  }
+}

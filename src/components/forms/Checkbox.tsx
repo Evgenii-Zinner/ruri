@@ -22,7 +22,9 @@ export function Checkbox({
 }: CheckboxProps) {
   return (
     <label
-      class={`relative inline-flex items-center gap-3 cursor-pointer group ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`.trim()}
+      class={`relative inline-flex items-center gap-3 cursor-pointer group ${
+        disabled ? 'opacity-50 cursor-not-allowed' : ''
+      } ${className}`.trim()}
     >
       <input
         type="checkbox"

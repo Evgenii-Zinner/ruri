@@ -53,7 +53,7 @@ export function Panel({
 
       {/* Main Panel Background Layer with Subtle Color Tint */}
       <div
-        class={`ruri-panel-bg overflow-hidden flex flex-col h-full w-full ${clipClass} ${vStyles.bgClass}`.trim()}
+        class={`ruri-panel-bg overflow-hidden flex flex-col h-full w-full ${clipClass} ${vStyles.bgClass} group-hover:bg-ruriSurfaceVariant transition-colors duration-300`.trim()}
         style={borderStyle}
       >
         {/* HUD Header Bar - Material Surface Color Tokens */}
@@ -80,7 +80,9 @@ export function Panel({
 
         {/* Main Content Area - Text on Surface */}
         <div
-          class={`${noPadding ? 'p-0' : 'p-6'} flex-1 relative z-1 flex flex-col text-ruriOnSurface`.trim()}
+          class={`${
+            noPadding ? 'p-0' : 'p-6'
+          } flex-1 relative z-1 flex flex-col text-ruriOnSurface`.trim()}
         >
           {children}
         </div>

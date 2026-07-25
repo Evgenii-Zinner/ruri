@@ -19,7 +19,9 @@ export function Alert({
   const colorHex = vStyles.hex
 
   // Create SVG data URI for stripes based on color
-  const stripeBg = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='${encodeURIComponent(vStyles.stripeColor)}' stroke-width='10'/%3E%3C/svg%3E")`
+  const stripeBg = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='${encodeURIComponent(
+    vStyles.stripeColor
+  )}' stroke-width='10'/%3E%3C/svg%3E")`
 
   return (
     <div

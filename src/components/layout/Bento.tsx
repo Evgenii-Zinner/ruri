@@ -16,7 +16,6 @@ export function Bento({
   class: className = '',
   ...props
 }: BentoProps) {
-
   const gapMap = {
     sm: 'gap-3',
     md: 'gap-6',
@@ -24,17 +23,24 @@ export function Bento({
     xl: 'gap-12'
   }
 
-  const colsClass = cols === 'auto-fit'
-    ? 'grid-cols-[repeat(auto-fit,minmax(280px,1fr))]'
-    : cols === 1 ? 'md:grid-cols-1'
-    : cols === 2 ? 'md:grid-cols-2'
-    : cols === 3 ? 'md:grid-cols-3'
-    : 'md:grid-cols-4'
+  const colsClass =
+    cols === 'auto-fit'
+      ? 'grid-cols-[repeat(auto-fit,minmax(280px,1fr))]'
+      : cols === 1
+      ? 'md:grid-cols-1'
+      : cols === 2
+      ? 'md:grid-cols-2'
+      : cols === 3
+      ? 'md:grid-cols-3'
+      : 'md:grid-cols-4'
 
   const gapClass = gapMap[gap] || gapMap.md
 
   return (
-    <div class={`ruri-bento-grid grid grid-cols-1 ${colsClass} ${gapClass} ${className}`.trim()} {...props}>
+    <div
+      class={`ruri-bento-grid grid grid-cols-1 ${colsClass} ${gapClass} ${className}`.trim()}
+      {...props}
+    >
       {children}
     </div>
   )

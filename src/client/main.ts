@@ -2,7 +2,6 @@ import 'virtual:uno.css'
 import 'uplot/dist/uPlot.min.css'
 import uPlot from 'uplot'
 
-
 function initThemeToggle() {
   const themeToggle = document.getElementById('theme-toggle')
   if (themeToggle) {
@@ -424,7 +423,9 @@ function initCharts() {
                   ? new Date(xVal).toLocaleTimeString()
                   : `X: ${xVal}`
 
-              let html = `<div class="font-bold text-xs border-b ${isLight ? 'border-black/20' : 'border-white/20'} pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`
+              let html = `<div class="font-bold text-xs border-b ${
+                isLight ? 'border-black/20' : 'border-white/20'
+              } pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`
               for (let i = 1; i < u.series.length; i++) {
                 const s = u.series[i]
                 const val = u.data[i][idx]
@@ -612,7 +613,9 @@ function initDialogs() {
       if (dialog) {
         e.preventDefault()
         const actionState = (closeBtn.getAttribute('data-ruri-dialog-close') || 'abort') as
-          'ok' | 'cancel' | 'abort'
+          | 'ok'
+          | 'cancel'
+          | 'abort'
         closeDialog(dialog, actionState)
       }
     }
@@ -651,6 +654,41 @@ function initSwipeNav() {
   )
 }
 
+let mobileHoverObserver: IntersectionObserver | null = null
+
+function initMobileHover() {
+  // Use a simple screen width check (mobile devices) to activate scroll hover
+  const isMobile = window.matchMedia('(max-width: 768px)').matches
+  if (!isMobile) return
+
+  // Clean up any existing observer before HTMX swaps new content
+  if (mobileHoverObserver) {
+    mobileHoverObserver.disconnect()
+  }
+
+  const observerOptions = {
+    root: null, // viewport
+    rootMargin: '-30% 0px -30% 0px', // Center 40% of the screen
+    threshold: 0
+  }
+
+  mobileHoverObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('ruri-mobile-hover')
+      } else {
+        entry.target.classList.remove('ruri-mobile-hover')
+      }
+    })
+  }, observerOptions)
+
+  // Use the actual wrapper classes that are rendered in the DOM
+  const targets = document.querySelectorAll(
+    '.ruri-panel-wrapper, .ruri-bento-item, .ruri-button, .ruri-btn-icon, .ruri-hud-btn-wrapper'
+  )
+  targets.forEach((target) => mobileHoverObserver!.observe(target))
+}
+
 function initNavToggle() {
   // Use event delegation on document so it handles HTMX re-renders smoothly
   document.addEventListener('click', (e) => {
@@ -666,7 +704,7 @@ function initNavToggle() {
     }
 
     // Close mobile nav when clicking a link inside the nav menu
-    if (target.closest('.ruri-nav-links a')) {
+    if (target.closest('.ruri-nav-links a, .ruri-nav-mobile-drawer a')) {
       document.body.classList.remove('nav-open')
       document.cookie = 'nav-open=false; path=/; max-age=86400'
       return
@@ -680,19 +718,30 @@ function initNavToggle() {
   })
 }
 
-function initAll() {
-  initThemeToggle()
+// Global event listeners that delegate and should only be attached ONCE
+function initGlobalEvents() {
   initNavToggle()
   initTabs()
-  initMotionToggle()
-  initBentoTracking()
-  initCharts()
   initDialogs()
   initSwipeNav()
 }
 
-initAll()
+// Element-specific initializers that must run every time HTMX swaps the DOM
+function initLocalElements() {
+  initThemeToggle()
+  initMotionToggle()
+  initBentoTracking()
+  initCharts()
+  initMobileHover()
+}
 
+// Run globals once on initial page load
+initGlobalEvents()
+
+// Run locals on initial page load
+initLocalElements()
+
+// Re-run locals whenever HTMX swaps in new content
 document.addEventListener('htmx:load', () => {
-  initAll()
+  initLocalElements()
 })
