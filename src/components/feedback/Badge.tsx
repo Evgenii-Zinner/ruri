@@ -24,7 +24,7 @@ export function Badge({
   const isCritical = variant === 'danger' || variant === 'warning'
   const blinkClass = blink ? (isCritical ? 'ruri-badge-blink-sharp' : 'ruri-badge-blink-soft') : ''
   const badgeClass =
-    `inline-flex items-center font-mono text-[10px] uppercase tracking-widest border px-2 py-0.5 rounded-sm backdrop-blur-sm ${vStyles.badgeClass} ${blinkClass} ${className}`.trim()
+    `inline-flex items-center font-mono text-[10px] uppercase tracking-widest border px-2 py-0.5 rounded-sm ${vStyles.badgeClass} ${blinkClass} ${className}`.trim()
 
   const glowStyles =
     glow && !blink

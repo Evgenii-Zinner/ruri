@@ -197,14 +197,18 @@ h1, h2, h3, h4, h5, h6, .font-orbitron { font-family: 'Orbitron', sans-serif; le
 }
 
 /* Panels & Layout Geometry */
-.ruri-panel-wrapper { position: relative; z-index: 1; transform: translateZ(0); filter: drop-shadow(var(--ruri-shadow-glow)); transition: filter 0.4s ease; }
-.ruri-panel-wrapper:hover, .ruri-panel-wrapper:focus-within { filter: drop-shadow(var(--ruri-shadow-glow-hover)); }
-.ruri-panel-bg { position: relative; width: 100%; height: 100%; background: var(--ruri-panel-bg-color); border: 1px solid var(--ruri-panel-border-color); box-shadow: var(--ruri-panel-shadow-inset); overflow: hidden; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
+.ruri-panel-wrapper { position: relative; z-index: 1; transform: translateZ(0); transition: filter 0.4s ease; }
+.ruri-panel-bg { position: relative; width: 100%; height: 100%; background: var(--ruri-panel-bg-color); border: 1px solid var(--ruri-panel-border-color); box-shadow: var(--ruri-panel-shadow-inset), var(--ruri-shadow-glow); overflow: hidden; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
+.ruri-panel-wrapper:hover .ruri-panel-bg, .ruri-panel-wrapper.ruri-mobile-hover .ruri-panel-bg, .ruri-panel-wrapper:focus-within .ruri-panel-bg { box-shadow: var(--ruri-panel-shadow-inset), var(--ruri-shadow-glow-hover); }
 .ruri-panel-bg > * { position: relative; z-index: 2; }
-.ruri-panel-bg::before { content: ''; position: absolute; inset: 0; background-image: var(--ruri-hex-grid); background-size: 31.2px 18px; background-attachment: fixed; pointer-events: none; z-index: 0; opacity: 0.25; transition: opacity 0.4s ease; }
+.ruri-panel-bg::before { content: ''; position: absolute; inset: 0; background-image: var(--ruri-hex-grid); background-size: 31.2px 18px; pointer-events: none; z-index: 0; opacity: 0.25; transition: opacity 0.4s ease; }
 .ruri-panel-wrapper:hover .ruri-panel-bg::before { opacity: 0.55; }
 .ruri-panel-bg::after { content: ''; position: absolute; top: -16px; left: 0; right: 0; bottom: -16px; background: repeating-linear-gradient(to bottom, var(--ruri-crt-color-1) 0px, var(--ruri-crt-color-1) 1px, transparent 1px, transparent 4px); background-size: 100% 4px; pointer-events: none; z-index: 1; opacity: var(--ruri-crt-scanline-opacity); animation: ruri-crt-drift 10s linear infinite; transition: opacity 0.4s ease; }
 .ruri-panel-wrapper:hover .ruri-panel-bg::after { opacity: 0.85; }
+
+/* Optimize nested panels: hide redundant scanlines and hex grids */
+.ruri-panel-wrapper .ruri-panel-wrapper .ruri-panel-bg::before,
+.ruri-panel-wrapper .ruri-panel-wrapper .ruri-panel-bg::after { display: none; }
 
 @media (max-width: 768px) {
   .ruri-panel-bg::after { background: repeating-linear-gradient(to bottom, var(--ruri-crt-color-1) 0px, var(--ruri-crt-color-1) 0.5px, transparent 0.5px, transparent 2px); background-size: 100% 2px; }
