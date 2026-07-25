@@ -4,69 +4,69 @@ export function getVariantClasses(variant: ThemeVariant | string) {
   switch (variant) {
     case 'success':
       return {
-        hex: 'var(--ruri-success)',
-        textClass: 'text-[var(--ruri-success)]',
-        baseColorClass: 'text-[var(--ruri-success)] border-[var(--ruri-success)]',
+        hex: 'oklch(var(--ruri-success))',
+        textClass: 'text-ruriSuccess',
+        baseColorClass: 'text-ruriSuccess border-ruriSuccess',
         bgClass: '',
-        bgStyle: 'rgba(var(--ruri-success-rgb), 0.12)',
-        stripeColor: 'rgba(var(--ruri-success-rgb), 0.18)',
-        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-success-rgb),0.25))',
-        badgeClass: 'text-[var(--ruri-success)] border-[var(--ruri-success)]/30'
+        bgStyle: 'oklch(var(--ruri-success) / 0.12)',
+        stripeColor: 'oklch(var(--ruri-success) / 0.18)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) oklch(var(--ruri-success) / 0.25))',
+        badgeClass: 'text-ruriSuccess border-ruriSuccess/30'
       }
     case 'warning':
       return {
-        hex: 'var(--ruri-warning)',
-        textClass: 'text-[var(--ruri-warning)]',
-        baseColorClass: 'text-[var(--ruri-warning)] border-[var(--ruri-warning)]',
+        hex: 'oklch(var(--ruri-warning))',
+        textClass: 'text-ruriWarning',
+        baseColorClass: 'text-ruriWarning border-ruriWarning',
         bgClass: '',
-        bgStyle: 'rgba(var(--ruri-warning-rgb), 0.12)',
-        stripeColor: 'rgba(var(--ruri-warning-rgb), 0.18)',
-        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-warning-rgb),0.25))',
-        badgeClass: 'text-[var(--ruri-warning)] border-[var(--ruri-warning)]/30'
+        bgStyle: 'oklch(var(--ruri-warning) / 0.12)',
+        stripeColor: 'oklch(var(--ruri-warning) / 0.18)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) oklch(var(--ruri-warning) / 0.25))',
+        badgeClass: 'text-ruriWarning border-ruriWarning/30'
       }
     case 'danger':
       return {
-        hex: 'var(--ruri-danger)',
-        textClass: 'text-[var(--ruri-danger)]',
-        baseColorClass: 'text-[var(--ruri-danger)] border-[var(--ruri-danger)]',
+        hex: 'oklch(var(--ruri-danger))',
+        textClass: 'text-ruriDanger',
+        baseColorClass: 'text-ruriDanger border-ruriDanger',
         bgClass: '',
-        bgStyle: 'rgba(var(--ruri-danger-rgb), 0.12)',
-        stripeColor: 'rgba(var(--ruri-danger-rgb), 0.18)',
-        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-danger-rgb),0.25))',
-        badgeClass: 'text-[var(--ruri-danger)] border-[var(--ruri-danger)]/30'
+        bgStyle: 'oklch(var(--ruri-danger) / 0.12)',
+        stripeColor: 'oklch(var(--ruri-danger) / 0.18)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) oklch(var(--ruri-danger) / 0.25))',
+        badgeClass: 'text-ruriDanger border-ruriDanger/30'
       }
     case 'info':
       return {
-        hex: 'var(--ruri-info)',
-        textClass: 'text-[var(--ruri-info)]',
-        baseColorClass: 'text-[var(--ruri-info)] border-[var(--ruri-info)]',
+        hex: 'oklch(var(--ruri-info))',
+        textClass: 'text-ruriInfo',
+        baseColorClass: 'text-ruriInfo border-ruriInfo',
         bgClass: '',
-        bgStyle: 'rgba(var(--ruri-info-rgb), 0.12)',
-        stripeColor: 'rgba(var(--ruri-info-rgb), 0.18)',
-        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-info-rgb),0.25))',
-        badgeClass: 'text-[var(--ruri-info)] border-[var(--ruri-info)]/30'
+        bgStyle: 'oklch(var(--ruri-info) / 0.12)',
+        stripeColor: 'oklch(var(--ruri-info) / 0.18)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) oklch(var(--ruri-info) / 0.25))',
+        badgeClass: 'text-ruriInfo border-ruriInfo/30'
       }
     case 'neutral':
       return {
-        hex: 'var(--ruri-neutral)',
-        textClass: 'text-[var(--ruri-neutral)]',
-        baseColorClass: 'text-[var(--ruri-neutral)] border-[var(--ruri-neutral)]/20',
+        hex: 'oklch(var(--ruri-neutral))',
+        textClass: 'text-ruriNeutral',
+        baseColorClass: 'text-ruriNeutral border-ruriNeutral/20',
         bgClass: '',
-        bgStyle: 'rgba(var(--ruri-neutral-rgb), 0.08)',
-        stripeColor: 'rgba(var(--ruri-neutral-rgb), 0.10)',
-        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-neutral-rgb),0.15))',
-        badgeClass: 'text-[var(--ruri-neutral)] border-[var(--ruri-neutral)]/20'
+        bgStyle: 'oklch(var(--ruri-neutral) / 0.08)',
+        stripeColor: 'oklch(var(--ruri-neutral) / 0.10)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) oklch(var(--ruri-neutral) / 0.15))',
+        badgeClass: 'text-ruriNeutral border-ruriNeutral/20'
       }
     case 'default':
     default:
       return {
-        hex: 'var(--ruri-primary)',
+        hex: 'oklch(var(--ruri-primary))',
         textClass: 'text-ruriPrimary',
         baseColorClass: 'text-ruriPrimary border-ruriPrimary',
         bgClass: '',
-        bgStyle: 'rgba(var(--ruri-primary-rgb), 0.12)',
-        stripeColor: 'rgba(var(--ruri-primary-rgb), 0.18)',
-        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) rgba(var(--ruri-primary-rgb),0.25))',
+        bgStyle: 'oklch(var(--ruri-primary) / 0.12)',
+        stripeColor: 'oklch(var(--ruri-primary) / 0.18)',
+        dropShadow: 'drop-shadow(0 0 var(--ruri-glow-blur) oklch(var(--ruri-primary) / 0.25))',
         badgeClass: 'text-ruriPrimary border-ruriPrimary/30'
       }
   }
