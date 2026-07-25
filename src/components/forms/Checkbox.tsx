@@ -37,42 +37,26 @@ export function Checkbox({
         {...props}
       />
 
-      {/* Checkbox Outline Sibling */}
-      <div class="relative w-[22px] h-[19px] text-ruriPrimary/40 group-hover:text-ruriPrimary peer-checked:text-ruriPrimary transition-colors duration-200">
-        <svg
-          class="absolute inset-0 w-full h-full text-current"
-          viewBox="0 0 1000 866"
-          fill="var(--ruri-bg-surface)"
-          stroke="currentColor"
-          stroke-width="70"
-        >
-          <use href="#ruri-hex-symbol" />
-        </svg>
-      </div>
+      {/* Icon Container */}
+      <div class="relative w-[24px] h-[21px] shrink-0 peer-checked:[&_.check-border]:bg-ruriPrimary peer-checked:[&_.check-border]:drop-shadow-[0_0_4px_currentColor] peer-checked:[&_.check-indicator]:opacity-100">
+        
+        {/* 1. Outer Hexagon (Border Base) */}
+        <div
+          class="check-border absolute inset-0 bg-ruriPrimary/40 group-hover:bg-ruriPrimary transition-all duration-200"
+          style={{ clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}
+        />
 
-      {/* Hexagon Fill Sibling (visible when checked) */}
-      <svg
-        class="absolute left-0 w-[22px] h-[19px] p-[2px] text-ruriPrimary/15 opacity-0 peer-checked:opacity-100 transition-opacity duration-200 pointer-events-none"
-        viewBox="0 0 1000 866"
-        fill="currentColor"
-      >
-        <use href="#ruri-hex-symbol" />
-      </svg>
+        {/* 2. Inner Hexagon (Hollow Space) */}
+        <div
+          class="absolute top-[1.5px] bottom-[1.5px] left-[1.5px] right-[1.5px] bg-[var(--ruri-bg-surface)] pointer-events-none"
+          style={{ clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}
+        />
 
-      {/* Crosshair Sibling (visible when checked) */}
-      <div
-        class="absolute left-0 w-[22px] h-[22px] flex items-center justify-center opacity-0 peer-checked:opacity-100 transition-opacity duration-200 text-ruriPrimary pointer-events-none"
-        style={{ filter: 'drop-shadow(0 0 3px currentColor)' }}
-      >
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1.5" />
-        </svg>
+        {/* 3. Check Indicator (Smaller Solid Inner Hexagon) */}
+        <div
+          class="check-indicator absolute top-[5px] bottom-[5px] left-[5px] right-[5px] bg-ruriPrimary opacity-0 transition-all duration-200 pointer-events-none"
+          style={{ clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}
+        />
       </div>
 
       {label && (
