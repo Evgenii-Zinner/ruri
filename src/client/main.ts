@@ -127,30 +127,37 @@ function initMotionToggle() {
   }
 }
 
+let bentoTrackingInitialized = false;
+
 function initBentoTracking() {
   // Throttled mouse-tracking for high-performance hover gradients
-  const items = document.querySelectorAll('.ruri-bento-item')
+  // Delegated to document to avoid memory leaks on HTMX swaps
+  if (bentoTrackingInitialized) return;
+  bentoTrackingInitialized = true;
 
-  items.forEach((item) => {
-    let ticking = false
-    const el = item as HTMLElement
+  let ticking = false;
 
-    el.addEventListener('mousemove', (e) => {
+  document.addEventListener('mousemove', (e) => {
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+
+    const bentoItem = target.closest('.ruri-bento-item') as HTMLElement | null;
+
+    if (bentoItem) {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const rect = el.getBoundingClientRect()
-          const x = e.clientX - rect.left
-          const y = e.clientY - rect.top
+          const rect = bentoItem.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
 
-          el.style.setProperty('--mouse-x', `${x}px`)
-          el.style.setProperty('--mouse-y', `${y}px`)
-
-          ticking = false
-        })
-        ticking = true
+          bentoItem.style.setProperty('--mouse-x', `${x}px`);
+          bentoItem.style.setProperty('--mouse-y', `${y}px`);
+          ticking = false;
+        });
+        ticking = true;
       }
-    })
-  })
+    }
+  }, { passive: true });
 }
 
 // Expose global chart instances mapping
@@ -260,6 +267,16 @@ function initCharts() {
       const isSecondary = dualAxis && i === 1
       const sLabel = seriesLabels && seriesLabels[i] ? seriesLabels[i] : `Series ${i + 1}`
 
+      // Pre-calculate hexagon offsets outside to save massive amounts of Math calls
+      const hexOffsetsX: number[] = [];
+      const hexOffsetsY: number[] = [];
+      const size = 4 * (window.devicePixelRatio || 1);
+      for (let k = 0; k < 6; k++) {
+        const angle = (Math.PI / 3) * k;
+        hexOffsetsX.push(size * Math.cos(angle));
+        hexOffsetsY.push(size * Math.sin(angle));
+      }
+
       series.push({
         label: sLabel,
         scale: isSecondary ? 'y2' : 'y',
@@ -279,7 +296,7 @@ function initCharts() {
             if (idx1 - idx0 > 60) return false
 
             ctx.beginPath()
-            const size = 4 * (window.devicePixelRatio || 1)
+
             for (let j = idx0; j <= idx1; j++) {
               const yVal = yData[j]
               if (yVal == null) continue
@@ -287,9 +304,8 @@ function initCharts() {
               const cy = Math.round(u.valToPos(yVal, series.scale!, true))
 
               for (let k = 0; k < 6; k++) {
-                const angle = (Math.PI / 3) * k // Flat-top hex
-                const px = cx + size * Math.cos(angle)
-                const py = cy + size * Math.sin(angle)
+                const px = cx + hexOffsetsX[k]
+                const py = cy + hexOffsetsY[k]
                 if (k === 0) ctx.moveTo(px, py)
                 else ctx.lineTo(px, py)
               }
@@ -359,6 +375,7 @@ function initCharts() {
       }
     }
 
+    let lastTooltipIdx: number | null = null;
     const opts: uPlot.Options = {
       width: container.clientWidth || 300,
       height: (container.clientHeight || 120) - legendHeight,
@@ -394,12 +411,14 @@ function initCharts() {
             const { idx } = u.cursor
             if (idx == null || idx < 0 || !u.data || !u.data[0] || u.data[0][idx] == null) {
               if (tooltipEl) tooltipEl.style.display = 'none'
+              lastTooltipIdx = null;
               return
             }
 
             const snappedX = Math.round(u.valToPos(u.data[0][idx], 'x'))
             if (isNaN(snappedX) || snappedX < 0) {
               if (tooltipEl) tooltipEl.style.display = 'none'
+              lastTooltipIdx = null;
               return
             }
 
@@ -410,47 +429,52 @@ function initCharts() {
             }
 
             if (showTooltip && tooltipEl) {
-              const isLight = document.documentElement.getAttribute('data-theme') === 'light'
-              tooltipEl.style.background = isLight
-                ? 'rgba(245, 248, 255, 0.95)'
-                : 'rgba(10, 15, 25, 0.9)'
-              tooltipEl.style.color = isLight ? '#000000' : '#ffffff'
-              tooltipEl.style.borderColor = `rgba(${primaryRgb}, ${isLight ? '0.3' : '0.4'})`
+              // Only rebuild innerHTML if idx changed
+              if (idx !== lastTooltipIdx) {
+                lastTooltipIdx = idx;
 
-              const xVal = u.data[0][idx]
-              const formattedX =
-                liveMode && typeof xVal === 'number'
-                  ? new Date(xVal).toLocaleTimeString()
-                  : `X: ${xVal}`
+                const isLight = document.documentElement.getAttribute('data-theme') === 'light'
+                tooltipEl.style.background = isLight
+                  ? 'rgba(245, 248, 255, 0.95)'
+                  : 'rgba(10, 15, 25, 0.9)'
+                tooltipEl.style.color = isLight ? '#000000' : '#ffffff'
+                tooltipEl.style.borderColor = `rgba(${primaryRgb}, ${isLight ? '0.3' : '0.4'})`
 
-              let html = `<div class="font-bold text-xs border-b ${
-                isLight ? 'border-black/20' : 'border-white/20'
-              } pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`
-              for (let i = 1; i < u.series.length; i++) {
-                const s = u.series[i]
-                const val = u.data[i][idx]
-                const stroke = (s.stroke as string) || `rgb(${primaryRgb})`
-                const label = s.label || `Series ${i}`
-                const formattedVal =
-                  val != null
-                    ? typeof val === 'number'
-                      ? Number.isInteger(val)
-                        ? val.toString()
-                        : val.toFixed(1)
-                      : String(val)
-                    : 'N/A'
+                const xVal = u.data[0][idx]
+                const formattedX =
+                  liveMode && typeof xVal === 'number'
+                    ? new Date(xVal).toLocaleTimeString()
+                    : `X: ${xVal}`
 
-                html += `<div class="flex items-center justify-between gap-4 text-[11px] font-mono leading-tight py-0.5">
-                  <span class="flex items-center gap-1.5 opacity-95">
-                    <span class="inline-block w-2 h-2 rounded-sm" style="background:${stroke}"></span>
-                    ${label}
-                  </span>
-                  <span class="font-bold" style="color:${stroke}">${formattedVal}</span>
-                </div>`
+                let html = `<div class="font-bold text-xs border-b ${
+                  isLight ? 'border-black/20' : 'border-white/20'
+                } pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`
+                for (let i = 1; i < u.series.length; i++) {
+                  const s = u.series[i]
+                  const val = u.data[i][idx]
+                  const stroke = (s.stroke as string) || `rgb(${primaryRgb})`
+                  const label = s.label || `Series ${i}`
+                  const formattedVal =
+                    val != null
+                      ? typeof val === 'number'
+                        ? Number.isInteger(val)
+                          ? val.toString()
+                          : val.toFixed(1)
+                        : String(val)
+                      : 'N/A'
+
+                  html += `<div class="flex items-center justify-between gap-4 text-[11px] font-mono leading-tight py-0.5">
+                    <span class="flex items-center gap-1.5 opacity-95">
+                      <span class="inline-block w-2 h-2 rounded-sm" style="background:${stroke}"></span>
+                      ${label}
+                    </span>
+                    <span class="font-bold" style="color:${stroke}">${formattedVal}</span>
+                  </div>`
+                }
+
+                tooltipEl.innerHTML = html
+                tooltipEl.style.display = 'block'
               }
-
-              tooltipEl.innerHTML = html
-              tooltipEl.style.display = 'block'
 
               const over = u.root.querySelector('.u-over') as HTMLElement
               const overWidth = over ? over.clientWidth : 300
@@ -518,9 +542,15 @@ function initCharts() {
           }
 
           // Cleanup old data falling out of the window to prevent memory leaks
-          while (newData[0][0] < now - timeWindow - 2000) {
+          // Use single slice operation instead of repeated shift() for better performance
+          const cutoff = now - timeWindow - 2000;
+          let dropCount = 0;
+          while (dropCount < newData[0].length && newData[0][dropCount] < cutoff) {
+            dropCount++;
+          }
+          if (dropCount > 0) {
             for (let i = 0; i < newData.length; i++) {
-              newData[i].shift()
+              newData[i] = newData[i].slice(dropCount);
             }
           }
 
@@ -724,13 +754,13 @@ function initGlobalEvents() {
   initTabs()
   initDialogs()
   initSwipeNav()
+  initBentoTracking()
 }
 
 // Element-specific initializers that must run every time HTMX swaps the DOM
 function initLocalElements() {
   initThemeToggle()
   initMotionToggle()
-  initBentoTracking()
   initCharts()
   initMobileHover()
 }
