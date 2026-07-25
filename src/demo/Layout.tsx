@@ -1,5 +1,5 @@
 import type { Child } from 'hono/jsx'
-import { Text, ThemeToggle, ThemeScript, Nav, Footer, Avatar, HexSprite } from '../index'
+import { Text, ThemeToggle, ThemeScript, Nav, Footer, Avatar, HexSprite, Cluster, Container } from '../index'
 
 export interface LayoutProps {
   children?: Child
@@ -44,19 +44,24 @@ export function Layout({
         <HexSprite />
         <Nav
           brand={
-            <a href="/" class="flex items-center gap-2 no-underline">
+            <Cluster gap={2} as="a" href="/" class="no-underline">
               <Text
                 as="span"
-                class="font-light tracking-widest text-sm font-sans uppercase text-ruriPrimary"
+                font="sans"
+                size="sm"
+                weight="light"
+                transform="uppercase"
+                tracking="widest"
+                variant="primary"
               >
                 🌌 Ruri.sys
               </Text>
-            </a>
+            </Cluster>
           }
           links={links}
           currentPath={currentPath}
           actions={
-            <div class="flex items-center gap-3">
+            <Cluster gap={3}>
               <ThemeToggle />
               <Avatar
                 size="sm"
@@ -64,11 +69,11 @@ export function Layout({
                 alt="User Avatar"
                 class="cursor-pointer hover:opacity-80 transition-opacity"
               />
-            </div>
+            </Cluster>
           }
         />
 
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-20">{children}</main>
+        <Container size="xl" as="main" class="py-6 sm:py-10 pb-20">{children}</Container>
 
         <Footer status="RURI.SYS // ONLINE">
           <span>© 2026 Ruri UI Framework</span>

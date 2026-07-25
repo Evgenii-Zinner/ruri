@@ -1,5 +1,5 @@
 import { Layout } from '../Layout'
-import { Text, Bento, BentoItem, Chart, MetricCard } from '../../index'
+import { Text, Bento, BentoItem, Chart, MetricCard, Stack, Section, Box } from '../../index'
 
 export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
   return (
@@ -10,21 +10,15 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
       description="Comprehensive testing ground for all chart types, multi-series data, and performance stress tests powered by µPlot."
       pageTitle="Graphs - Ruri UI"
     >
-      <div class="space-y-16">
+      <Stack gap={16}>
         {/* Mouse Tracking & Crosshair Sync */}
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Mouse-Tracked & Synchronized Telemetry (X-Axis Crosshair & Tooltips)
-          </Text>
-          <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Section category="Mouse-Tracked & Synchronized Telemetry (X-Axis Crosshair & Tooltips)">
+          <Bento>
             <BentoItem title="Processor Core Load (Synced Group A)">
-              <Text class="text-xs opacity-70 mb-2">
+              <Text size="xs" opacity={70} class="mb-2">
                 Hover to track closest X-axis point. Synchronized with Memory Array.
               </Text>
-              <div class="mt-4">
+              <Box class="mt-4">
                 <Chart
                   data={[
                     [12, 18, 35, 42, 28, 55, 62, 48, 70, 65, 82, 90],
@@ -39,14 +33,14 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   showAxes={true}
                   showGrid={true}
                 />
-              </div>
+              </Box>
             </BentoItem>
 
             <BentoItem title="Memory & Network Throughput (Synced Group A)">
-              <Text class="text-xs opacity-70 mb-2">
+              <Text size="xs" opacity={70} class="mb-2">
                 Locks to exact same X-point simultaneously with vertical crosshair.
               </Text>
-              <div class="mt-4">
+              <Box class="mt-4">
                 <Chart
                   data={[
                     [4.2, 4.8, 5.5, 6.1, 5.8, 7.2, 7.8, 8.4, 9.1, 8.9, 9.8, 11.2],
@@ -62,32 +56,26 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   showAxes={true}
                   showGrid={true}
                 />
-              </div>
+              </Box>
             </BentoItem>
           </Bento>
-        </section>
+        </Section>
 
         {/* Line Charts */}
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Standard Line & Multi-Series Charts
-          </Text>
-          <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Section category="Standard Line & Multi-Series Charts">
+          <Bento>
             <BentoItem title="Single Line (Default Color)">
-              <div class="mt-4">
+              <Box class="mt-4">
                 <Chart
                   data={[10, 15, 13, 20, 18, 25, 22, 30]}
                   type="line"
                   height={150}
                   seriesLabels={['Primary Stream']}
                 />
-              </div>
+              </Box>
             </BentoItem>
             <BentoItem title="Single Line (Custom Color)">
-              <div class="mt-4">
+              <Box class="mt-4">
                 <Chart
                   data={[30, 22, 25, 18, 20, 13, 15, 10]}
                   type="line"
@@ -95,10 +83,10 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   colors={['rgb(244, 63, 94)']} // Rose color
                   seriesLabels={['Thermal Variance']}
                 />
-              </div>
+              </Box>
             </BentoItem>
             <BentoItem title="Multi-Line (Auto Colors)" class="md:col-span-2">
-              <div class="mt-4">
+              <Box class="mt-4">
                 <Chart
                   data={[
                     [5, 10, 15, 20, 25, 30, 35, 40],
@@ -110,14 +98,14 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   seriesLabels={['Alpha Cluster', 'Beta Cluster', 'Gamma Cluster']}
                   fillOpacities={[0, 0, 0]} // Transparent fill to show only lines
                 />
-              </div>
+              </Box>
             </BentoItem>
-            <BentoItem title="Stress Test (10,000 Points)">
-              <Text class="text-xs opacity-70 mb-4">
+            <BentoItem title="Stress Test (10,000 Points)" class="md:col-span-2">
+              <Text size="xs" opacity={70} class="mb-4">
                 Verifying µPlot's performance capabilities with a large dataset.
               </Text>
-              <div class="mt-4" id="stress-test-container">
-                <Text class="text-xs opacity-50 italic">Generating 10k points on mount...</Text>
+              <Box class="mt-4" id="stress-test-container">
+                <Text size="xs" opacity={50} italic>Generating 10k points on mount...</Text>
                 <script
                   dangerouslySetInnerHTML={{
                     __html: `
@@ -166,10 +154,10 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                 `
                   }}
                 />
-              </div>
+              </Box>
             </BentoItem>
           </Bento>
-        </section>
+        </Section>
 
         {/* Area & Bar Charts */}
         <section>
@@ -217,19 +205,13 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
         </section>
 
         {/* Live Data & Stress Testing */}
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Performance & Live Simulation
-          </Text>
-          <Bento class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Section category="Performance & Live Simulation">
+          <Bento>
             <BentoItem title="Telemetry Endpoint Polling (HTMX)">
-              <Text class="text-xs opacity-70 mb-4">
+              <Text size="xs" opacity={70} class="mb-4">
                 Using MetricCard component to poll /api/metrics endpoints.
               </Text>
-              <div class="mt-4">
+              <Box class="mt-4">
                 <MetricCard
                   id="live-cpu-metric"
                   label="CPU load // LIVE"
@@ -240,14 +222,14 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   hx-trigger="every 4s"
                   hx-swap="outerHTML"
                 />
-              </div>
+              </Box>
             </BentoItem>
 
             <BentoItem title="Live Data Stream (Client Simulation)">
-              <Text class="text-xs opacity-70 mb-4">
+              <Text size="xs" opacity={70} class="mb-4">
                 Simulating high-frequency data push via client script.
               </Text>
-              <div class="mt-4">
+              <Box class="mt-4">
                 <Chart
                   id="live-chart-demo"
                   data={[Array(50).fill(0)]}
@@ -282,11 +264,11 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                 `
                   }}
                 />
-              </div>
+              </Box>
             </BentoItem>
           </Bento>
-        </section>
-      </div>
+        </Section>
+      </Stack>
     </Layout>
   )
 }

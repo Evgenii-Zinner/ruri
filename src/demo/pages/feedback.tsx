@@ -1,5 +1,5 @@
 import { Layout } from '../Layout'
-import { Text, Alert, Badge, Progress, Panel } from '../../index'
+import { Alert, Badge, Progress, Panel, Stack, Section, SectionHeader, Cluster } from '../../index'
 
 export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '') {
   return (
@@ -10,15 +10,9 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
       description="Alerts, badges, and progress indicators."
       pageTitle="Feedback - Ruri UI"
     >
-      <div class="space-y-16">
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Alerts
-          </Text>
-          <div class="space-y-4">
+      <Stack gap={16}>
+        <Section title="Alerts">
+          <Stack gap={4}>
             <Alert variant="info" title="Information">
               Telemetry link established successfully on port 8080.
             </Alert>
@@ -31,31 +25,25 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
             <Alert variant="danger" title="Critical Error">
               Main engine failure detected. Immediate shutdown required.
             </Alert>
-          </div>
-        </section>
+          </Stack>
+        </Section>
 
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Badges
-          </Text>
+        <Section title="Badges">
           <Panel title="System Status Tags">
-            <div class="space-y-6">
+            <Stack gap={6}>
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">Normal State</Text>
-                <div class="flex flex-wrap gap-4">
+                <SectionHeader title="Normal State" />
+                <Cluster gap={4}>
                   <Badge variant="default">Default</Badge>
                   <Badge variant="neutral">Neutral</Badge>
                   <Badge variant="success">Online</Badge>
                   <Badge variant="warning">Standby</Badge>
                   <Badge variant="danger">Offline</Badge>
-                </div>
+                </Cluster>
               </div>
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">Glowing State</Text>
-                <div class="flex flex-wrap gap-4">
+                <SectionHeader title="Glowing State" />
+                <Cluster gap={4}>
                   <Badge variant="default" glow>
                     Default
                   </Badge>
@@ -71,11 +59,11 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
                   <Badge variant="danger" glow>
                     Offline
                   </Badge>
-                </div>
+                </Cluster>
               </div>
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">Blinking / Alerting State</Text>
-                <div class="flex flex-wrap gap-4">
+                <SectionHeader title="Blinking / Alerting State" />
+                <Cluster gap={4}>
                   <Badge variant="default" blink>
                     Default
                   </Badge>
@@ -91,21 +79,15 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
                   <Badge variant="danger" blink>
                     Offline
                   </Badge>
-                </div>
+                </Cluster>
               </div>
-            </div>
+            </Stack>
           </Panel>
-        </section>
+        </Section>
 
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Progress Indicators
-          </Text>
+        <Section title="Progress Indicators">
           <Panel title="Process Completion">
-            <div class="space-y-8">
+            <Stack gap={8}>
               <div>
                 <div class="flex justify-between text-xs mb-2 opacity-70">
                   <span>Data Compilation</span>
@@ -127,10 +109,10 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
                 </div>
                 <Progress value={99} class="h-4" barClass="bg-amber-500" />
               </div>
-            </div>
+            </Stack>
           </Panel>
-        </section>
-      </div>
+        </Section>
+      </Stack>
     </Layout>
   )
 }

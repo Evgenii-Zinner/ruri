@@ -8,7 +8,10 @@ import {
   Avatar,
   HexMenu,
   HoneycombImage,
-  HoneycombCarousel
+  HoneycombCarousel,
+  Stack,
+  Section,
+  Cluster
 } from '../../index'
 
 export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '') {
@@ -20,19 +23,13 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
       description="Floating UI elements, dialogs, and interactive media subsystems."
       pageTitle="Overlays - Ruri UI"
     >
-      <div class="space-y-16">
+      <Stack gap={16}>
         {/* ==============================================================
             HEXAGONAL NAVIGATION MENU SHOWCASE (HEXAGRAM STYLE)
             ============================================================== */}
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Hexagonal Navigation Grid (HexMenu)
-          </Text>
+        <Section category="Hexagonal Navigation Grid (HexMenu)">
           <Panel title="Honeycomb Command Array">
-            <div class="flex justify-center p-8 bg-ruriVoid/50 rounded-sm">
+            <Cluster justify="center" class="p-8 bg-ruriVoid/50 rounded-sm">
               <HexMenu
                 size="xl"
                 gap={4}
@@ -183,9 +180,9 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
                   }
                 ]}
               />
-            </div>
+            </Cluster>
           </Panel>
-        </section>
+        </Section>
 
         {/* ==============================================================
             AVATAR SHOWCASE
@@ -475,21 +472,15 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
           </Panel>
         </section>
 
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Tooltips
-          </Text>
+        <Section category="Tooltips">
           <Panel title="Hover Information">
-            <div class="flex flex-wrap gap-8 items-center h-32">
+            <Cluster gap={8} class="h-32">
               <Tooltip content="System telemetry stream link">
-                <Button class="bg-transparent border border-ruriPrimary/30">Hover Me (Top)</Button>
+                <Button variant="default">Hover Me (Top)</Button>
               </Tooltip>
 
               <Tooltip content="Engage primary thrusters" position="bottom">
-                <Button class="bg-transparent border border-ruriPrimary/30">
+                <Button variant="default">
                   Hover Me (Bottom)
                 </Button>
               </Tooltip>
@@ -497,19 +488,13 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
               <Tooltip content="Warning: Destructive action" position="right">
                 <Button variant="danger">Hover Me (Right)</Button>
               </Tooltip>
-            </div>
+            </Cluster>
           </Panel>
-        </section>
+        </Section>
 
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Dialogs / Modals
-          </Text>
+        <Section category="Dialogs / Modals">
           <Panel title="Modal Triggers">
-            <div class="flex flex-wrap gap-6">
+            <Cluster gap={6}>
               {/* Info Dialog */}
               <Dialog
                 id="dlg-info"
@@ -518,10 +503,10 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
                 onConfirmText="Acknowledge"
                 onCancelText="Dismiss"
               >
-                <div class="space-y-4">
+                <Stack gap={4}>
                   <Text>Primary node is currently operating at nominal parameters.</Text>
-                  <Text class="font-mono text-xs opacity-70">Uptime: 45 days, 12 hours.</Text>
-                </div>
+                  <Text font="mono" size="xs" opacity={70}>Uptime: 45 days, 12 hours.</Text>
+                </Stack>
               </Dialog>
               <Button data-ruri-dialog-trigger="dlg-info" variant="info">
                 Open Info Dialog
@@ -529,28 +514,28 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
 
               {/* Warning Dialog */}
               <Dialog id="dlg-warn" title="CRITICAL ALERT">
-                <div class="space-y-4">
-                  <Text class="text-rose-400 font-mono text-xs">
+                <Stack gap={4}>
+                  <Text variant="danger" font="mono" size="xs">
                     Warning: Proceeding will purge all active memory caches. This action cannot be
                     reversed.
                   </Text>
-                  <div class="flex justify-end gap-3 mt-6 pt-3 border-t border-ruriPrimary/15">
+                  <Cluster justify="end" gap={3} class="mt-6 pt-3 border-t border-ruriOutline">
                     <Button data-ruri-dialog-close="cancel" variant="neutral">
                       Cancel
                     </Button>
                     <Button variant="danger" data-ruri-dialog-close="ok">
                       Confirm Purge
                     </Button>
-                  </div>
-                </div>
+                  </Cluster>
+                </Stack>
               </Dialog>
               <Button data-ruri-dialog-trigger="dlg-warn" variant="danger">
                 Open Warning Dialog
               </Button>
-            </div>
+            </Cluster>
           </Panel>
-        </section>
-      </div>
+        </Section>
+      </Stack>
     </Layout>
   )
 }

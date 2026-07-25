@@ -14,6 +14,7 @@ export * from './components/actions/HexMenu'
 export * from './components/actions/MotionToggle'
 export * from './components/actions/ThemeToggle'
 export * from './components/actions/ThemeScript'
+export * from './components/actions/Toolbar'
 
 // Images & Media
 export * from './components/images/HoneycombImage'
@@ -29,6 +30,12 @@ export * from './components/forms/Slider'
 // Layout & Structural Containers
 export * from './components/layout/Container'
 export * from './components/layout/Panel'
+export * from './components/layout/Stack'
+export * from './components/layout/Grid'
+export * from './components/layout/Box'
+export * from './components/layout/Cluster'
+export * from './components/layout/Section'
+export * from './components/layout/SectionHeader'
 export * from './components/layout/Frame'
 export * from './components/layout/Bento'
 export * from './components/layout/Nav'
@@ -42,12 +49,16 @@ export * from './components/feedback/Alert'
 export * from './components/feedback/Badge'
 export * from './components/feedback/Progress'
 export * from './components/feedback/Spinner'
+export * from './components/feedback/Callout'
 
 // Data Visualization
 export * from './components/data/Chart'
 export * from './components/data/Table'
 export * from './components/data/Metrics'
 export * from './components/data/List'
+export * from './components/data/Code'
+export * from './components/data/TerminalLog'
+export * from './components/data/DataList'
 
 // Overlays & Floating Elements
 export * from './components/overlays/Dialog'

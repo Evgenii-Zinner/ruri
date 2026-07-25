@@ -1,5 +1,5 @@
 import { Layout } from '../Layout'
-import { Text, Button, CTA, Badge, Frame } from '../../index'
+import { Button, CTA, Frame, Stack, Grid, Cluster, Toolbar, SectionHeader } from '../../index'
 
 export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') {
   return (
@@ -10,74 +10,55 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
       description="Sci-fi HUD buttons, shape variants, and tactical action toolbars."
       pageTitle="Buttons - Ruri UI"
     >
-      <div class="space-y-12">
+      <Stack gap={12}>
         {/* Section 1: High-Fidelity Cyberpunk HUD Buttons (Featured Shapes) */}
-        <section class="space-y-6">
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            1. Signature Cyberpunk HUD Shapes (2-Layer Clip-Path Outline & Glowing Shadows)
-          </Text>
+        <Stack gap={6}>
+          <SectionHeader title="1. Signature Cyberpunk HUD Shapes (2-Layer Clip-Path Outline & Glowing Shadows)" />
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <Grid cols={{ sm: 1, lg: 3 }} gap={6}>
             {/* Shape 1: Cyber Cut with Top Notch & Accent Dots */}
-            <div class="p-6 border border-ruriPrimary/15 bg-ruriVoid/40 flex flex-col gap-4">
-              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">
-                // Cyber Cut (Top Notch & Dots)
-              </div>
-              <div class="flex flex-wrap gap-4 items-center">
+            <Toolbar title="Cyber Cut (Top Notch & Dots)">
+              <Cluster gap={4}>
                 <Button shape="cyber" variant="info">
                   SYSTEM SECURE
                 </Button>
                 <Button shape="cyber" variant="success">
                   NOMINAL ACTIVE
                 </Button>
-              </div>
-            </div>
+              </Cluster>
+            </Toolbar>
 
             {/* Shape 2: Tech Stripes & Chamfered Edges */}
-            <div class="p-6 border border-ruriPrimary/15 bg-ruriVoid/40 flex flex-col gap-4">
-              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">
-                // Tech Stripes & Chamfers
-              </div>
-              <div class="flex flex-wrap gap-4 items-center">
+            <Toolbar title="Tech Stripes & Chamfers">
+              <Cluster gap={4}>
                 <Button shape="stripes" variant="warning">
                   INITIALIZE LINK
                 </Button>
                 <Button shape="stripes" variant="info">
                   CONNECT SAT
                 </Button>
-              </div>
-            </div>
+              </Cluster>
+            </Toolbar>
 
             {/* Shape 3: Tactical Side-Bar */}
-            <div class="p-6 border border-ruriPrimary/15 bg-ruriVoid/40 flex flex-col gap-4">
-              <div class="text-[10px] font-mono opacity-50 uppercase tracking-widest">
-                // Tactical Side-Bar Accent
-              </div>
-              <div class="flex flex-wrap gap-4 items-center">
+            <Toolbar title="Tactical Side-Bar Accent">
+              <Cluster gap={4}>
                 <Button shape="side-bar" variant="danger">
                   DATA STREAM_
                 </Button>
                 <Button shape="side-bar" variant="neutral">
                   SYS.STANDBY
                 </Button>
-              </div>
-            </div>
-          </div>
-        </section>
+              </Cluster>
+            </Toolbar>
+          </Grid>
+        </Stack>
 
         {/* Section 2: HUD Button Shape Geometries */}
-        <section class="space-y-6">
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            2. Tactical Shape Library (Modular HUD Outlines)
-          </Text>
+        <Stack gap={6}>
+          <SectionHeader title="2. Tactical Shape Library (Modular HUD Outlines)" />
 
-          <div class="flex flex-wrap gap-4 items-center">
+          <Cluster gap={4}>
             {/* Cyber */}
             <Button shape="cyber" variant="default">
               [CYBER]
@@ -110,19 +91,14 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
 
             {/* Accent Block Bar */}
             <Button shape="block">[BLOCK]</Button>
-          </div>
-        </section>
+          </Cluster>
+        </Stack>
 
         {/* Section 3: Tactical Color Status Variants */}
-        <section class="space-y-6">
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            3. Tactical Color Status Variants (High-Fidelity Shapes)
-          </Text>
+        <Stack gap={6}>
+          <SectionHeader title="3. Tactical Color Status Variants (High-Fidelity Shapes)" />
 
-          <div class="flex flex-wrap gap-4 items-center">
+          <Cluster gap={4}>
             <Button variant="default" shape="cyber">
               SYS.PRIMARY
             </Button>
@@ -141,26 +117,17 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
             <Button variant="neutral" shape="stripes">
               SYS.STANDBY
             </Button>
-          </div>
-        </section>
+          </Cluster>
+        </Stack>
 
         {/* Section 4: Interactive Control Matrices & Micro-Animations */}
-        <section class="space-y-6">
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            4. Interactive Control Matrices & Micro-Animations
-          </Text>
+        <Stack gap={6}>
+          <SectionHeader title="4. Interactive Control Matrices & Micro-Animations" />
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Grid cols={{ sm: 1, md: 2 }} gap={6}>
             {/* Toolbar 1: Command Matrix */}
-            <div class="p-5 border border-ruriPrimary/20 bg-ruriVoid/60 flex flex-col gap-4">
-              <div class="flex justify-between items-center font-mono text-xs opacity-70 border-b border-ruriPrimary/15 pb-2">
-                <span>COMMAND_MATRIX_V1</span>
-                <Badge variant="success">READY</Badge>
-              </div>
-              <div class="flex flex-wrap gap-3 items-center">
+            <Toolbar title="COMMAND_MATRIX_V1" badge="READY" badgeVariant="success">
+              <Cluster gap={3}>
                 <Button variant="info" shape="cyber">
                   ⚡ EXECUTE PURGE
                 </Button>
@@ -170,37 +137,28 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
                 <Button variant="neutral" shape="notch">
                   FLUSH BUFFER
                 </Button>
-              </div>
-            </div>
+              </Cluster>
+            </Toolbar>
 
             {/* Toolbar 2: Security Controls */}
-            <div class="p-5 border border-ruriPrimary/20 bg-ruriVoid/60 flex flex-col gap-4">
-              <div class="flex justify-between items-center font-mono text-xs opacity-70 border-b border-ruriPrimary/15 pb-2">
-                <span>TACTICAL_OVERRIDE</span>
-                <Badge variant="danger">LOCKED</Badge>
-              </div>
-              <div class="flex flex-wrap gap-3 items-center">
+            <Toolbar title="TACTICAL_OVERRIDE" badge="LOCKED" badgeVariant="danger">
+              <Cluster gap={3}>
                 <Button variant="danger" shape="cyber" jitter>
                   ⚡ ENGAGE SHIELDS
                 </Button>
                 <Button variant="success" shape="dots">
                   LOCK VECTOR
                 </Button>
-              </div>
-            </div>
-          </div>
-        </section>
+              </Cluster>
+            </Toolbar>
+          </Grid>
+        </Stack>
 
         {/* Section 5: Holographic Frames & CTA */}
-        <section class="space-y-6">
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-2 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            5. Holographic Frames & Call to Action (Cyber & Stripes Formats)
-          </Text>
+        <Stack gap={6}>
+          <SectionHeader title="5. Holographic Frames & Call to Action (Cyber & Stripes Formats)" />
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Grid cols={{ sm: 1, md: 2 }} gap={6}>
             <Frame
               variant="cyber"
               title="Targeting Matrix // active_lock"
@@ -219,23 +177,23 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
                 fluid and styled for high-density HUD sub-modules.
               </span>
             </Frame>
-          </div>
+          </Grid>
 
           <CTA
             title="Synchronize Command Console"
             description="Establish secure websocket uplink to primary node clusters and execute system diagnostics."
           >
-            <div class="flex flex-wrap gap-4 justify-center">
+            <Cluster gap={4} justify="center">
               <Button variant="info" shape="cyber">
                 ⚡ INITIATE LINK
               </Button>
               <Button variant="neutral" shape="stripes">
                 ABSTAIN
               </Button>
-            </div>
+            </Cluster>
           </CTA>
-        </section>
-      </div>
+        </Stack>
+      </Stack>
     </Layout>
   )
 }

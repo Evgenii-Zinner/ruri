@@ -14,7 +14,9 @@ import {
   TableHeader,
   TableCell,
   Bento,
-  BentoItem
+  BentoItem,
+  DataList,
+  DataRow
 } from '../../index'
 
 export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
@@ -23,33 +25,33 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
       id: 'specs',
       label: 'System Specs',
       content: (
-        <div class="space-y-2 font-mono text-xs opacity-80">
-          <div>PROCESSOR: RURI_CORE_V8 (ACTIVE)</div>
-          <div>THREAD LOCKS: NOMINAL (64/64)</div>
-          <div>BUS LOAD: 0.04%</div>
-        </div>
+        <DataList>
+          <DataRow label="PROCESSOR" value="RURI_CORE_V8 (ACTIVE)" />
+          <DataRow label="THREAD LOCKS" value="NOMINAL (64/64)" />
+          <DataRow label="BUS LOAD" value="0.04%" />
+        </DataList>
       )
     },
     {
       id: 'threats',
       label: 'Threat Log',
       content: (
-        <div class="space-y-2 font-mono text-xs opacity-80">
-          <div>FW_WALL: ACTIVE (SECURE)</div>
-          <div>INTRUSIONS: 0 DETECTED</div>
-          <div class="text-emerald-500">// ALL PROTOCOLS SAFE</div>
-        </div>
+        <DataList>
+          <DataRow label="FW_WALL" value="ACTIVE (SECURE)" />
+          <DataRow label="INTRUSIONS" value="0 DETECTED" />
+          <DataRow label="PROTOCOLS" value="ALL PROTOCOLS SAFE" variant="success" />
+        </DataList>
       )
     },
     {
       id: 'uplink',
       label: 'Uplink Sync',
       content: (
-        <div class="space-y-2 font-mono text-xs opacity-80">
-          <div>BANDWIDTH: 10 Gbps (SAT)</div>
-          <div>LATENCY: 14.8 ms (STABLE)</div>
-          <div>UPLINK: SYNCHRONIZED</div>
-        </div>
+        <DataList>
+          <DataRow label="BANDWIDTH" value="10 Gbps (SAT)" />
+          <DataRow label="LATENCY" value="14.8 ms (STABLE)" />
+          <DataRow label="UPLINK" value="SYNCHRONIZED" />
+        </DataList>
       )
     }
   ]

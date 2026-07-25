@@ -9,7 +9,11 @@ import {
   TableCell,
   Separator,
   Panel,
-  Badge
+  Badge,
+  Stack,
+  Section,
+  SectionHeader,
+  Cluster
 } from '../../index'
 
 export function renderDataPage(isNavOpen: boolean, currentPath: string = '') {
@@ -116,14 +120,8 @@ export function renderDataPage(isNavOpen: boolean, currentPath: string = '') {
       description="Tables, lists, and layout separators."
       pageTitle="Data - Ruri UI"
     >
-      <div class="space-y-16">
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Data Tables (Striped, Vertical Grid Lines & Sticky Header)
-          </Text>
+      <Stack gap={16}>
+        <Section title="Data Tables (Striped, Vertical Grid Lines & Sticky Header)">
           <Panel title="System Nodes Matrix" contentClass="p-0">
             <Table gridLines striped stickyHeader>
               <TableHead>
@@ -162,47 +160,39 @@ export function renderDataPage(isNavOpen: boolean, currentPath: string = '') {
               </TableBody>
             </Table>
           </Panel>
-        </section>
+        </Section>
 
-        <section>
-          <Text
-            as="h2"
-            class="text-xs font-light font-sans mb-6 uppercase tracking-widest text-ruriPrimary/80"
-          >
-            Separators & Dividers
-          </Text>
+        <Section title="Separators & Dividers">
           <Panel title="Content Divisions">
-            <div class="space-y-6">
+            <Stack gap={6}>
               <div>
-                <Text class="text-xs opacity-60 mb-2 font-mono">Standard 1px Line Separator</Text>
+                <SectionHeader title="Standard 1px Line Separator" />
                 <Text>Section Alpha: Primary configurations and user settings.</Text>
                 <Separator />
                 <Text>Section Beta: Advanced hardware toggles and telemetry streams.</Text>
               </div>
 
               <div>
-                <Text class="text-xs opacity-60 mb-2 font-mono">Labelled 1px Line Separator</Text>
+                <SectionHeader title="Labelled 1px Line Separator" />
                 <Text>Section Beta: Advanced hardware toggles and telemetry streams.</Text>
                 <Separator label="SYS.CFG" />
                 <Text>Section Gamma: Experimental features. Use with caution.</Text>
               </div>
 
               <div>
-                <Text class="text-xs opacity-60 mb-3 font-mono">
-                  Inline Vertical 1px Separators
-                </Text>
-                <div class="flex items-center gap-3 h-8 bg-ruriPrimary/5 px-4 border border-ruriPrimary/20">
+                <SectionHeader title="Inline Vertical 1px Separators" />
+                <Cluster gap={3} class="h-8 bg-ruriPrimary/5 px-4 border border-ruriPrimary/20">
                   <Text class="text-xs font-mono">Inline Item A</Text>
                   <Separator orientation="vertical" />
                   <Text class="text-xs font-mono">Inline Item B</Text>
                   <Separator orientation="vertical" />
                   <Text class="text-xs font-mono">Inline Item C</Text>
-                </div>
+                </Cluster>
               </div>
-            </div>
+            </Stack>
           </Panel>
-        </section>
-      </div>
+        </Section>
+      </Stack>
     </Layout>
   )
 }
