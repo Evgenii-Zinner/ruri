@@ -24,6 +24,25 @@ export function Nav({
   currentPath = '',
   ...props
 }: NavProps) {
+  const scriptContent = `
+    if (!window._ruriNavEventsBound) {
+      window._ruriNavEventsBound = true;
+      document.addEventListener('click', function(e) {
+        var toggle = e.target.closest('.ruri-nav-toggle');
+        if (toggle) {
+          e.preventDefault();
+          var isOpen = document.body.classList.toggle('nav-open');
+          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          return;
+        }
+        var drawerLink = e.target.closest('.ruri-nav-mobile-drawer a');
+        if (drawerLink) {
+          document.body.classList.remove('nav-open');
+        }
+      });
+    }
+  `
+
   return (
     <nav
       class={`ruri-nav sticky top-0 z-50 w-full border-b border-[var(--ruri-primary)]/20 bg-[var(--ruri-bg-void)]/90 backdrop-blur-md px-4 sm:px-6 py-2.5 ${className}`.trim()}
@@ -128,6 +147,7 @@ export function Nav({
       `
         }}
       />
+      <script dangerouslySetInnerHTML={{ __html: scriptContent }} />
     </nav>
   )
 }

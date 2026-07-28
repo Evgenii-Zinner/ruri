@@ -24,6 +24,7 @@ export function Header({
     'ruri-header w-full border-b border-ruriPrimary/20',
     sticky ? 'sticky top-0 z-50' : '',
     glassmorphism ? 'bg-ruriVoidBg/90 backdrop-blur-md' : 'bg-ruriVoidBg',
+    'max-w-[var(--ruri-container-lg)] mx-auto',
     className
   ]
     .filter(Boolean)
@@ -52,7 +53,7 @@ export function Header({
 
   return (
     <header class={containerClasses}>
-      <div class="flex items-center justify-between w-full max-w-7xl mx-auto px-4 sm:px-6 py-2.5 gap-4">
+      <div class="flex items-center justify-between w-full mx-auto px-4 sm:px-6 py-2.5 gap-4">
         {/* Brand & Logo */}
         <div class="flex items-center gap-2 flex-shrink-0">
           {logo && <div class="ruri-header-logo">{logo}</div>}

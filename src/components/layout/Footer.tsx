@@ -32,7 +32,7 @@ export function Footer({
       class={`w-full border-t border-[var(--ruri-primary)]/30 bg-[var(--ruri-bg-void)] bg-opacity-90 backdrop-blur-md relative z-40 px-6 py-8 flex flex-col gap-8 font-mono text-xs text-[var(--ruri-text-main)]/60 ${className}`.trim()}
       {...props}
     >
-      <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between gap-8">
+      <div class="max-w-[var(--ruri-container-lg)] mx-auto w-full flex flex-col md:flex-row justify-between gap-8">
         {/* Brand Section */}
         <div class="flex flex-col gap-4">
           <div class="flex items-center gap-3">
