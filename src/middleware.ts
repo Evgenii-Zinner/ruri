@@ -215,7 +215,10 @@ h1, h2, h3, h4, h5, h6, .font-orbitron { font-family: 'Orbitron', sans-serif; le
 
 /* Optimize nested panels: hide redundant scanlines and hex grids */
 .ruri-panel-wrapper .ruri-panel-wrapper .ruri-panel-bg::before,
-.ruri-panel-wrapper .ruri-panel-wrapper .ruri-panel-bg::after { display: none; }
+.ruri-panel-wrapper .ruri-panel-wrapper .ruri-panel-bg::after,
+.ruri-no-crt .ruri-panel-bg::before,
+.ruri-no-crt .ruri-panel-bg::after,
+.ruri-no-crt .ruri-crt-overlay { display: none !important; opacity: 0 !important; }
 
 @media (max-width: 768px) {
   .ruri-panel-bg::after { background: repeating-linear-gradient(to bottom, var(--ruri-crt-color-1) 0px, var(--ruri-crt-color-1) 0.5px, transparent 0.5px, transparent 2px); background-size: 100% 2px; }
@@ -655,6 +658,7 @@ export function ruriMiddleware(options: RuriMiddlewareOptions = {}): MiddlewareH
       }
 
       const styleBlock = `
+<script id="ruri-passive-events">(function(){if(typeof EventTarget!=='undefined'){var a=EventTarget.prototype.addEventListener;EventTarget.prototype.addEventListener=function(t,f,o){if(t==='touchstart'||t==='touchmove'){if(typeof o==='boolean'){o={capture:o,passive:true};}else if(typeof o==='object'&&o!==null){if(o.passive===undefined)o.passive=true;}else{o={passive:true};}}return a.call(this,t,f,o);};}})();</script>
 <style id="ruri-ui-middleware-styles">
 ${RURI_CORE_CSS_TOKENS}
 ${customOverrides ? `:root { ${customOverrides} }` : ''}
