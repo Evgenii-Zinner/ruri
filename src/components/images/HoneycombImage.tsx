@@ -32,8 +32,8 @@ export function HoneycombImage({
   variant = 'default',
   header,
   footer,
-  columns = 7,
-  rows = 4,
+  columns = 6,
+  rows = 3,
   gap = 8,
   hexSize = 100,
   withPanel = false,
@@ -116,7 +116,10 @@ export function HoneycombImage({
   const renderMediaCanvas = () => (
     <div
       class="relative w-full max-w-full transition-all duration-300"
-      style={{ aspectRatio: `${totalWidth} / ${totalHeight}` }}
+      style={{
+        aspectRatio: `${totalWidth} / ${totalHeight}`,
+        contain: 'layout paint'
+      }}
     >
       {tiles.map((tile) => (
         <div
@@ -127,7 +130,8 @@ export function HoneycombImage({
             top: `${tile.topPct}%`,
             width: `${widthPct}%`,
             height: `${heightPct}%`,
-            transform: `translate(${tile.dx}px, ${tile.dy}px) scale(0.96)`,
+            transform: `translate3d(${tile.dx}px, ${tile.dy}px, 0px) scale3d(0.96, 0.96, 1)`,
+            willChange: 'transform',
             transitionDelay: `${tile.delay}ms`
           }}
         >
