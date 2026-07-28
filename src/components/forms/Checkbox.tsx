@@ -38,11 +38,11 @@ export function Checkbox({
       />
 
       {/* Icon Container */}
-      <div class="relative w-[24px] h-[21px] shrink-0 peer-checked:[&_.check-border]:bg-ruriPrimary peer-checked:[&_.check-border]:drop-shadow-[0_0_4px_currentColor] peer-checked:[&_.check-indicator]:opacity-100">
+      <div class="relative w-[24px] h-[21px] shrink-0">
         
         {/* 1. Outer Hexagon (Border Base) */}
         <div
-          class="check-border absolute inset-0 bg-ruriPrimary/40 group-hover:bg-ruriPrimary transition-all duration-200"
+          class="check-border absolute inset-0 bg-ruriPrimary/40 group-hover:bg-ruriPrimary peer-checked:bg-ruriPrimary peer-checked:drop-shadow-[0_0_4px_currentColor] transition-all duration-200"
           style={{ clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}
         />
 
@@ -54,7 +54,7 @@ export function Checkbox({
 
         {/* 3. Check Indicator (Smaller Solid Inner Hexagon) */}
         <div
-          class="check-indicator absolute top-[5px] bottom-[5px] left-[5px] right-[5px] bg-ruriPrimary opacity-0 transition-all duration-200 pointer-events-none"
+          class="check-indicator absolute top-[5px] bottom-[5px] left-[5px] right-[5px] bg-ruriPrimary opacity-0 peer-checked:opacity-100 transition-all duration-200 pointer-events-none"
           style={{ clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }}
         />
       </div>

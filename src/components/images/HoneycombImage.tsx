@@ -113,17 +113,19 @@ export function HoneycombImage({
         >
           <Corners variant="panel" class={vStyles.textClass} />
 
-          {header && (
+          {(header || footer) && (
             <div
               class="px-4 py-2 text-xs font-mono font-bold uppercase tracking-widest border-b flex justify-between items-center z-10 relative"
               style={{ borderColor: colorHex, color: colorHex }}
             >
-              <div class="flex items-center gap-2">
-                <svg width="8" height="6.93" viewBox="0 0 1000 866" class="fill-current">
-                  <use href="#ruri-hex-symbol" />
-                </svg>
-                <span>{header}</span>
-              </div>
+              {header ? (
+                <div class="flex items-center gap-2">
+                  <svg width="8" height="6.93" viewBox="0 0 1000 866" class="fill-current">
+                    <use href="#ruri-hex-symbol" />
+                  </svg>
+                  <span>{header}</span>
+                </div>
+              ) : <div />}
               {footer && (
                 <span class="text-[10px] opacity-70 font-mono">{footer}</span>
               )}
@@ -191,17 +193,19 @@ export function HoneycombImage({
       {...props}
     >
       <div class="relative w-full h-full overflow-hidden">
-        {header && (
+        {(header || footer) && (
           <div
             class="px-4 py-2 text-xs font-mono font-bold uppercase tracking-widest border-b flex justify-between items-center z-10 relative"
             style={{ borderColor: colorHex, color: colorHex }}
           >
-            <div class="flex items-center gap-2">
-              <svg width="8" height="6.93" viewBox="0 0 1000 866" class="fill-current">
-                <use href="#ruri-hex-symbol" />
-              </svg>
-              <span>{header}</span>
-            </div>
+            {header ? (
+              <div class="flex items-center gap-2">
+                <svg width="8" height="6.93" viewBox="0 0 1000 866" class="fill-current">
+                  <use href="#ruri-hex-symbol" />
+                </svg>
+                <span>{header}</span>
+              </div>
+            ) : <div />}
             {footer && (
               <span class="text-[10px] opacity-70 font-mono">{footer}</span>
             )}

@@ -609,16 +609,17 @@ body.nav-open .ruri-nav-icon-close { display: block !important; }
   background: var(--ruri-bg-surface-variant);
 }
 
-.ruri-delimiter {
-  border: none;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(var(--ruri-primary-rgb), 0.3),
-    transparent
-  );
-}
+/* Table styles */
+.ruri-table { width: 100%; text-align: left; border-collapse: collapse; font-family: 'Share Tech Mono', monospace; font-size: 0.875rem; color: var(--ruri-text-main); }
+.ruri-table th, .ruri-table td { padding: 0.75rem 1rem; }
+.ruri-table th { font-weight: 600; color: var(--ruri-primary); text-transform: uppercase; letter-spacing: 0.05em; background: rgba(var(--ruri-primary-rgb), 0.05); border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.3); }
+.ruri-table td { border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.1); }
+.ruri-table tr { transition: background-color 0.2s ease; }
+.ruri-table tr:hover { background-color: rgba(var(--ruri-primary-rgb), 0.1); color: var(--ruri-primary); }
+.ruri-table-striped tbody tr:nth-child(even) { background-color: rgba(var(--ruri-primary-rgb), 0.04); }
+.ruri-table-grid th, .ruri-table-grid td { border-right: 1px solid rgba(var(--ruri-primary-rgb), 0.15); }
+.ruri-table-grid th:last-child, .ruri-table-grid td:last-child { border-right: none; }
+.ruri-table-sticky thead { position: sticky; top: 0; z-index: 10; background: var(--ruri-bg-surface); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(var(--ruri-primary-rgb), 0.3); }
 `
 
 /**
