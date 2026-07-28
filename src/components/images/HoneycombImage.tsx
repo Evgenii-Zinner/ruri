@@ -117,8 +117,7 @@ export function HoneycombImage({
     <div
       class="relative w-full max-w-full transition-all duration-300"
       style={{
-        aspectRatio: `${totalWidth} / ${totalHeight}`,
-        contain: 'layout paint'
+        aspectRatio: `${totalWidth} / ${totalHeight}`
       }}
     >
       {tiles.map((tile) => (
