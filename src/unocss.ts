@@ -93,7 +93,7 @@ export const ruriUnoPreflights: any[] = [
   --ruri-corner-hover-opacity: 1.0;
   --ruri-glow-blur: 3px;
   --ruri-glow-opacity: 0.25;
-  --ruri-crt-scanline-opacity: 0.65;
+  --ruri-crt-scanline-opacity: 0.35;
   --ruri-bg-void: oklch(0% 0 0);
   --ruri-text-main: oklch(100% 0 0);
   --ruri-bg-surface: oklch(14% 0.015 240 / 0.75);
@@ -107,7 +107,7 @@ export const ruriUnoPreflights: any[] = [
   --ruri-panel-shadow-inset: inset 0 0 16px oklch(var(--ruri-primary-lch) / 0.03);
   --ruri-panel-corner-color: oklch(var(--ruri-primary-lch) / 0.55);
   --ruri-panel-corner-hover: oklch(var(--ruri-primary-lch));
-  --ruri-crt-color-1: oklch(0% 0 0 / 0.45);
+  --ruri-crt-color-1: oklch(0% 0 0 / 0.35);
   --ruri-btn-border: oklch(var(--ruri-primary-lch) / 0.3);
   --ruri-btn-color: oklch(var(--ruri-primary-lch));
   --ruri-btn-corner-color: oklch(var(--ruri-primary-lch) / 0.55);
@@ -162,7 +162,7 @@ export const ruriUnoPreflights: any[] = [
   --ruri-panel-shadow-inset: inset 0 0 10px oklch(var(--ruri-primary-lch) / 0.02);
   --ruri-panel-corner-color: oklch(var(--ruri-primary-lch) / 0.45);
   --ruri-panel-corner-hover: oklch(var(--ruri-primary-lch));
-  --ruri-crt-color-1: oklch(100% 0 0 / 0.45);
+  --ruri-crt-color-1: oklch(15% 0.02 240 / 0.12);
   --ruri-btn-border: oklch(var(--ruri-primary-lch) / 0.3);
   --ruri-btn-color: oklch(var(--ruri-primary-lch));
   --ruri-btn-corner-color: oklch(var(--ruri-primary-lch) / 0.45);

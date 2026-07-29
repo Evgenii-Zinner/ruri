@@ -134,12 +134,11 @@ export function HoneycombImage({
             transitionDelay: `${tile.delay}ms`
           }}
         >
-          {/* Outer Hexagon Seam Frame (Border dissolves to 0 on hover so hexes fuse seamlessly) */}
+          {/* Outer Hexagon Seam Frame */}
           <div
-            class="w-full h-full p-[1.5px] transition-all duration-500 group-hover:p-0 group-hover:bg-transparent group-hover:shadow-none"
+            class="w-full h-full transition-all duration-500 overflow-hidden"
             style={{
               clipPath: hexClip,
-              backgroundColor: colorHex,
               color: colorHex
             }}
           >

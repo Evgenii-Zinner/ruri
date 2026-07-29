@@ -44,7 +44,7 @@ export const RURI_CORE_CSS_TOKENS = `
   --ruri-corner-hover-opacity: 1.0;
   --ruri-glow-blur: 3px;
   --ruri-glow-opacity: 0.25;
-  --ruri-crt-scanline-opacity: 0.65;
+  --ruri-crt-scanline-opacity: 0.35;
   --ruri-oled: #000000;
   --ruri-bg-void: var(--ruri-oled);
   --ruri-text-main: #ffffff;
@@ -59,7 +59,7 @@ export const RURI_CORE_CSS_TOKENS = `
   --ruri-panel-shadow-inset: inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.03);
   --ruri-panel-corner-color: rgba(var(--ruri-primary-rgb), 0.55);
   --ruri-panel-corner-hover: rgb(var(--ruri-primary-rgb));
-  --ruri-crt-color-1: rgba(0, 0, 0, 0.45);
+  --ruri-crt-color-1: rgba(0, 0, 0, 0.35);
   --ruri-btn-border: rgba(var(--ruri-primary-rgb), 0.3);
   --ruri-btn-color: rgb(var(--ruri-primary-rgb));
   --ruri-btn-corner-color: rgba(var(--ruri-primary-rgb), 0.55);
@@ -123,7 +123,7 @@ export const RURI_CORE_CSS_TOKENS = `
   --ruri-panel-shadow-inset: inset 0 0 10px rgba(var(--ruri-light-primary-rgb), 0.02);
   --ruri-panel-corner-color: rgba(var(--ruri-light-primary-rgb), 0.45);
   --ruri-panel-corner-hover: rgb(var(--ruri-light-primary-rgb));
-  --ruri-crt-color-1: rgba(255, 255, 255, 0.45);
+  --ruri-crt-color-1: rgba(15, 23, 42, 0.12);
   --ruri-btn-border: rgba(var(--ruri-light-primary-rgb), 0.3);
   --ruri-btn-color: rgb(var(--ruri-light-primary-rgb));
   --ruri-btn-corner-color: rgba(var(--ruri-light-primary-rgb), 0.45);
