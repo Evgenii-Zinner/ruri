@@ -138,24 +138,26 @@ function initBentoTracking() {
   let ticking = false;
 
   document.addEventListener('mousemove', (e) => {
-    const target = e.target as HTMLElement | null;
-    if (!target) return;
+    if (!ticking) {
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      const target = e.target as HTMLElement | null;
 
-    const bentoItem = target.closest('.ruri-bento-item') as HTMLElement | null;
+      window.requestAnimationFrame(() => {
+        if (target) {
+          const bentoItem = target.closest('.ruri-bento-item') as HTMLElement | null;
+          if (bentoItem) {
+            const rect = bentoItem.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
 
-    if (bentoItem) {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const rect = bentoItem.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-
-          bentoItem.style.setProperty('--mouse-x', `${x}px`);
-          bentoItem.style.setProperty('--mouse-y', `${y}px`);
-          ticking = false;
-        });
-        ticking = true;
-      }
+            bentoItem.style.setProperty('--mouse-x', `${x}px`);
+            bentoItem.style.setProperty('--mouse-y', `${y}px`);
+          }
+        }
+        ticking = false;
+      });
+      ticking = true;
     }
   }, { passive: true });
 }
