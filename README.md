@@ -1,139 +1,133 @@
 # 瑠璃 // Ruri UI Design System
 
-Ruri is a futuristic, holographic design system built specifically for **Hono JSX**, **HTMX**, and **UnoCSS**. 
+> A holographic, sci-fi cybernetic design system and component library built specifically for **Hono JSX**, **HTMX**, and **UnoCSS**.
 
-It focuses on floating projection cards, glowing vector lines, monospace telemetry screens, and dynamic SVG rendering, optimized for edge-computing and sub-millisecond page loads with zero client-side JavaScript overhead (other than HTMX).
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA%20Compliant-emerald.svg)](#-accessibility--wcag-21-aa)
+[![Runtime Overhead](https://img.shields.io/badge/Client--Side%20JS-Zero-cyan.svg)](#-features)
 
----
-
-## ⚡ Tech Stack
-
-1.  **Hono JSX**: Server-side UI rendering with JSX syntax. No heavy React runtime bundle.
-2.  **HTMX**: Handles live AJAX/polling swaps and dynamic updates, preserving state on the server.
-3.  **UnoCSS**: Ultra-fast utility CSS engine running shortcuts for holographic panels, neon typography, and animations.
-4.  **Vite + Bun**: Development server and bundling suite.
+Ruri UI provides projection cards, glowing corner vectors, monospaced telemetry views, and sci-fi layout geometry optimized for edge computing (Cloudflare Workers, Deno, Bun) with zero client-side JavaScript bundle overhead.
 
 ---
 
-## 🛸 Core Components
+## ✨ Features
 
-*   **`<HoloPanel>`**: Transparent projection container featuring custom cybernetic corner brackets, neon styling (Cyan, Amber, Crimson Danger), and optional floating animations.
-*   **`<HoloButton>`**: Glowing edge action buttons with diagnostic notch shapes, animated hover lines, and native HTMX compatibility.
-*   **`<HoloTabs>`**: High-contrast, server-ready navigation bars supporting AJAX-fetch targets.
-*   **`<HoloTelemetry>`**: Structured monospace grid for displaying system readouts and telemetry streams with color-coded status indices.
-*   **`<HoloGraph>`**: Server-rendered SVG line graph featuring custom color schemes, node coordinate rings, and neon path glows.
-*   **`<HoloStatus>`**: Diagnostic status flags with active pinging animations.
-*   **`<HoloInput>`**: Monospaced text inputs with cybernetic bottom frames and neon focus glows.
+- **⚡ Zero JS Overhead**: Powered by server-side Hono JSX and HTMX for hyper-fast sub-millisecond edge rendering.
+- **🌗 Seamless Dark & Light Themes**: Fully adaptive OKLCH dynamic color engine with zero-flash client switching.
+- **♿ WCAG 2.1 AA Compliant**: Carefully calibrated color contrast ($\ge 4.5:1$ text, $\ge 3.0:1$ UI boundaries) with luminous, non-dirty light theme elevations.
+- **📐 Sci-Fi Geometry**: Custom corner bracket vectors, HUD frames, sci-fi clip-paths, and interactive telemetry grids.
+- **🎨 UnoCSS Engine**: Preset utility classes for glows, neon drop-shadows, and cybernetic layouts.
 
 ---
 
-## 🚀 Getting Started
+## 📦 Installation
 
-### Prerequisites
-Make sure you have [Bun](https://bun.sh) installed.
-
-### Installation
-Clone or navigate to the directory and run:
 ```bash
-bun install
+# Using Bun
+bun add ruri-ui
+
+# Using NPM
+npm install ruri-ui
 ```
 
-### Setup
+---
 
-1. **Install Dependencies**:
-  ```bash
-   bun install hono htmx.org unocss
-  ```
+## 🚀 Quick Start
 
-2. **Configure UnoCSS**:
-  - Add `uno.config.ts` (see the documentation for full configuration details).
-  - Include UnoCSS in your build pipeline (e.g., Vite, Next.js).
+### 1. Register Hono Middleware
 
-3. **Add Ruri CSS**:
-  - Include the **base styles** in your global CSS file.
-  - Example:
-    ```html
-    <link rel="stylesheet" href="/styles/ruri.css">
-    ```
+Inject the complete Ruri UI CSS design system tokens and dynamic OKLCH engine directly into your Hono app:
 
-4. **Integrate HTMX**:
-  - Add HTMX and the SSE extension to your HTML.
-  - Configure HTMX for your backend (e.g., Hono):
-    ```javascript
-    import { Hono } from 'hono';
-    const app = new Hono();
-    app.get('/', (c) => c.html('<div hx-get="/data" hx-trigger="load">Load Data</div>'));
-    ```
+```typescript
+import { Hono } from 'hono'
+import { ruriMiddleware, RURI_CORE_CSS_TOKENS } from 'ruri-ui'
 
-### Run Dev Server
-Launch Vite dev server:
-```bash
-bun run dev
+const app = new Hono()
+
+// Injects dynamic theme middleware
+app.use('*', ruriMiddleware({ theme: 'auto' }))
+
+app.get('/', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <title>Ruri UI App</title>
+        <style>${RURI_CORE_CSS_TOKENS}</style>
+      </head>
+      <body>
+        <main class="max-w-4xl mx-auto p-8">
+          <h1 class="ruri-glow-text text-4xl mb-4">SYSTEM ONLINE</h1>
+        </main>
+      </body>
+    </html>
+  `)
+})
 ```
-
-The application will run by default at `http://localhost:5173`.
 
 ---
 
-## 💻 Component Usage Examples
+## 🛸 Components Overview
 
-### Button (with HTMX)
-```jsx
-import { Button } from './components/Button';
+### 1. Panel (Holographic Projection Cards)
+```tsx
+import { Panel } from 'ruri-ui'
+
+export const StatusCard = () => (
+  <Panel shape="sci-fi" glow={true} class="p-6">
+    <h3 class="ruri-glow-text text-xl">TELEMETRY DATA</h3>
+    <p class="text-ruriMuted">All orbital arrays operational.</p>
+  </Panel>
+)
+```
+
+### 2. Button (Corner Brackets & HTMX Compatibility)
+```tsx
+import { Button } from 'ruri-ui'
 
 export const ActionButton = () => (
-  <Button hx-post="/submit" hx-swap="outerHTML" variant="primary">
-    Initialize Sequence
+  <Button
+    variant="primary"
+    shape="corner"
+    hx-post="/api/initialize"
+    hx-swap="outerHTML"
+  >
+    INITIALIZE SEQUENCE
   </Button>
-);
+)
 ```
 
-### Panel
-```jsx
-import { Panel } from './components/Panel';
+### 3. Hero Header
+```tsx
+import { Hero } from 'ruri-ui'
 
-export const DataPanel = () => (
-  <Panel variant="warning">
-    <h3 class="ruri-glow-text">System Warning</h3>
-    <p>Temperature levels critical.</p>
-  </Panel>
-);
+export const LandingHero = () => (
+  <Hero
+    title="NEXUS GATEWAY"
+    subtitle="Sub-millisecond edge computing CMS engine."
+    glow={true}
+    shape="cyber"
+  />
+)
 ```
 
-### Tabs
-```jsx
-import { Tabs } from './components/Tabs';
-
-export const NavigationTabs = () => {
-  const tabs = [
-    { id: 'overview', label: 'Overview', active: true },
-    { id: 'logs', label: 'System Logs' }
-  ];
-  return <Tabs tabs={tabs} />;
-};
-```
+### 4. Interactive Components
+- **Forms**: `<Input>`, `<Textarea>`, `<Switch>`, `<Checkbox>`
+- **Overlays**: `<Dialog>`, `<Tooltip>`
+- **Feedback**: `<Alert>` (Variants: `success`, `warning`, `danger`, `info`)
+- **Layout**: `<Container>`, `<Header>`, `<Nav>`, `<Footer>`
 
 ---
 
-## ❓ Troubleshooting & FAQ
+## ♿ Accessibility & WCAG 2.1 AA
 
-### Common Issues
+Ruri UI strictly adheres to accessibility standards:
+- **Contrast Ratios**: Standard text meets or exceeds **4.5:1**, large text and interactive component borders satisfy **3.0:1**.
+- **Luminous Light Elevations**: Light theme replaces heavy dark black shadows with soft, translucent primary halos (`rgba(var(--ruri-primary-rgb), 0.08)`) to maintain visual clarity without "dirty" smudges.
 
-| Issue | Solution |
-| :--- | :--- |
-| **Glow effects not visible** | Ensure `--ruri-primary-rgb` is defined in `:root` and browser supports `drop-shadow`. |
-| **Animations not triggering** | Check if `IntersectionObserver` is supported in your environment. Add a polyfill if needed. |
-| **HTMX swaps not working** | Verify server endpoints exist and HTMX attributes (e.g., `hx-post`) are spelled correctly. |
-| **OKLCH colors not rendering** | Ensure you have the proper `@supports` fallbacks or pre-compile to RGB if supporting legacy browsers. |
-| **Mobile menu not opening** | Ensure HTMX class-swapping is configured properly for the nav toggle. |
-| **Dynamic classes purged by UnoCSS** | Add dynamically generated classes to the `safelist` array in your `uno.config.ts`. |
+---
 
-### Browser Support (2026)
+## 📄 License
 
-| Feature | Support | Workarounds |
-| :--- | :--- | :--- |
-| **CSS `clip-path`** | ✅ All Modern | N/A |
-| **OKLCH Colors** | ✅ All Modern | Use RGB fallbacks |
-| **View Transitions API** | ✅ All Modern | Degrades gracefully |
-| **HTMX** | ✅ All Modern | N/A |
-| **`@property` (CSS)** | ✅ All Modern | Degrades gracefully |
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
