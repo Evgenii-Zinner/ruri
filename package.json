@@ -3,15 +3,20 @@
   "version": "1.0.0",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
   "exports": {
-    ".": "./dist/index.js",
-    "./*": "./dist/*"
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./*": "./src/*"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "prepare": "vite build",
     "test": "playwright test",
     "format": "bun x prettier --write \"src/**/*.{ts,tsx,css}\"",
     "format:check": "bun x prettier --check \"src/**/*.{ts,tsx,css}\""
