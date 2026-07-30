@@ -18,7 +18,7 @@ export function Footer({
   links = [],
   copyright,
   poweredBy = false,
-  status = 'SYS.OK',
+  status,
   children,
   class: className = '',
   ...props
@@ -29,30 +29,32 @@ export function Footer({
 
   return (
     <footer
-      class={`w-full border-t border-[var(--ruri-primary)]/30 bg-[var(--ruri-bg-void)] bg-opacity-90 backdrop-blur-md relative z-40 px-6 py-8 flex flex-col gap-8 font-mono text-xs text-[var(--ruri-text-main)]/60 ${className}`.trim()}
+      class={`w-full border-t border-[var(--ruri-primary)]/30 bg-transparent relative z-40 px-4 sm:px-6 py-8 flex flex-col gap-8 font-mono text-xs text-[var(--ruri-text-main)]/60 ${className}`.trim()}
       {...props}
     >
-      <div class="max-w-[var(--ruri-container-lg)] mx-auto w-full flex flex-col md:flex-row justify-between gap-8">
+      <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between gap-8">
         {/* Brand Section */}
         <div class="flex flex-col gap-4">
           <div class="flex items-center gap-3">
             {logo && <div class="ruri-footer-logo">{logo}</div>}
-            {brandName && (
+            {brandName && !logo && (
               <span class="font-bold tracking-widest text-sm font-sans uppercase text-[var(--ruri-text-main)]">
                 {brandName}
               </span>
             )}
           </div>
 
-          <div class="flex items-center gap-4 mt-2">
-            {/* Animated status indicator */}
-            <div class="flex items-center gap-2">
-              <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse"></div>
-              <span class="tracking-widest uppercase text-[var(--ruri-primary)] font-bold">
-                {status}
-              </span>
+          {(status || poweredBy) && (
+            <div class="flex items-center gap-4 mt-2">
+              {/* Animated status indicator */}
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse"></div>
+                <span class="tracking-widest uppercase text-[var(--ruri-primary)] font-bold">
+                  {status || 'SYS.OK'}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Links Grid */}

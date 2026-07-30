@@ -45,7 +45,7 @@ export function Nav({
 
   return (
     <nav
-      class={`ruri-nav sticky top-0 z-50 w-full border-b border-[var(--ruri-primary)]/20 bg-[var(--ruri-bg-void)]/90 backdrop-blur-md px-4 sm:px-6 py-2.5 ${className}`.trim()}
+      class={`ruri-nav sticky top-0 z-50 w-full border-b border-[var(--ruri-primary)]/20 bg-[color-mix(in_srgb,var(--ruri-bg-void)_85%,transparent)] px-4 sm:px-6 py-2.5 ${className}`.trim()}
       {...props}
     >
       <div class="flex items-center justify-between w-full max-w-7xl mx-auto gap-4">
@@ -59,11 +59,10 @@ export function Nav({
             return (
               <a
                 href={link.href}
-                class={`font-mono text-xs tracking-widest uppercase transition-all hover:text-[var(--ruri-primary)] ${
-                  isActive
-                    ? 'text-[var(--ruri-primary)] font-bold border-b-2 border-[var(--ruri-primary)] pb-0.5 ruri-glow-text'
-                    : 'text-[var(--ruri-text-main)]/70 hover:opacity-100'
-                }`}
+                class={`font-mono text-xs tracking-widest uppercase transition-all hover:text-[var(--ruri-primary)] ${isActive
+                  ? 'text-[var(--ruri-primary)] font-bold border-b-2 border-[var(--ruri-primary)] pb-0.5 ruri-glow-text'
+                  : 'text-[var(--ruri-text-main)]/70 hover:opacity-100'
+                  }`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
@@ -118,11 +117,10 @@ export function Nav({
             return (
               <a
                 href={link.href}
-                class={`font-mono text-xl tracking-widest uppercase no-underline transition-all duration-300 hover:text-[var(--ruri-primary)] hover:scale-105 ${
-                  isActive
-                    ? 'text-[var(--ruri-primary)] font-bold ruri-glow-text scale-105'
-                    : 'text-[var(--ruri-text-main)]/70 hover:opacity-100'
-                }`}
+                class={`font-mono text-xl tracking-widest uppercase no-underline transition-all duration-300 hover:text-[var(--ruri-primary)] hover:scale-105 ${isActive
+                  ? 'text-[var(--ruri-primary)] font-bold ruri-glow-text scale-105'
+                  : 'text-[var(--ruri-text-main)]/70 hover:opacity-100'
+                  }`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
