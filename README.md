@@ -1,6 +1,6 @@
 # 瑠璃 // Ruri UI Design System
 
-> A holographic, sci-fi cybernetic design system and component library built specifically for **Hono JSX**, **HTMX**, and **UnoCSS**.
+> A holographic, sci-fi design system and component library built specifically for **Hono JSX**, **HTMX**, and **UnoCSS**.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA%20Compliant-emerald.svg)](#-accessibility--wcag-21-aa)
@@ -22,12 +22,28 @@ Ruri UI provides projection cards, glowing corner vectors, monospaced telemetry 
 
 ## 📦 Installation
 
-```bash
-# Using Bun
-bun add ruri-ui
+Add `ruri-ui` directly from GitHub to your project:
 
-# Using NPM
-npm install ruri-ui
+### Via package.json
+
+```json
+"dependencies": {
+  "ruri-ui": "github:Evgenii-Zinner/ruri"
+}
+```
+
+### Via CLI
+
+```bash
+# Bun
+bun add github:Evgenii-Zinner/ruri
+
+# NPM
+npm install github:Evgenii-Zinner/ruri
+
+# Yarn / PNPM
+yarn add github:Evgenii-Zinner/ruri
+pnpm add github:Evgenii-Zinner/ruri
 ```
 
 ---
