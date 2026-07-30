@@ -64,10 +64,7 @@ export function Alert({
             <span>{title}</span>
           </div>
         )}
-        <div 
-          class="font-sans text-sm leading-relaxed"
-          style={{ color: colorHex }}
-        >
+        <div class="font-sans text-sm leading-relaxed" style={{ color: colorHex }}>
           {children}
         </div>
       </div>

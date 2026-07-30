@@ -42,19 +42,19 @@ export function Section({
             </Text>
           )}
           {title && !category && !number && (
-             <Text
-               as="h2"
-               font="sans"
-               weight="light"
-               size="xs"
-               variant="primary"
-               opacity={80}
-               transform="uppercase"
-               tracking="widest"
-               class="mb-2"
-             >
-               {title}
-             </Text>
+            <Text
+              as="h2"
+              font="sans"
+              weight="light"
+              size="xs"
+              variant="primary"
+              opacity={80}
+              transform="uppercase"
+              tracking="widest"
+              class="mb-2"
+            >
+              {title}
+            </Text>
           )}
           {description && (
             <Text size="sm" opacity={80} class="leading-relaxed max-w-3xl">

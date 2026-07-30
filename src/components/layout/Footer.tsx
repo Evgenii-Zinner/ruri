@@ -26,8 +26,7 @@ export function Footer({
   ...props
 }: FooterProps) {
   const currentYear = new Date().getFullYear()
-  const displayCopyright =
-    copyright || (brandName ? `© ${currentYear} ${brandName}` : undefined)
+  const displayCopyright = copyright || (brandName ? `© ${currentYear} ${brandName}` : undefined)
 
   return (
     <footer

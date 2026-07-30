@@ -184,10 +184,10 @@ export function HoneycombImage({
                   </svg>
                   <span>{header}</span>
                 </div>
-              ) : <div />}
-              {footer && (
-                <span class="text-[10px] opacity-70 font-mono">{footer}</span>
+              ) : (
+                <div />
               )}
+              {footer && <span class="text-[10px] opacity-70 font-mono">{footer}</span>}
             </div>
           )}
 
@@ -222,10 +222,10 @@ export function HoneycombImage({
                 </svg>
                 <span>{header}</span>
               </div>
-            ) : <div />}
-            {footer && (
-              <span class="text-[10px] opacity-70 font-mono">{footer}</span>
+            ) : (
+              <div />
             )}
+            {footer && <span class="text-[10px] opacity-70 font-mono">{footer}</span>}
           </div>
         )}
 

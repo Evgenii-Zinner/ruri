@@ -12,8 +12,8 @@ export const ruriUnoColors = {
   ruriWarning: 'oklch(var(--ruri-warning-lch) / <alpha-value>)',
   ruriDanger: 'oklch(var(--ruri-danger-lch) / <alpha-value>)',
   ruriInfo: 'oklch(var(--ruri-info-lch) / <alpha-value>)',
-  ruriNeutral: 'oklch(var(--ruri-neutral-lch) / <alpha-value>)',
-};
+  ruriNeutral: 'oklch(var(--ruri-neutral-lch) / <alpha-value>)'
+}
 
 export const ruriUnoShortcuts = {
   'ruri-button':
@@ -21,15 +21,34 @@ export const ruriUnoShortcuts = {
   'ruri-panel':
     'relative p-6 border border-[var(--ruri-panel-border-color)] bg-[var(--ruri-bg-surface)] backdrop-blur-md transition-all',
   'ruri-badge':
-    'inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono uppercase tracking-wider border rounded-sm',
-};
+    'inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono uppercase tracking-wider border rounded-sm'
+}
 
 export const ruriUnoRules: any[] = [
-  ['ruri-clip-hex', { 'clip-path': 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }],
-  ['ruri-clip-notch', { 'clip-path': 'polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)' }],
-  [/^ruri-text-(xs|sm|base|lg|xl|2xl|3xl|4xl)$/, ([, size]: any) => ({ 'font-size': `var(--ruri-text-${size})` })],
-  [/^ruri-container-(sm|md|lg|xl|2xl)$/, ([, size]: any) => ({ 'max-width': `var(--ruri-container-${size})`, width: '100%', margin: '0 auto' })],
-];
+  [
+    'ruri-clip-hex',
+    { 'clip-path': 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }
+  ],
+  [
+    'ruri-clip-notch',
+    {
+      'clip-path':
+        'polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)'
+    }
+  ],
+  [
+    /^ruri-text-(xs|sm|base|lg|xl|2xl|3xl|4xl)$/,
+    ([, size]: any) => ({ 'font-size': `var(--ruri-text-${size})` })
+  ],
+  [
+    /^ruri-container-(sm|md|lg|xl|2xl)$/,
+    ([, size]: any) => ({
+      'max-width': `var(--ruri-container-${size})`,
+      width: '100%',
+      margin: '0 auto'
+    })
+  ]
+]
 
 export const ruriUnoPreflights: any[] = [
   {
@@ -302,9 +321,15 @@ body.nav-open .ruri-nav-icon-close { display: block !important; }
 .ruri-table-sticky thead { position: sticky; top: 0; z-index: 10; background: var(--ruri-bg-surface); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(var(--ruri-primary-rgb), 0.3); }
 `
   }
-];
+]
 
-export const ruriUnoSafelist = ['ruri-visible', 'ruri-active-swap', 'nav-open', 'data-theme', 'ruri-content'];
+export const ruriUnoSafelist = [
+  'ruri-visible',
+  'ruri-active-swap',
+  'nav-open',
+  'data-theme',
+  'ruri-content'
+]
 
 export const ruriUnoPostprocess = (util: any) => {
   if (util.selector && util.selector.includes(':hover')) {
@@ -312,4 +337,4 @@ export const ruriUnoPostprocess = (util: any) => {
     const mobileSelector = util.selector.replace(/:hover/g, '.ruri-mobile-hover')
     util.selector = `${util.selector}, ${mobileSelector}`
   }
-};
+}

@@ -1,5 +1,15 @@
 import type { Child } from 'hono/jsx'
-import { Text, ThemeToggle, ThemeScript, Nav, Footer, Avatar, HexSprite, Cluster, Container } from '../index'
+import {
+  Text,
+  ThemeToggle,
+  ThemeScript,
+  Nav,
+  Footer,
+  Avatar,
+  HexSprite,
+  Cluster,
+  Container
+} from '../index'
 
 export interface LayoutProps {
   children?: Child
@@ -73,7 +83,9 @@ export function Layout({
           }
         />
 
-        <Container size="xl" as="main" class="py-6 sm:py-10 pb-20">{children}</Container>
+        <Container size="xl" as="main" class="py-6 sm:py-10 pb-20">
+          {children}
+        </Container>
 
         <Footer status="RURI.SYS // ONLINE">
           <span>© 2026 Ruri UI Framework</span>

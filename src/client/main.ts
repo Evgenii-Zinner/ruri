@@ -127,39 +127,43 @@ function initMotionToggle() {
   }
 }
 
-let bentoTrackingInitialized = false;
+let bentoTrackingInitialized = false
 
 function initBentoTracking() {
   // Throttled mouse-tracking for high-performance hover gradients
   // Delegated to document to avoid memory leaks on HTMX swaps
-  if (bentoTrackingInitialized) return;
-  bentoTrackingInitialized = true;
+  if (bentoTrackingInitialized) return
+  bentoTrackingInitialized = true
 
-  let ticking = false;
+  let ticking = false
 
-  document.addEventListener('mousemove', (e) => {
-    if (!ticking) {
-      const clientX = e.clientX;
-      const clientY = e.clientY;
-      const target = e.target as HTMLElement | null;
+  document.addEventListener(
+    'mousemove',
+    (e) => {
+      if (!ticking) {
+        const clientX = e.clientX
+        const clientY = e.clientY
+        const target = e.target as HTMLElement | null
 
-      window.requestAnimationFrame(() => {
-        if (target) {
-          const bentoItem = target.closest('.ruri-bento-item') as HTMLElement | null;
-          if (bentoItem) {
-            const rect = bentoItem.getBoundingClientRect();
-            const x = clientX - rect.left;
-            const y = clientY - rect.top;
+        window.requestAnimationFrame(() => {
+          if (target) {
+            const bentoItem = target.closest('.ruri-bento-item') as HTMLElement | null
+            if (bentoItem) {
+              const rect = bentoItem.getBoundingClientRect()
+              const x = clientX - rect.left
+              const y = clientY - rect.top
 
-            bentoItem.style.setProperty('--mouse-x', `${x}px`);
-            bentoItem.style.setProperty('--mouse-y', `${y}px`);
+              bentoItem.style.setProperty('--mouse-x', `${x}px`)
+              bentoItem.style.setProperty('--mouse-y', `${y}px`)
+            }
           }
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
+          ticking = false
+        })
+        ticking = true
+      }
+    },
+    { passive: true }
+  )
 }
 
 // Expose global chart instances mapping
@@ -270,13 +274,13 @@ function initCharts() {
       const sLabel = seriesLabels && seriesLabels[i] ? seriesLabels[i] : `Series ${i + 1}`
 
       // Pre-calculate hexagon offsets outside to save massive amounts of Math calls
-      const hexOffsetsX: number[] = [];
-      const hexOffsetsY: number[] = [];
-      const size = 4 * (window.devicePixelRatio || 1);
+      const hexOffsetsX: number[] = []
+      const hexOffsetsY: number[] = []
+      const size = 4 * (window.devicePixelRatio || 1)
       for (let k = 0; k < 6; k++) {
-        const angle = (Math.PI / 3) * k;
-        hexOffsetsX.push(size * Math.cos(angle));
-        hexOffsetsY.push(size * Math.sin(angle));
+        const angle = (Math.PI / 3) * k
+        hexOffsetsX.push(size * Math.cos(angle))
+        hexOffsetsY.push(size * Math.sin(angle))
       }
 
       series.push({
@@ -377,7 +381,7 @@ function initCharts() {
       }
     }
 
-    let lastTooltipIdx: number | null = null;
+    let lastTooltipIdx: number | null = null
     const opts: uPlot.Options = {
       width: container.clientWidth || 300,
       height: (container.clientHeight || 120) - legendHeight,
@@ -413,14 +417,14 @@ function initCharts() {
             const { idx } = u.cursor
             if (idx == null || idx < 0 || !u.data || !u.data[0] || u.data[0][idx] == null) {
               if (tooltipEl) tooltipEl.style.display = 'none'
-              lastTooltipIdx = null;
+              lastTooltipIdx = null
               return
             }
 
             const snappedX = Math.round(u.valToPos(u.data[0][idx], 'x'))
             if (isNaN(snappedX) || snappedX < 0) {
               if (tooltipEl) tooltipEl.style.display = 'none'
-              lastTooltipIdx = null;
+              lastTooltipIdx = null
               return
             }
 
@@ -433,7 +437,7 @@ function initCharts() {
             if (showTooltip && tooltipEl) {
               // Only rebuild innerHTML if idx changed
               if (idx !== lastTooltipIdx) {
-                lastTooltipIdx = idx;
+                lastTooltipIdx = idx
 
                 const isLight = document.documentElement.getAttribute('data-theme') === 'light'
                 tooltipEl.style.background = isLight
@@ -545,14 +549,14 @@ function initCharts() {
 
           // Cleanup old data falling out of the window to prevent memory leaks
           // Use single slice operation instead of repeated shift() for better performance
-          const cutoff = now - timeWindow - 2000;
-          let dropCount = 0;
+          const cutoff = now - timeWindow - 2000
+          let dropCount = 0
           while (dropCount < newData[0].length && newData[0][dropCount] < cutoff) {
-            dropCount++;
+            dropCount++
           }
           if (dropCount > 0) {
             for (let i = 0; i < newData.length; i++) {
-              newData[i] = newData[i].slice(dropCount);
+              newData[i] = newData[i].slice(dropCount)
             }
           }
 

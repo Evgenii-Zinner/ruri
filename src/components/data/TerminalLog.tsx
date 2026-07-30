@@ -14,18 +14,13 @@ export interface TerminalLogProps {
 
 export function TerminalLog({ lines, class: className = '', ...props }: TerminalLogProps) {
   return (
-    <Stack 
-      gap={1} 
+    <Stack
+      gap={1}
       class={`p-4 bg-ruriVoid/50 border border-ruriPrimary/15 rounded overflow-x-auto ${className}`.trim()}
       {...props}
     >
       {lines.map((line, i) => (
-        <Text 
-          key={i} 
-          font="mono" 
-          size="xs" 
-          variant={line.variant || 'default'}
-        >
+        <Text key={i} font="mono" size="xs" variant={line.variant || 'default'}>
           {line.text}
         </Text>
       ))}

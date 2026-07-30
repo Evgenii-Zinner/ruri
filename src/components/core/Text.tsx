@@ -37,7 +37,7 @@ export function Text({
 }: TextProps) {
   const isHeading = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(Tag)
   const glowClass = glow || isHeading ? 'ruri-glow-text' : ''
-  
+
   const baseClasses = [glowClass]
 
   if (variant === 'primary') baseClasses.push('text-ruriPrimary')

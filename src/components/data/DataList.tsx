@@ -35,7 +35,12 @@ export function DataRow({
   ...props
 }: DataRowProps) {
   return (
-    <Cluster justify="start" gap={2} class={`font-mono text-xs opacity-90 ${className}`.trim()} {...props}>
+    <Cluster
+      justify="start"
+      gap={2}
+      class={`font-mono text-xs opacity-90 ${className}`.trim()}
+      {...props}
+    >
       <span class="opacity-70">{label}:</span>
       {value && <span>{value}</span>}
       {status && (

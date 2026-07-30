@@ -8,8 +8,8 @@ export interface CodeProps {
 
 export function Code({ children, class: className = '', ...props }: CodeProps) {
   return (
-    <code 
-      class={`bg-ruriPrimary/15 text-ruriPrimary px-2 py-0.5 rounded font-mono text-xs border border-ruriPrimary/30 ${className}`.trim()} 
+    <code
+      class={`bg-ruriPrimary/15 text-ruriPrimary px-2 py-0.5 rounded font-mono text-xs border border-ruriPrimary/30 ${className}`.trim()}
       {...props}
     >
       {children}
@@ -25,7 +25,7 @@ export interface CodeBlockProps {
 
 export function CodeBlock({ children, class: className = '', ...props }: CodeBlockProps) {
   return (
-    <pre 
+    <pre
       class={`p-4 bg-ruriVoid/40 border border-ruriPrimary/15 rounded font-mono text-xs space-y-1 overflow-x-auto ${className}`.trim()}
       {...props}
     >

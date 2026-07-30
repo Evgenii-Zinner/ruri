@@ -23,24 +23,22 @@ export function Toolbar({
   ...props
 }: ToolbarProps) {
   return (
-    <Stack 
-      gap={4} 
-      class={`p-5 border border-ruriPrimary/20 bg-ruriVoid/60 ${className}`.trim()} 
+    <Stack
+      gap={4}
+      class={`p-5 border border-ruriPrimary/20 bg-ruriVoid/60 ${className}`.trim()}
       {...props}
     >
       {(title || badge) && (
         <Cluster justify="between" class="border-b border-ruriPrimary/15 pb-2">
           {title && (
-             <Text as="span" font="mono" size="xs" opacity={70}>
-               {title}
-             </Text>
+            <Text as="span" font="mono" size="xs" opacity={70}>
+              {title}
+            </Text>
           )}
           {badge && <Badge variant={badgeVariant}>{badge}</Badge>}
         </Cluster>
       )}
-      <Cluster gap={3}>
-        {children}
-      </Cluster>
+      <Cluster gap={3}>{children}</Cluster>
     </Stack>
   )
 }

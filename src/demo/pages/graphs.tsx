@@ -105,7 +105,9 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                 Verifying µPlot's performance capabilities with a large dataset.
               </Text>
               <Box class="mt-4" id="stress-test-container">
-                <Text size="xs" opacity={50} italic>Generating 10k points on mount...</Text>
+                <Text size="xs" opacity={50} italic>
+                  Generating 10k points on mount...
+                </Text>
                 <script
                   dangerouslySetInnerHTML={{
                     __html: `

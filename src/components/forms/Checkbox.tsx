@@ -39,7 +39,6 @@ export function Checkbox({
 
       {/* Icon Container */}
       <div class="relative w-[24px] h-[21px] shrink-0">
-        
         {/* 1. Outer Hexagon (Border Base) */}
         <div
           class="check-border absolute inset-0 bg-ruriPrimary/40 group-hover:bg-ruriPrimary peer-checked:bg-ruriPrimary peer-checked:drop-shadow-[0_0_4px_currentColor] transition-all duration-200"

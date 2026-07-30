@@ -480,9 +480,7 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
               </Tooltip>
 
               <Tooltip content="Engage primary thrusters" position="bottom">
-                <Button variant="default">
-                  Hover Me (Bottom)
-                </Button>
+                <Button variant="default">Hover Me (Bottom)</Button>
               </Tooltip>
 
               <Tooltip content="Warning: Destructive action" position="right">
@@ -505,7 +503,9 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
               >
                 <Stack gap={4}>
                   <Text>Primary node is currently operating at nominal parameters.</Text>
-                  <Text font="mono" size="xs" opacity={70}>Uptime: 45 days, 12 hours.</Text>
+                  <Text font="mono" size="xs" opacity={70}>
+                    Uptime: 45 days, 12 hours.
+                  </Text>
                 </Stack>
               </Dialog>
               <Button data-ruri-dialog-trigger="dlg-info" variant="info">

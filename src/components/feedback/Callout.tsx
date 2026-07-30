@@ -53,11 +53,7 @@ export function Callout({
           {title}
         </Text>
       )}
-      {children && (
-        <Text class={`text-sm font-sans ${textColor}`}>
-          {children}
-        </Text>
-      )}
+      {children && <Text class={`text-sm font-sans ${textColor}`}>{children}</Text>}
     </Stack>
   )
 }

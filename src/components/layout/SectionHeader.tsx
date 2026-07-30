@@ -31,7 +31,11 @@ export function SectionHeader({
         {number ? `${number}. ` : ''}
         {title}
       </Text>
-      {subtitle && <Text size="sm" opacity={80}>{subtitle}</Text>}
+      {subtitle && (
+        <Text size="sm" opacity={80}>
+          {subtitle}
+        </Text>
+      )}
     </div>
   )
 }

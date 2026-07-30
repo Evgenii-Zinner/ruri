@@ -1,5 +1,17 @@
 import { Layout } from '../Layout'
-import { Text, Hero, List, ListItem, Stack, Grid, SectionHeader, Code, TerminalLog, Callout, Section } from '../../index'
+import {
+  Text,
+  Hero,
+  List,
+  ListItem,
+  Stack,
+  Grid,
+  SectionHeader,
+  Code,
+  TerminalLog,
+  Callout,
+  Section
+} from '../../index'
 
 export function renderTypographyPage(isNavOpen: boolean, currentPath: string = '') {
   return (
@@ -123,8 +135,14 @@ export function renderTypographyPage(isNavOpen: boolean, currentPath: string = '
                 <SectionHeader title="Terminal Log Stream" />
                 <TerminalLog
                   lines={[
-                    { text: 'SYS.INIT: Memory vector table mapped successfully.', variant: 'success' },
-                    { text: 'NET.SYNC: Handshake verified with node-us-east-1.', variant: 'primary' },
+                    {
+                      text: 'SYS.INIT: Memory vector table mapped successfully.',
+                      variant: 'success'
+                    },
+                    {
+                      text: 'NET.SYNC: Handshake verified with node-us-east-1.',
+                      variant: 'primary'
+                    },
                     { text: 'WARN.CACHE: Buffer usage reached 78.4% capacity.', variant: 'warning' }
                   ]}
                 />
@@ -133,7 +151,8 @@ export function renderTypographyPage(isNavOpen: boolean, currentPath: string = '
               <div>
                 <SectionHeader title="Inline Code Block" />
                 <Text class="text-sm">
-                  To execute state synchronization, call <Code>sys.syncState()</Code> before flushing the cache.
+                  To execute state synchronization, call <Code>sys.syncState()</Code> before
+                  flushing the cache.
                 </Text>
               </div>
             </Stack>

@@ -1,5 +1,16 @@
 import { Layout } from '../Layout'
-import { Text, Input, Textarea, Checkbox, Switch, Slider, Panel, Stack, Grid, Section } from '../../index'
+import {
+  Text,
+  Input,
+  Textarea,
+  Checkbox,
+  Switch,
+  Slider,
+  Panel,
+  Stack,
+  Grid,
+  Section
+} from '../../index'
 
 export function renderFormsPage(isNavOpen: boolean, currentPath: string = '') {
   return (

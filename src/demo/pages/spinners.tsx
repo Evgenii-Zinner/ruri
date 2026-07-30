@@ -20,28 +20,48 @@ export function renderSpinnersPage(isNavOpen: boolean, currentPath: string = '')
           {/* Section 1: Spinner Variants */}
           <Panel title="Vector Flat Spinner Variants">
             <Grid cols={{ sm: 1, md: 2, lg: 4 }} gap={8} class="py-4">
-              <Stack align="center" justify="center" gap={4} class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center">
+              <Stack
+                align="center"
+                justify="center"
+                gap={4}
+                class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center"
+              >
                 <Spinner variant="default" size="lg" />
                 <Text font="mono" size="xs" opacity={70} transform="uppercase" tracking="wider">
                   // Default Radar Segment
                 </Text>
               </Stack>
 
-              <Stack align="center" justify="center" gap={4} class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center">
+              <Stack
+                align="center"
+                justify="center"
+                gap={4}
+                class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center"
+              >
                 <Spinner variant="hex" size="lg" />
                 <Text font="mono" size="xs" opacity={70} transform="uppercase" tracking="wider">
                   // Counter-Rotating Hex
                 </Text>
               </Stack>
 
-              <Stack align="center" justify="center" gap={4} class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center">
+              <Stack
+                align="center"
+                justify="center"
+                gap={4}
+                class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center"
+              >
                 <Spinner variant="pulse" size="lg" />
                 <Text font="mono" size="xs" opacity={70} transform="uppercase" tracking="wider">
                   // Quantum Core Pulse
                 </Text>
               </Stack>
 
-              <Stack align="center" justify="center" gap={4} class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center">
+              <Stack
+                align="center"
+                justify="center"
+                gap={4}
+                class="p-6 border border-ruriOutline bg-ruriVoid/20 rounded text-center"
+              >
                 <Spinner variant="orbit" size="lg" />
                 <Text font="mono" size="xs" opacity={70} transform="uppercase" tracking="wider">
                   // Perimeter Orbit
@@ -55,22 +75,30 @@ export function renderSpinnersPage(isNavOpen: boolean, currentPath: string = '')
             <Cluster justify="around" gap={8} class="py-6">
               <Stack align="center" gap={3}>
                 <Spinner size="sm" />
-                <Text font="mono" size="xs" opacity={60}>Small (24px)</Text>
+                <Text font="mono" size="xs" opacity={60}>
+                  Small (24px)
+                </Text>
               </Stack>
 
               <Stack align="center" gap={3}>
                 <Spinner size="md" />
-                <Text font="mono" size="xs" opacity={60}>Medium (40px)</Text>
+                <Text font="mono" size="xs" opacity={60}>
+                  Medium (40px)
+                </Text>
               </Stack>
 
               <Stack align="center" gap={3}>
                 <Spinner size="lg" />
-                <Text font="mono" size="xs" opacity={60}>Large (64px)</Text>
+                <Text font="mono" size="xs" opacity={60}>
+                  Large (64px)
+                </Text>
               </Stack>
 
               <Stack align="center" gap={3}>
                 <Spinner size="xl" />
-                <Text font="mono" size="xs" opacity={60}>Extra Large (96px)</Text>
+                <Text font="mono" size="xs" opacity={60}>
+                  Extra Large (96px)
+                </Text>
               </Stack>
             </Cluster>
           </Panel>
@@ -78,24 +106,28 @@ export function renderSpinnersPage(isNavOpen: boolean, currentPath: string = '')
           {/* Section 3: Telemetry Labeled Loaders */}
           <Panel title="Labeled System Process Feedback">
             <Grid cols={{ sm: 1, md: 3 }} gap={6}>
-              <Stack align="center" justify="center" class="p-6 border border-ruriPrimary/20 bg-ruriPrimary/5 rounded text-ruriPrimary">
+              <Stack
+                align="center"
+                justify="center"
+                class="p-6 border border-ruriPrimary/20 bg-ruriPrimary/5 rounded text-ruriPrimary"
+              >
                 <Spinner variant="default" size="md" label="SYS.SYNC // 98.4%" />
               </Stack>
 
-              <Stack align="center" justify="center" class="p-6 border border-ruriSuccess/20 bg-ruriSuccess/5 rounded text-ruriSuccess">
-                <Spinner
-                  variant="hex"
-                  size="md"
-                  label="NET.BUFFER // STREAMING"
-                />
+              <Stack
+                align="center"
+                justify="center"
+                class="p-6 border border-ruriSuccess/20 bg-ruriSuccess/5 rounded text-ruriSuccess"
+              >
+                <Spinner variant="hex" size="md" label="NET.BUFFER // STREAMING" />
               </Stack>
 
-              <Stack align="center" justify="center" class="p-6 border border-ruriWarning/20 bg-ruriWarning/5 rounded text-ruriWarning">
-                <Spinner
-                  variant="pulse"
-                  size="md"
-                  label="DECRYPTING MATRIX"
-                />
+              <Stack
+                align="center"
+                justify="center"
+                class="p-6 border border-ruriWarning/20 bg-ruriWarning/5 rounded text-ruriWarning"
+              >
+                <Spinner variant="pulse" size="md" label="DECRYPTING MATRIX" />
               </Stack>
             </Grid>
           </Panel>

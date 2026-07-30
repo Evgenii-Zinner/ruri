@@ -26,12 +26,12 @@ export function Stack({
   ...props
 }: StackProps) {
   const baseClasses = ['flex']
-  
+
   if (direction === 'col') baseClasses.push('flex-col')
   else baseClasses.push('flex-row')
 
   if (gap !== undefined) baseClasses.push(`gap-${gap}`)
-  
+
   if (align === 'start') baseClasses.push('items-start')
   else if (align === 'center') baseClasses.push('items-center')
   else if (align === 'end') baseClasses.push('items-end')

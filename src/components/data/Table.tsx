@@ -28,8 +28,7 @@ export function Table({
   const wrapperClass = `w-full overflow-x-auto ${
     stickyHeader ? 'max-h-[320px] overflow-y-auto' : ''
   } ${className}`.trim()
-  const tableClass =
-    `ruri-table ${gridClass} ${stripedClass} ${stickyClass}`.trim()
+  const tableClass = `ruri-table ${gridClass} ${stripedClass} ${stickyClass}`.trim()
 
   return (
     <div class={wrapperClass} {...props}>

@@ -25,7 +25,7 @@ export function Cluster({
 
   if (gap !== undefined) baseClasses.push(`gap-${gap}`)
   if (align) baseClasses.push(`items-${align}`)
-  
+
   if (justify) {
     if (justify === 'between' || justify === 'around' || justify === 'evenly') {
       baseClasses.push(`justify-${justify}`)
