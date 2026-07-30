@@ -6,6 +6,7 @@ export interface FooterProps {
   links?: Array<{ label: string; href: string }>
   copyright?: string
   poweredBy?: boolean
+  poweredByLabel?: Child
   status?: string
   children?: Child
   class?: string
@@ -18,6 +19,7 @@ export function Footer({
   links = [],
   copyright,
   poweredBy = false,
+  poweredByLabel,
   status,
   children,
   class: className = '',
@@ -25,7 +27,7 @@ export function Footer({
 }: FooterProps) {
   const currentYear = new Date().getFullYear()
   const displayCopyright =
-    copyright || `© ${currentYear} ${brandName || 'System'}. All rights reserved.`
+    copyright || (brandName ? `© ${currentYear} ${brandName}` : undefined)
 
   return (
     <footer
@@ -44,13 +46,13 @@ export function Footer({
             )}
           </div>
 
-          {(status || poweredBy) && (
+          {status && (
             <div class="flex items-center gap-4 mt-2">
               {/* Animated status indicator */}
               <div class="flex items-center gap-2">
                 <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse"></div>
                 <span class="tracking-widest uppercase text-[var(--ruri-primary)] font-bold">
-                  {status || 'SYS.OK'}
+                  {status}
                 </span>
               </div>
             </div>
@@ -74,16 +76,15 @@ export function Footer({
 
       <div class="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[var(--ruri-primary)]/10">
         <div class="flex items-center gap-6">
-          <span>{displayCopyright}</span>
+          {displayCopyright && <span>{displayCopyright}</span>}
           {children}
         </div>
 
-        {poweredBy && (
+        {poweredByLabel ? (
           <div class="flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
-            <span class="text-[10px] uppercase tracking-widest">Powered by</span>
-            <span class="font-bold text-[var(--ruri-primary)]">RURI</span>
+            {poweredByLabel}
           </div>
-        )}
+        ) : null}
       </div>
 
       {/* Decorative tech lines */}

@@ -13,6 +13,7 @@ export interface NavProps extends JSX.HTMLAttributes {
   children?: Child
   class?: string
   currentPath?: string
+  ariaLabel?: string
 }
 
 export function Nav({
@@ -22,6 +23,7 @@ export function Nav({
   children,
   class: className = '',
   currentPath = '',
+  ariaLabel,
   ...props
 }: NavProps) {
   const scriptContent = `
@@ -78,7 +80,7 @@ export function Nav({
           <Button
             shape="icon"
             class="ruri-nav-toggle md:hidden border border-[var(--ruri-primary)]/30"
-            aria-label="Toggle navigation menu"
+            aria-label={ariaLabel}
           >
             <svg
               class="ruri-nav-icon-hamburger w-4 h-4 block"
