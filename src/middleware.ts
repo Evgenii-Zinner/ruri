@@ -80,6 +80,8 @@ export const RURI_CORE_CSS_TOKENS = `
   --ruri-frame-shadow-hover: inset 0 0 16px rgba(var(--ruri-primary-rgb), 0.08);
   --ruri-tab-active-shadow: 0 0 3px rgba(var(--ruri-primary-rgb), 0.25);
   --ruri-tab-inactive-color: rgba(var(--ruri-primary-rgb), 0.4);
+  --ruri-nav-drawer-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.7);
+  --ruri-backdrop-bg: rgba(2, 6, 12, 0.75);
   --ruri-slider-thumb-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 17'%3E%3Cpolygon points='5.5,1 14.5,1 19,8.5 14.5,16 5.5,16 1,8.5' fill='rgba(0,195,255,0.12)' stroke='rgb(0,195,255)' stroke-width='1.5'/%3E%3C/svg%3E");
   --ruri-hex-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31.2' height='18' viewBox='0 0 31.2 18'%3E%3Cpath d='M0 9 L5.2 0 L15.6 0 L20.8 9 L15.6 18 L5.2 18 Z M20.8 9 L31.2 9' stroke='rgba(0, 195, 255, 0.08)' stroke-width='0.6' fill='none'/%3E%3C/svg%3E");
 
@@ -116,14 +118,14 @@ export const RURI_CORE_CSS_TOKENS = `
   --ruri-text-main: #0f172a;
   --ruri-text-muted: rgba(15, 23, 42, 0.7);
   --ruri-border-outline: rgba(15, 23, 42, 0.22);
-  --ruri-shadow-glow: 0 2px 6px rgba(var(--ruri-primary-rgb), 0.06);
+  --ruri-shadow-glow: 0 2px 8px rgba(var(--ruri-primary-rgb), 0.08);
   --ruri-shadow-glow-hover: 0 4px 16px rgba(var(--ruri-primary-rgb), 0.14);
   --ruri-panel-bg-color: rgba(240, 245, 255, 0.45);
   --ruri-panel-border-color: rgba(var(--ruri-primary-rgb), 0.22);
   --ruri-panel-shadow-inset: inset 0 0 10px rgba(var(--ruri-primary-rgb), 0.02);
   --ruri-panel-corner-color: rgba(var(--ruri-primary-rgb), 0.55);
   --ruri-panel-corner-hover: rgb(var(--ruri-primary-rgb));
-  --ruri-crt-color-1: rgba(15, 23, 42, 0.12);
+  --ruri-crt-color-1: rgba(var(--ruri-primary-rgb), 0.04);
   --ruri-btn-border: rgba(var(--ruri-primary-rgb), 0.35);
   --ruri-btn-color: rgb(var(--ruri-primary-rgb));
   --ruri-btn-corner-color: rgba(var(--ruri-primary-rgb), 0.55);
@@ -137,6 +139,8 @@ export const RURI_CORE_CSS_TOKENS = `
   --ruri-hud-shadow-hover: drop-shadow(0 0 6px currentColor);
   --ruri-nav-bg: rgba(240, 245, 255, 0.75);
   --ruri-nav-border: rgba(var(--ruri-primary-rgb), 0.22);
+  --ruri-nav-drawer-shadow: 0 12px 24px -6px rgba(var(--ruri-primary-rgb), 0.12);
+  --ruri-backdrop-bg: rgba(15, 23, 42, 0.4);
   --ruri-frame-bg-color: rgba(240, 245, 255, 0.65);
   --ruri-frame-shadow: inset 0 0 10px rgba(var(--ruri-primary-rgb), 0.04);
   --ruri-frame-color: rgb(var(--ruri-primary-rgb));
@@ -247,7 +251,7 @@ body.nav-open .ruri-nav-icon-close { display: block !important; }
 
 @media (max-width: 768px) {
   .ruri-nav-toggle { display: inline-flex !important; align-items: center; justify-content: center; }
-  .ruri-nav-links { position: absolute; top: 100%; left: 0; right: 0; z-index: 100; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease, visibility 0.35s ease; display: flex; flex-direction: column; background: var(--ruri-bg-void); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.3); box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.7); padding: 0 1.5rem; gap: 1rem; }
+  .ruri-nav-links { position: absolute; top: 100%; left: 0; right: 0; z-index: 100; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease, visibility 0.35s ease; display: flex; flex-direction: column; background: var(--ruri-bg-void); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(var(--ruri-primary-rgb), 0.3); box-shadow: var(--ruri-nav-drawer-shadow); padding: 0 1.5rem; gap: 1rem; }
   body.nav-open .ruri-nav-links { max-height: 500px; opacity: 1; visibility: visible; pointer-events: auto; padding: 1.5rem; }
 }
 

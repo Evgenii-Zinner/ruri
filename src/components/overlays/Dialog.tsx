@@ -41,7 +41,7 @@ export function Dialog({
     >
       {/* Backdrop overlay (clicking aborts/closes modal) */}
       <div
-        class="fixed inset-0 bg-black/75 backdrop-blur-sm cursor-pointer"
+        class="fixed inset-0 bg-[var(--ruri-backdrop-bg,rgba(2,6,12,0.75))] backdrop-blur-sm cursor-pointer"
         data-ruri-dialog-close="abort"
         aria-hidden="true"
       />
