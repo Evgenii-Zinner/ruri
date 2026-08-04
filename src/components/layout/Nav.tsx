@@ -81,7 +81,7 @@ export function Nav({
           <Button
             shape="icon"
             class="ruri-nav-toggle md:hidden border border-[var(--ruri-primary)]/30"
-            aria-label={ariaLabel}
+            aria-label={ariaLabel || 'Toggle navigation menu'}
           >
             <svg
               class="ruri-nav-icon-hamburger w-4 h-4 block"
