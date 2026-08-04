@@ -72,7 +72,7 @@ export function Hero({
     </div>
   ) : null
 
-  const wrapperClass = `relative w-full overflow-hidden ${className}`.trim()
+  const wrapperClass = `relative w-full overflow-hidden mb-8 md:mb-12 ${className}`.trim()
 
   if (shape !== 'rectangle' || glow) {
     // Map cyber to sci-fi as Panel supports sci-fi
