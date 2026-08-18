@@ -25,7 +25,7 @@ export function Input({
 }: InputProps) {
   const isPassword = type === 'password'
   const containerClass =
-    `relative flex items-center bg-ruriVoid border border-ruriPrimary/30 px-3 py-2 transition-all duration-300 focus-within:border-ruriPrimary focus-within:shadow-[0_0_4px_rgba(var(--ruri-primary-rgb),0.2)] font-mono text-sm text-ruriPrimary ${className}`.trim()
+    `relative flex items-center bg-ruriVoid border border-ruriPrimary/30 px-3 py-2 transition-all duration-300 focus-within:border-ruriPrimary focus-within:shadow-[0_0_4px_oklch(var(--ruri-primary-lch)/0.2)] font-mono text-sm text-ruriPrimary ${className}`.trim()
 
   return (
     <div class={containerClass}>

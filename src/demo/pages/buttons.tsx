@@ -20,7 +20,7 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
             <Toolbar title="Cyber Cut (Top Notch & Dots)">
               <Cluster gap={4}>
                 <Button shape="cyber" variant="info">
-                  SYSTEM SECURE
+                  BRAND SECURE
                 </Button>
                 <Button shape="cyber" variant="success">
                   NOMINAL ACTIVE
@@ -47,7 +47,7 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
                   DATA STREAM_
                 </Button>
                 <Button shape="side-bar" variant="neutral">
-                  SYS.STANDBY
+                  CORE.STANDBY
                 </Button>
               </Cluster>
             </Toolbar>
@@ -100,22 +100,22 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
 
           <Cluster gap={4}>
             <Button variant="default" shape="cyber">
-              SYS.PRIMARY
+              CORE.PRIMARY
             </Button>
             <Button variant="success" shape="cyber">
-              SYS.NOMINAL
+              CORE.NOMINAL
             </Button>
             <Button variant="warning" shape="stripes">
-              SYS.CAUTION
+              CORE.CAUTION
             </Button>
             <Button variant="danger" shape="side-bar">
-              SYS.BREACH
+              CORE.BREACH
             </Button>
             <Button variant="info" shape="cyber">
-              SYS.SYNC
+              CORE.SYNC
             </Button>
             <Button variant="neutral" shape="stripes">
-              SYS.STANDBY
+              CORE.STANDBY
             </Button>
           </Cluster>
         </Stack>
@@ -165,13 +165,13 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
               class="h-[140px] text-ruriPrimary"
             >
               <div class="flex flex-col gap-2 font-mono text-[11px] opacity-80 py-1">
-                <div>SYS.MODE: RADAR_RUN</div>
+                <div>CORE.MODE: RADAR_RUN</div>
                 <div>VECTOR.LOCK: 142.18 / 0.942</div>
-                <div class="text-emerald-500 font-semibold">[TARGET ENGAGED]</div>
+                <div class="text-ruriSuccess font-semibold">[TARGET ENGAGED]</div>
               </div>
             </Frame>
 
-            <Frame variant="stripes" title="System Telemetry" class="h-[140px] text-ruriPrimary/85">
+            <Frame variant="stripes" title="Core Telemetry" class="h-[140px] text-ruriPrimary/85">
               <span class="text-xs font-sans tracking-wide py-2 leading-relaxed">
                 Cyberpunk frame layout using the signature tech stripes and chamfered edges. Fully
                 fluid and styled for high-density HUD sub-modules.
@@ -181,7 +181,7 @@ export function renderButtonsPage(isNavOpen: boolean, currentPath: string = '') 
 
           <CTA
             title="Synchronize Command Console"
-            description="Establish secure websocket uplink to primary node clusters and execute system diagnostics."
+            description="Establish secure websocket uplink to primary node clusters and execute core diagnostics."
           >
             <Cluster gap={4} justify="center">
               <Button variant="info" shape="cyber">

@@ -6,7 +6,7 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
     <Layout
       isNavOpen={isNavOpen}
       currentPath={currentPath}
-      title="Feedback Systems"
+      title="Feedback Displays"
       description="Alerts, badges, and progress indicators."
       pageTitle="Feedback - Ruri UI"
     >
@@ -17,7 +17,7 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
               Telemetry link established successfully on port 8080.
             </Alert>
             <Alert variant="success" title="Success">
-              System calibration complete. All nodes operating at 100% efficiency.
+              Core calibration complete. All nodes operating at 100% efficiency.
             </Alert>
             <Alert variant="warning" title="Warning">
               Thermal threshold approaching limits. Recommend initiating cooling sequence.
@@ -29,7 +29,7 @@ export function renderFeedbackPage(isNavOpen: boolean, currentPath: string = '')
         </Section>
 
         <Section title="Badges">
-          <Panel title="System Status Tags">
+          <Panel title="Core Status Tags">
             <Stack gap={6}>
               <div>
                 <SectionHeader title="Normal State" />

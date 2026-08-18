@@ -23,7 +23,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
   const demoTabs = [
     {
       id: 'specs',
-      label: 'System Specs',
+      label: 'Core Specs',
       content: (
         <DataList>
           <DataRow label="PROCESSOR" value="RURI_CORE_V8 (ACTIVE)" />
@@ -89,7 +89,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Standard Rectangular Panel */}
-            <Panel shape="rectangle" title="Standard HUD Container" status="SYS.01 // READY">
+            <Panel shape="rectangle" title="Standard HUD Container" status="CORE.01 // READY">
               <Text class="text-sm opacity-80 leading-relaxed mb-3">
                 Default rectangular HUD panel featuring responsive L-bracket corners and CRT
                 scanline backdrop.
@@ -105,9 +105,9 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               headerRight={<Badge variant="success">LOCKED</Badge>}
             >
               <div class="flex flex-col gap-2 font-mono text-xs opacity-90 py-1">
-                <div>SYS.MODE: RADAR_RUN</div>
+                <div>CORE.MODE: RADAR_RUN</div>
                 <div>VECTOR.LOCK: 142.18 / 0.942</div>
-                <div class="text-emerald-400 font-semibold">[TARGET ENGAGED]</div>
+                <div class="text-ruriSuccess font-semibold">[TARGET ENGAGED]</div>
               </div>
               <div class="font-mono text-xs text-ruriPrimary opacity-70 mt-3">shape="sci-fi"</div>
             </Panel>
@@ -138,7 +138,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               <div class="font-mono text-xs space-y-1">
                 <div>CORE TEMP: 310 K</div>
                 <div>OUTPUT: 1.21 GW</div>
-                <div class="font-bold text-emerald-400">STATE: OPTIMAL</div>
+                <div class="font-bold text-ruriSuccess">STATE: OPTIMAL</div>
               </div>
             </Panel>
 
@@ -147,7 +147,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               <div class="font-mono text-xs space-y-1">
                 <div>HEAT SINK: 89%</div>
                 <div>COOLANT: FLOW_RESTRICT</div>
-                <div class="font-bold text-amber-400">STATE: CAUTION</div>
+                <div class="font-bold text-ruriWarning">STATE: CAUTION</div>
               </div>
             </Panel>
 
@@ -156,7 +156,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               <div class="font-mono text-xs space-y-1">
                 <div>PERIMETER: COMPROMISED</div>
                 <div>SECTOR: B-07</div>
-                <div class="font-bold text-rose-400">STATE: ALERT ACTIVE</div>
+                <div class="font-bold text-ruriDanger">STATE: ALERT ACTIVE</div>
               </div>
             </Panel>
 
@@ -165,7 +165,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               <div class="font-mono text-xs space-y-1">
                 <div>BUFFER: 4.2 MB</div>
                 <div>RATE: 120 KB/s</div>
-                <div class="font-bold text-cyan-400">STATE: RECEIVING</div>
+                <div class="font-bold text-ruriInfo">STATE: RECEIVING</div>
               </div>
             </Panel>
           </div>
@@ -196,11 +196,11 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               footer={
                 <div class="flex justify-between w-full">
                   <span>LAST SYNC: 13:56:02 UTC</span>
-                  <span class="text-emerald-400 font-bold">STATUS: OK</span>
+                  <span class="text-ruriSuccess font-bold">STATUS: OK</span>
                 </div>
               }
             >
-              <Progress value={74} label="SUBSYSTEM MEMORY ALLOCATION" variant="success" />
+              <Progress value={74} label="SUBMODULE MEMORY ALLOCATION" variant="success" />
             </Panel>
 
             {/* Telemetry Footer Panel */}
@@ -335,7 +335,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               <div class="space-y-2 font-mono text-xs opacity-90">
                 <div>VAL: 84.1%</div>
                 <div>DELTA: +12%</div>
-                <div class="text-amber-400 font-bold">[WARN_LEVEL_2]</div>
+                <div class="text-ruriWarning font-bold">[WARN_LEVEL_2]</div>
               </div>
             </BentoItem>
 
@@ -344,7 +344,7 @@ export function renderPanelsPage(isNavOpen: boolean, currentPath: string = '') {
               <div class="space-y-2 font-mono text-xs opacity-90">
                 <div>LINK: SAT_09</div>
                 <div>FREQ: 14.2 GHz</div>
-                <div class="text-cyan-400 font-bold">[SIGNAL OK]</div>
+                <div class="text-ruriInfo font-bold">[SIGNAL OK]</div>
               </div>
             </BentoItem>
 

@@ -28,7 +28,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   height={180}
                   syncGroup="telemetry-sync"
                   seriesLabels={['CPU Core 0', 'GPU Engine']}
-                  colors={['rgb(0, 195, 255)', 'rgb(168, 85, 247)']}
+                  colors={['var(--ruri-primary-lch)', 'var(--ruri-success-lch)']}
                   fillOpacities={[0.2, 0.1]}
                   showAxes={true}
                   showGrid={true}
@@ -50,7 +50,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   height={180}
                   syncGroup="telemetry-sync"
                   seriesLabels={['VRAM (GB)', 'Net (Mbps)']}
-                  colors={['rgb(16, 185, 129)', 'rgb(245, 158, 11)']}
+                  colors={['var(--ruri-success-lch)', 'var(--ruri-warning-lch)']}
                   fillOpacities={[0.25, 0.15]}
                   dualAxis={true}
                   showAxes={true}
@@ -80,7 +80,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   data={[30, 22, 25, 18, 20, 13, 15, 10]}
                   type="line"
                   height={150}
-                  colors={['rgb(244, 63, 94)']} // Rose color
+                  colors={['var(--ruri-danger-lch)']}
                   seriesLabels={['Thermal Variance']}
                 />
               </Box>
@@ -124,7 +124,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                       }
 
                       // Generate the HTML for the chart manually to bypass server-side rendering limitation for dynamic large data
-                      container.innerHTML = '<div id="uplot-stress" class="ruri-uplot-chart w-full h-[200px]" data-chart-type="line" data-chart-colors=\\'["rgb(244, 63, 94)"]\\' data-chart-fill-opacities="[0]"></div>';
+                      container.innerHTML = '<div id="uplot-stress" class="ruri-uplot-chart w-full h-[200px]" data-chart-type="line" data-chart-colors=\\'["var(--ruri-danger-lch)"]\\' data-chart-fill-opacities="[0]"></div>';
 
                       // Wait for DOM update
                       setTimeout(() => {
@@ -141,7 +141,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                                 axes: [{ show: false }, { show: false }],
                                 legend: { show: false },
                                 cursor: { show: false },
-                                series: [{}, { stroke: 'rgb(244, 63, 94)', fill: undefined, width: 1, paths: window.uPlot.paths.spline() }],
+                                series: [{}, { stroke: 'var(--ruri-danger-lch)', fill: undefined, width: 1, paths: window.uPlot.paths.spline() }],
                                 padding: [0, 0, 0, 0]
                              };
                              new window.uPlot(opts, chartData, el);
@@ -177,7 +177,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   ]}
                   type="line"
                   height={150}
-                  colors={['rgb(16, 185, 129)', 'rgb(0, 195, 255)']} // Emerald, Cyan
+                  colors={['var(--ruri-success-lch)', 'var(--ruri-primary-lch)']}
                   fillOpacities={[0.5, 0.2]}
                 />
               </div>
@@ -196,7 +196,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   ]}
                   type="bar"
                   height={200}
-                  colors={['rgb(245, 158, 11)', 'rgb(0, 195, 255)']} // Amber, Cyan
+                  colors={['var(--ruri-warning-lch)', 'var(--ruri-primary-lch)']}
                   fillOpacities={[0.6, 0.6]}
                 />
               </div>
@@ -235,7 +235,7 @@ export function renderGraphsPage(isNavOpen: boolean, currentPath: string = '') {
                   data={[Array(50).fill(0)]}
                   type="line"
                   height={200}
-                  colors={['rgb(16, 185, 129)']}
+                  colors={['var(--ruri-success-lch)']}
                   fillOpacities={[0.1]}
                 />
                 <script

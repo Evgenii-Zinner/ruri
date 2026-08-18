@@ -76,10 +76,10 @@ export function renderSpinnersPage(isNavOpen: boolean, currentPath: string = '')
           </Panel>
 
           {/* Section 3: Telemetry Labeled Loaders */}
-          <Panel title="Labeled System Process Feedback">
+          <Panel title="Labeled Core Process Feedback">
             <Grid cols={{ sm: 1, md: 3 }} gap={6}>
               <Stack align="center" justify="center" class="p-6 border border-ruriPrimary/20 bg-ruriPrimary/5 rounded text-ruriPrimary">
-                <Spinner variant="default" size="md" label="SYS.SYNC // 98.4%" />
+                <Spinner variant="default" size="md" label="CORE.SYNC // 98.4%" />
               </Stack>
 
               <Stack align="center" justify="center" class="p-6 border border-ruriSuccess/20 bg-ruriSuccess/5 rounded text-ruriSuccess">

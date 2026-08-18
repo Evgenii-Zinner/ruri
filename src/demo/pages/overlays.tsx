@@ -475,7 +475,7 @@ export function renderOverlaysPage(isNavOpen: boolean, currentPath: string = '')
         <Section category="Tooltips">
           <Panel title="Hover Information">
             <Cluster gap={8} class="h-32">
-              <Tooltip content="System telemetry stream link">
+              <Tooltip content="Core telemetry stream link">
                 <Button variant="default">Hover Me (Top)</Button>
               </Tooltip>
 

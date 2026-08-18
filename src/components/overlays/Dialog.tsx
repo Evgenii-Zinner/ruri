@@ -50,7 +50,7 @@ export function Dialog({
       <div
         class={`relative w-full max-w-lg mx-4 z-10 max-h-[calc(100dvh-env(safe-area-inset-bottom)-2rem)] overflow-y-auto ${className}`}
       >
-        <Panel class="bg-ruriVoid/95 border border-ruriPrimary/40 shadow-[0_0_30px_rgba(var(--ruri-primary-rgb),0.3)]">
+        <Panel class="bg-ruriVoid/95 border border-ruriPrimary/40 shadow-[0_0_30px_oklch(var(--ruri-primary-lch)/0.3)]">
           {/* Header */}
           <div class="flex justify-between items-center border-b border-ruriPrimary/20 pb-2 mb-4 -mt-2">
             {title ? (

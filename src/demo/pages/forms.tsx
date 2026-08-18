@@ -16,7 +16,7 @@ export function renderFormsPage(isNavOpen: boolean, currentPath: string = '') {
             <Panel title="Standard Inputs">
               <Stack gap={4}>
                 <Input placeholder="Enter diagnostic query..." />
-                <Input value="sys.admin" disabled />
+                <Input value="core.admin" disabled />
                 <Input type="password" placeholder="Passcode" />
               </Stack>
             </Panel>

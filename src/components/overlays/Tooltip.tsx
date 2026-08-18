@@ -33,7 +33,7 @@ export function Tooltip({
         class={`absolute z-50 hidden group-hover/tooltip:flex flex-col items-center pointer-events-none transition-all duration-200 ${positionClasses}`}
         role="tooltip"
       >
-        <div class="relative flex items-center justify-center bg-ruriVoid/95 border border-ruriPrimary/40 shadow-[0_0_12px_rgba(var(--ruri-primary-rgb),0.3)] px-3 py-1.5 rounded-sm whitespace-nowrap text-xs font-mono text-ruriText">
+        <div class="relative flex items-center justify-center bg-ruriVoid/95 border border-ruriPrimary/40 shadow-[0_0_12px_oklch(var(--ruri-primary-lch)/0.3)] px-3 py-1.5 rounded-sm whitespace-nowrap text-xs font-mono text-ruriText">
           <Corners variant="panel" class="!w-1.5 !h-1.5" />
           <span class="relative z-10 text-ruriPrimary font-mono text-xs">{content}</span>
         </div>

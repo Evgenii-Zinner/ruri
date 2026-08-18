@@ -48,9 +48,9 @@ export function Footer({
             <div class="flex items-center gap-4 mt-2">
               {/* Animated status indicator */}
               <div class="flex items-center gap-2">
-                <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse"></div>
+                <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_oklch(var(--ruri-success-lch)/0.8)] animate-pulse"></div>
                 <span class="tracking-widest uppercase text-[var(--ruri-primary)] font-bold">
-                  {status || 'SYS.OK'}
+                  {status || 'CORE.OK'}
                 </span>
               </div>
             </div>

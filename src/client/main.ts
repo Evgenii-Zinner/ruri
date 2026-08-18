@@ -176,10 +176,12 @@ function initCharts() {
 
   // Read the primary color from CSS variables for use in uPlot
   const rootStyles = getComputedStyle(document.documentElement)
+  const bodyStyles = getComputedStyle(document.body)
   const primaryRgb = rootStyles.getPropertyValue('--ruri-primary-rgb').trim()
   const defaultStrokeColor = `rgb(${primaryRgb})`
   const gridColor = `rgba(${primaryRgb}, 0.1)`
-  const textColor = `rgba(${primaryRgb}, 0.6)`
+  const textColor = bodyStyles.getPropertyValue('--ruri-text-muted').trim() || `rgba(${primaryRgb}, 0.6)`
+  const tooltipBg = bodyStyles.getPropertyValue('--ruri-bg-surface-variant').trim() || 'rgba(10,15,25,0.9)'
 
   chartEls.forEach((el) => {
     const container = el as HTMLElement
@@ -204,6 +206,27 @@ function initCharts() {
     let colors: string[] = []
     if (container.dataset.chartColors) {
       colors = JSON.parse(container.dataset.chartColors)
+      colors = colors.map((color) => {
+        if (color.startsWith('var(')) {
+          const varName = color.match(/var\(([^)]+)\)/)?.[1]
+          if (varName) {
+            const val = bodyStyles.getPropertyValue(varName).trim()
+            if (val) {
+              if (varName.endsWith('-rgb')) return `rgb(${val})`
+              if (varName.endsWith('-lch')) {
+                // If it's an oklch value, let's just return the oklch string
+                return `oklch(${val})`
+              }
+              // If val contains space separated numbers without commas, it might be an rgb tuple.
+              if (/^[\d.]+\s+[\d.]+\s+[\d.]+$/.test(val)) {
+                return `rgb(${val.split(' ').join(', ')})`
+              }
+              return val
+            }
+          }
+        }
+        return color
+      })
     }
     let fillOpacities: number[] = []
     if (container.dataset.chartFillOpacities) {
@@ -259,6 +282,12 @@ function initCharts() {
         } else if (strokeColor.startsWith('hsl(')) {
           const hslValues = strokeColor.substring(4, strokeColor.length - 1)
           fillColor = `hsla(${hslValues}, ${opacity})`
+        } else if (strokeColor.startsWith('oklch(')) {
+          // Approximate transparency for OKLCH since Canvas API doesn't support oklch natively in all browsers
+          // It's better to just pass the OKLCH string directly to fillStyle if supported, but appending alpha
+          // is tough without color-mix. We'll just pass the strokeColor as fillColor and rely on Canvas globalAlpha if needed
+          // Or rewrite it using a color-mix fallback:
+          fillColor = `color-mix(in oklch, ${strokeColor} ${opacity * 100}%, transparent)`
         } else if (strokeColor === defaultStrokeColor) {
           fillColor = `rgba(${primaryRgb}, ${opacity})`
         } else {
@@ -314,8 +343,7 @@ function initCharts() {
               ctx.closePath()
             }
 
-            const isLight = document.documentElement.getAttribute('data-theme') === 'light'
-            ctx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.95)' : 'rgba(2, 6, 12, 0.9)'
+            ctx.fillStyle = tooltipBg
             ctx.fill()
             ctx.strokeStyle = series.stroke as string
             ctx.lineWidth = 1.5 * (window.devicePixelRatio || 1)
@@ -401,9 +429,9 @@ function initCharts() {
               tooltipEl.className =
                 'ruri-chart-tooltip absolute p-2.5 font-mono text-xs pointer-events-none z-50 backdrop-blur-md border rounded shadow-lg min-w-[130px]'
               tooltipEl.style.display = 'none'
-              tooltipEl.style.background = 'rgba(10, 15, 25, 0.9)'
-              tooltipEl.style.borderColor = `rgba(${primaryRgb}, 0.4)`
-              tooltipEl.style.color = `#ffffff`
+                tooltipEl.style.background = 'var(--ruri-bg-surface-variant)'
+                tooltipEl.style.borderColor = 'var(--ruri-border-outline)'
+                tooltipEl.style.color = 'var(--ruri-text-main)'
               u.root.querySelector('.u-over')?.appendChild(tooltipEl)
             }
           }
@@ -435,12 +463,9 @@ function initCharts() {
               if (idx !== lastTooltipIdx) {
                 lastTooltipIdx = idx;
 
-                const isLight = document.documentElement.getAttribute('data-theme') === 'light'
-                tooltipEl.style.background = isLight
-                  ? 'rgba(245, 248, 255, 0.95)'
-                  : 'rgba(10, 15, 25, 0.9)'
-                tooltipEl.style.color = isLight ? '#000000' : '#ffffff'
-                tooltipEl.style.borderColor = `rgba(${primaryRgb}, ${isLight ? '0.3' : '0.4'})`
+                tooltipEl.style.background = 'var(--ruri-bg-surface-variant)'
+                tooltipEl.style.color = 'var(--ruri-text-main)'
+                tooltipEl.style.borderColor = 'var(--ruri-border-outline)'
 
                 const xVal = u.data[0][idx]
                 const formattedX =
@@ -448,9 +473,7 @@ function initCharts() {
                     ? new Date(xVal).toLocaleTimeString()
                     : `X: ${xVal}`
 
-                let html = `<div class="font-bold text-xs border-b ${
-                  isLight ? 'border-black/20' : 'border-white/20'
-                } pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`
+                let html = `<div class="font-bold text-xs border-b border-[var(--ruri-border-outline)] pb-1 mb-1.5 font-mono text-ruriPrimary">${formattedX}</div>`
                 for (let i = 1; i < u.series.length; i++) {
                   const s = u.series[i]
                   const val = u.data[i][idx]

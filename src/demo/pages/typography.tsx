@@ -31,7 +31,7 @@ export function renderTypographyPage(isNavOpen: boolean, currentPath: string = '
               <div class="border-b border-white/10 pb-4">
                 <SectionHeader title="Heading 3 - Sub-Section (XL / 2XL)" />
                 <Text as="h3" class="text-xl md:text-2xl font-medium tracking-tight">
-                  Sub-System Quantum Encryption Key
+                  Sub-Module Quantum Encryption Key
                 </Text>
               </div>
 
@@ -106,7 +106,7 @@ export function renderTypographyPage(isNavOpen: boolean, currentPath: string = '
                   </List>
                 </ListItem>
                 <ListItem>
-                  Secondary Sub-System Deployment
+                  Secondary Sub-Module Deployment
                   <List ordered class="mt-2">
                     <ListItem>Pre-warm reactor auxiliary containment</ListItem>
                     <ListItem>Flush thermal dampener channels</ListItem>
@@ -123,7 +123,7 @@ export function renderTypographyPage(isNavOpen: boolean, currentPath: string = '
                 <SectionHeader title="Terminal Log Stream" />
                 <TerminalLog
                   lines={[
-                    { text: 'SYS.INIT: Memory vector table mapped successfully.', variant: 'success' },
+                    { text: 'CORE.INIT: Memory vector table mapped successfully.', variant: 'success' },
                     { text: 'NET.SYNC: Handshake verified with node-us-east-1.', variant: 'primary' },
                     { text: 'WARN.CACHE: Buffer usage reached 78.4% capacity.', variant: 'warning' }
                   ]}
@@ -133,7 +133,7 @@ export function renderTypographyPage(isNavOpen: boolean, currentPath: string = '
               <div>
                 <SectionHeader title="Inline Code Block" />
                 <Text class="text-sm">
-                  To execute state synchronization, call <Code>sys.syncState()</Code> before flushing the cache.
+                  To execute state synchronization, call <Code>core.syncState()</Code> before flushing the cache.
                 </Text>
               </div>
             </Stack>

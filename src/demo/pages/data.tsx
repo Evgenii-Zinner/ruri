@@ -122,7 +122,7 @@ export function renderDataPage(isNavOpen: boolean, currentPath: string = '') {
     >
       <Stack gap={16}>
         <Section title="Data Tables (Striped, Vertical Grid Lines & Sticky Header)">
-          <Panel title="System Nodes Matrix" contentClass="p-0">
+          <Panel title="Core Nodes Matrix" contentClass="p-0">
             <Table gridLines striped stickyHeader>
               <TableHead>
                 <TableRow>
@@ -175,7 +175,7 @@ export function renderDataPage(isNavOpen: boolean, currentPath: string = '') {
               <div>
                 <SectionHeader title="Labelled 1px Line Separator" />
                 <Text>Section Beta: Advanced hardware toggles and telemetry streams.</Text>
-                <Separator label="SYS.CFG" />
+                <Separator label="CORE.CFG" />
                 <Text>Section Gamma: Experimental features. Use with caution.</Text>
               </div>
 

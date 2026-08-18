@@ -38,7 +38,7 @@ export function Hero({
   const flexJustifyClass =
     align === 'left' ? 'justify-start' : align === 'right' ? 'justify-end' : 'justify-center'
 
-  const glowClass = glow ? 'drop-shadow-[0_0_8px_rgba(var(--ruri-primary-rgb),0.6)]' : ''
+  const glowClass = glow ? 'drop-shadow-[0_0_8px_oklch(var(--ruri-primary-lch)/0.6)]' : ''
 
   const content = (
     <div class={`relative z-10 w-full p-8 md:p-16 flex flex-col ${alignClass}`}>
