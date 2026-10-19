@@ -1,5 +1,12 @@
 # 瑠璃 // Ruri UI Design System
 
+> [!WARNING]
+> ### 🌅 Project Sunset & Archived
+>
+> **Ruri UI** was built specifically as the primary holographic/sci-fi design system for the **[EZ EDGE CMS](https://github.com/Evgenii-Zinner/ez-edge-cms)** project (pairing Hono JSX, HTMX, and UnoCSS).
+>
+> Following the deprecation and archival of `ez-edge-cms` in favor of EmDash / Astro, Ruri UI is no longer under active development. The repository is archived and preserved in read-only mode for reference.
+
 > A holographic, sci-fi design system and component library built specifically for **Hono JSX**, **HTMX**, and **UnoCSS**.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
